@@ -56,3 +56,15 @@ The job saves the projector after each epoch to `gpt-hear-stage1-runs` and print
 modal run train/stage1.py::train --test-checkpoint RUN_ID/epoch-1.safetensors
 modal volume get gpt-hear-stage1-runs RUN_ID/epoch-1.safetensors checkpoint/RUN_ID-epoch-1.safetensors
 ```
+
+## Microphone demo
+
+From the repository root, start the demo with the full Stage 1 checkpoint.
+
+```sh
+modal run -m demo.app --checkpoint 1125ba8ef374/epoch-1.safetensors
+```
+
+Open `http://127.0.0.1:8765`. Click the microphone to start recording, then click again to submit, or choose an audio file. **Transcribe** shows the Stage 1 transcript. **Conversation** passes that transcript and the recent conversation to Qwen3-4B for a text answer. Both modes accept clips up to 60 seconds.
+
+The page runs locally and sends clips to the Modal GPU for inference. The demo starts warming the model when you launch it. Stop the terminal command when you’re done.

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>gpt-hear · Speech demo</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #f2f0e9;
+      background: #111412;
+      font-synthesis: none;
+      --muted: #b6bfb5;
+      --border: #353e36;
+      --accent: #ccefbb;
+      --panel: #1a211b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    button, label[for] { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .48; cursor: default; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    main { width: min(880px, 100%); margin: auto; padding: clamp(22px, 6vw, 66px) 22px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+    h1 { font-size: clamp(26px, 5vw, 38px); letter-spacing: -.06em; margin: 0; }
+    h2 { font-size: 21px; letter-spacing: -.024em; margin: 0; }
+    p { line-height: 1.55; }
+    #checkpoint { font: 12px ui-monospace, monospace; color: var(--muted); overflow-wrap: anywhere; text-align: right; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: clamp(17px, 4vw, 29px); }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .modes { display: inline-flex; gap: 3px; background: #111612; padding: 4px; border: 1px solid var(--border); border-radius: 11px; }
+    .mode, .secondary, .quiet { background: transparent; color: var(--muted); border: 0; border-radius: 7px; padding: 8px 12px; }
+    .mode[aria-pressed="true"] { background: #2b392d; color: var(--accent); }
+    .mode:hover, .quiet:hover { color: #fff; }
+    .description { color: var(--muted); margin: 15px 0 22px; }
+    #record { display: inline-flex; align-items: center; gap: 9px; min-height: 47px; background: var(--accent); color: #142015; font-weight: 700; padding: 0 16px; border: none; border-radius: 9px; }
+    #record[data-recording="true"] { background: #ffc3ae; color: #35170e; }
+    #record svg { width: 17px; height: 17px; }
+    .secondary { display: inline-block; border: 1px solid var(--border); color: #dedfd8; text-decoration: none; border-radius: 9px; padding: 11px 13px; cursor: pointer; }
+    .secondary:hover { border-color: var(--muted); }
+    .secondary:has(+ input:disabled) { opacity: .48; cursor: default; }
+    .secondary:has(+ input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    #status { margin: 12px 0 0; min-height: 1.5em; color: var(--muted); font-size: 14px; }
+    #error { margin: 10px 0 0; color: #ffc4b4; }
+    #preview { display: block; margin-top: 14px; width: min(100%, 390px); height: 38px; }
+    .output { margin-top: 19px; }
+    .output-heading, .reply-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .empty { color: var(--muted); margin: 14px 0 0; }
+    .turn { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 17px; }
+    .speaker { font-size: 13px; font-weight: 650; color: var(--muted); }
+    .answer .speaker { color: var(--accent); }
+    .text { margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .answer { background: #222d24; padding: 11px 14px 14px; border-radius: 10px; margin-top: 12px; }
+    .quiet { border: 1px solid var(--border); font-size: 13px; padding: 6px 9px; }
+    time { font: 12px ui-monospace, monospace; color: var(--muted); }
+    @media (max-width: 440px) {
+      header { align-items: flex-start; }
+      #checkpoint { max-width: 50%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>gpt-hear</h1>
+      <span id="checkpoint"></span>
+    </header>
+    <section class="panel" aria-label="Speech input">
+      <div class="modes" role="group" aria-label="Mode">
+        <button class="mode" type="button" data-mode="transcribe" aria-pressed="true">Transcribe</button>
+        <button class="mode" type="button" data-mode="conversation" aria-pressed="false">Conversation</button>
+      </div>
+      <p class="description" id="description">Record or upload a clip to see what the model heard.</p>
+      <div class="controls">
+        <button id="record" type="button">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="9" y="2" width="6" height="12" rx="3"/>
+            <path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/>
+          </svg>
+          <span id="record-label">Start recording</span>
+        </button>
+        <label class="secondary" for="upload">Upload audio</label>
+        <input class="sr-only" type="file" accept="audio/*,.flac,.webm,.m4a" id="upload">
+        <button id="retry" class="secondary" type="button" hidden>Retry clip</button>
+      </div>
+      <p id="status" role="status"></p>
+      <p id="error" role="alert" hidden></p>
+      <audio id="preview" aria-label="Last clip" controls hidden></audio>
+    </section>
+
+    <section class="panel output" aria-labelledby="output-title">
+      <div class="output-heading">
+        <h2 id="output-title">Transcript</h2>
+        <button class="quiet" id="clear" type="button" hidden>Clear chat</button>
+      </div>
+      <p id="empty" class="empty">Your transcript will appear here.</p>
+      <div id="results" aria-live="polite"></div>
+    </section>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const modeButtons = [...document.querySelectorAll('.mode')];
+    const record = byId('record'), upload = byId('upload'), preview = byId('preview');
+    const results = byId('results'), clear = byId('clear'), status = byId('status');
+    const error = byId('error'), retry = byId('retry');
+    const descriptions = {
+      transcribe: 'Record or upload a clip to see what the model heard.',
+      conversation: 'Speak a question, then stop recording to get a reply.'
+    };
+    const conversation = [];
+    const config = { max_audio_seconds: 60, max_audio_bytes: 12 * 1024 * 1024 };
+    let mode = 'transcribe', state = 'idle', recorder, lastClip, transcript, objectUrl;
+
+    fetch('/api/config').then((response) => response.ok ? response.json() : null).then((data) => {
+      if (!data) return;
+      Object.assign(config, data);
+      byId('checkpoint').textContent = config.checkpoint || '';
+    }).catch(() => {});
+
+    function setState(next) {
+      state = next;
+      const idle = next === 'idle';
+      record.disabled = !idle && next !== 'recording';
+      record.dataset.recording = next === 'recording';
+      byId('record-label').textContent = next === 'recording' ? 'Stop and send' : 'Start recording';
+      for (const button of modeButtons) button.disabled = !idle;
+      upload.disabled = !idle;
+      clear.disabled = !idle;
+      retry.disabled = !idle;
+    }
+
+    function showError(message, allowRetry = false) {
+      error.textContent = message;
+      error.hidden = false;
+      retry.hidden = !allowRetry;
+    }
+
+    function resetNotice() {
+      error.hidden = retry.hidden = true;
+      status.textContent = '';
+    }
+
+    function appendText(parent, label, message) {
+      const speaker = document.createElement('div');
+      speaker.className = 'speaker';
+      speaker.textContent = label;
+      const body = document.createElement('p');
+      body.className = 'text';
+      body.textContent = message;
+      parent.append(speaker, body);
+    }
+
+    function render() {
+      const chat = mode === 'conversation';
+      const entries = chat ? conversation : transcript ? [transcript] : [];
+      byId('description').textContent = descriptions[mode];
+      byId('output-title').textContent = chat ? 'Conversation' : 'Transcript';
+      byId('empty').textContent = chat ? 'Your conversation will appear here.' : 'Your transcript will appear here.';
+      byId('empty').hidden = !!entries.length;
+      clear.hidden = !chat || !entries.length;
+      results.replaceChildren();
+      for (const item of entries) {
+        const turn = document.createElement('article');
+        turn.className = 'turn';
+        appendText(turn, chat ? 'You · Transcript' : 'Model transcript', item.question);
+        if (item.answer) {
+          const answer = document.createElement('div');
+          answer.className = 'answer';
+          appendText(answer, 'Qwen', item.answer);
+          if ('speechSynthesis' in window) {
+            const heading = document.createElement('div');
+            heading.className = 'reply-heading';
+            const speak = document.createElement('button');
+            speak.className = 'quiet';
+            speak.type = 'button';
+            speak.textContent = 'Read aloud';
+            speak.addEventListener('click', () => {
+              speechSynthesis.cancel();
+              const speech = new SpeechSynthesisUtterance(item.answer);
+              speech.lang = 'en';
+              speechSynthesis.speak(speech);
+            });
+            heading.append(answer.firstElementChild, speak);
+            answer.prepend(heading);
+          }
+          turn.append(answer);
+        }
+        results.append(turn);
+      }
+    }
+
+    function asBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+        reader.onerror = () => reject(new Error('Could not read this audio clip.'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function submitClip(blob) {
+      resetNotice();
+      if (!blob.size || blob.size > config.max_audio_bytes) {
+        setState('idle');
+        showError(!blob.size ? 'The clip is empty.' : 'This file is too large. Try a shorter clip.');
+        return;
+      }
+      lastClip = blob;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      objectUrl = URL.createObjectURL(blob);
+      preview.src = objectUrl;
+      preview.hidden = false;
+      setState('processing');
+      const selectedMode = mode;
+      status.textContent = selectedMode === 'conversation' ? 'Listening and preparing a reply…' : 'Transcribing…';
+      const started = performance.now();
+      try {
+        const response = await fetch('/api/speech', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            audio: await asBase64(blob),
+            mode: selectedMode,
+            history: selectedMode === 'conversation' ? conversation.slice(-6) : []
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'The demo server could not process this clip.');
+        if (!result.transcript?.trim()) throw new Error('The model did not hear any words. Try another clip.');
+        const item = { question: result.transcript, answer: result.answer };
+        if (selectedMode === 'conversation') conversation.push(item);
+        else transcript = item;
+        render();
+        const endToEnd = ((performance.now() - started) / 1000).toFixed(1);
+        status.textContent = Number.isFinite(result.elapsed_ms)
+          ? `Done in ${endToEnd}s · Inference ${(result.elapsed_ms / 1000).toFixed(1)}s`
+          : `Done in ${endToEnd}s`;
+      } catch (problem) {
+        status.textContent = '';
+        showError(problem.message || 'Could not connect to the demo server.', true);
+      } finally {
+        setState('idle');
+      }
+    }
+
+    async function startRecording() {
+      resetNotice();
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        showError('Microphone recording is unavailable in this browser. You can upload audio.');
+        return;
+      }
+      let stream, timer;
+      setState('permission');
+      status.textContent = 'Waiting for microphone permission…';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1 } });
+        const mimeType = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus']
+          .find((type) => MediaRecorder.isTypeSupported(type));
+        recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+        const chunks = [];
+        let failed = false;
+        const release = () => {
+          clearInterval(timer);
+          stream.getTracks().forEach((track) => track.stop());
+        };
+        recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); });
+        recorder.addEventListener('error', () => {
+          failed = true;
+          release();
+          setState('idle');
+          status.textContent = '';
+          showError('Microphone recording stopped unexpectedly. Please try again.');
+        });
+        recorder.addEventListener('stop', () => {
+          release();
+          if (!failed) submitClip(new Blob(chunks, { type: recorder.mimeType }));
+        }, { once: true });
+        recorder.start();
+        setState('recording');
+        status.textContent = 'Recording · 0s';
+        const started = performance.now();
+        timer = setInterval(() => {
+          const elapsed = (performance.now() - started) / 1000;
+          status.textContent = `Recording · ${Math.floor(elapsed)}s`;
+          if (elapsed >= config.max_audio_seconds - 0.5 && recorder.state === 'recording') stopRecording();
+        }, 200);
+      } catch {
+        stream?.getTracks().forEach((track) => track.stop());
+        setState('idle');
+        status.textContent = '';
+        showError('Could not use the microphone. Check browser permissions or upload audio.');
+      }
+    }
+
+    function stopRecording() {
+      setState('processing');
+      recorder.stop();
+    }
+
+    record.addEventListener('click', () => state === 'recording' ? stopRecording() : startRecording());
+    upload.addEventListener('change', () => {
+      const clip = upload.files[0];
+      upload.value = '';
+      if (clip) submitClip(clip);
+    });
+    retry.addEventListener('click', () => submitClip(lastClip));
+    clear.addEventListener('click', () => {
+      conversation.length = 0;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      render();
+    });
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => {
+        mode = button.dataset.mode;
+        for (const control of modeButtons) control.setAttribute('aria-pressed', control === button);
+        resetNotice();
+        render();
+      });
+    }
+  </script>
+</body>
+</html>
