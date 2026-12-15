@@ -1,0 +1,4 @@
+/data/librispeech/
+/checkpoint/*.safetensors
+/misc/
+__pycache__/
