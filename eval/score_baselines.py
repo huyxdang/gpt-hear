@@ -100,6 +100,7 @@ def parse_final_answer(text, category):
             return None
         count = match[1]
         return NUMBER_WORDS[count] if count in NUMBER_WORDS else str(int(count))
+    text = re.sub(r"^\d+[.)]\s+(?=(?:yes|no|valid|invalid)\b)", "", text)
     if text in CHOICES[category]:
         return text
     if category == "formal_fallacies":
@@ -162,7 +163,7 @@ def score_big_bench(rows):
         for modality in MODALITIES:
             response = row[f"{modality}_answer"]
             questions = [row["prompt"]]
-            if modality == "speech":
+            if modality == "speech" and "speech_transcript" in row:
                 questions.append(row["speech_transcript"])
             parsed = normalize_answer(response, category, questions)
             outcome[modality] = {"correct": parsed == expected, "parsed": parsed}

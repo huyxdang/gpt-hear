@@ -1,6 +1,25 @@
 # Stage 1 speech and Qwen text baselines
 
-The speech condition sends each benchmark recording through the Stage 1 projector and Qwen transcription model. The generated transcript becomes Qwen’s user message, matching the demo’s two-step architecture. The text condition sends the paired benchmark prompt straight to the same frozen Qwen decoder. Each response starts a fresh conversation. Each prompt gets one response per condition. Stage 2 preparation and training stay off.
+## Direct audio benchmark
+
+The current runner inserts the recording’s projected audio embeddings into the user message and generates the answer in one Qwen pass. The text baseline uses the paired written question. Both conditions use the same answer prompt and decoding settings.
+
+```sh
+modal run -m eval.run_baselines --batch-size 24
+```
+
+Use the scoring commands below with the output directory printed by the runner. The direct audio run used the same checkpoint, prompts, answer token limits, batch size, and seed listed below. Big Bench Audio scoring accepts explicit numbered choices such as `1. Yes`. I checked that this rule produces the same scores on the archived run.
+
+| Benchmark | Direct Stage 1 audio | Qwen text | Audio minus text |
+| --- | ---: | ---: | ---: |
+| VoiceBench IFEval, strict prompts | 14/100 (14%) | 82/100 (82%) | −68 pp |
+| Big Bench Audio, normalized answers | 4/40 (10%) | 22/40 (55%) | −45 pp |
+
+All four correct direct-audio Big Bench Audio answers were in Navigation. The scorer could not recognize a final answer in 24 audio responses and one text response. The text responses exactly matched the archived run on all 140 prompts. Raw responses and scorer output are in `eval/results/direct-audio-stage1/`. [Modal run](https://modal.com/apps/dxuanhuy2003/main/ap-hXNUaLFWF0WFJ8Bz1y8eoU)
+
+## Recorded transcript-based benchmark
+
+In the recorded speech condition, the Stage 1 projector and Qwen generate a transcript. The transcript becomes the user message for a second Qwen pass. The text condition sends the paired benchmark prompt straight to the same frozen Qwen decoder. Each prompt starts a fresh conversation and gets one response per condition.
 
 ## Inputs and model
 
@@ -44,16 +63,17 @@ For Big Bench Audio, the runner appends `Give only the final answer as a single 
 - **VoiceBench IFEval** uses the official strict prompt pass rate at scorer revision `b56154172f2a57a43d29005de7d0471d748d70d1`. A prompt passes when the response passes all its instruction checks. Python and `langdetect` are seeded with 42 for each condition. The NLTK `punkt_tab.zip` used for scoring has SHA-256 `e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106`.
 - **Big Bench Audio** reports normalized answer accuracy, overall and by category. It compares extracted final choices and numeric answers to the published keys. For Web of Lies, an explicit assertion about the named person can also resolve a yes/no answer. Unrecognized outputs count as incorrect. This run uses deterministic answer matching. The [public leaderboard methodology](https://huggingface.co/blog/big-bench-audio-release) uses a Claude judge.
 
-## Reproduce
+## Score responses
+
+The transcript-based inference runner used for the recorded results is available at commit `750d600`.
 
 ```sh
-modal run -m eval.run_baselines --batch-size 24
 python -m pip install absl-py==2.3.1 immutabledict==4.2.1 langdetect==1.0.9 loguru==0.7.3 nltk==3.9.1 numpy==1.26.4
 python -m nltk.downloader punkt_tab
 python eval/score_baselines.py eval/results/<run-timestamp>
 ```
 
-The inference command prints the output directory. It contains paired responses, generated speech transcripts, and scoring artifacts.
+The output directory contains paired responses and scoring artifacts. The historical run also contains generated transcripts.
 
 ## Results
 

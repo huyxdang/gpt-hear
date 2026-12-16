@@ -112,7 +112,7 @@
       conversation: 'Speak a question, then stop recording to get a reply.'
     };
     const conversation = [];
-    const config = { max_audio_seconds: 60, max_audio_bytes: 12 * 1024 * 1024 };
+    const config = { max_audio_seconds: 60, max_audio_bytes: 12 * 1024 * 1024, max_history_turns: 6 };
     let mode = 'transcribe', state = 'idle', recorder, lastClip, transcript, objectUrl;
 
     fetch('/api/config').then((response) => response.ok ? response.json() : null).then((data) => {
@@ -166,7 +166,7 @@
       for (const item of entries) {
         const turn = document.createElement('article');
         turn.className = 'turn';
-        appendText(turn, chat ? 'You · Transcript' : 'Model transcript', item.question);
+        appendText(turn, chat ? 'You' : 'Model transcript', chat ? 'Voice message' : item.question);
         if (item.answer) {
           const answer = document.createElement('div');
           answer.className = 'answer';
@@ -219,21 +219,32 @@
       status.textContent = selectedMode === 'conversation' ? 'Listening and preparing a reply…' : 'Transcribing…';
       const started = performance.now();
       try {
+        const audio = await asBase64(blob);
+        const history = [];
+        if (selectedMode === 'conversation') {
+          let remaining = config.max_audio_bytes - blob.size;
+          for (const turn of conversation.slice(-config.max_history_turns).reverse()) {
+            if (turn.size > remaining) break;
+            history.unshift({ audio: turn.audio, answer: turn.answer });
+            remaining -= turn.size;
+          }
+        }
         const response = await fetch('/api/speech', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            audio: await asBase64(blob),
-            mode: selectedMode,
-            history: selectedMode === 'conversation' ? conversation.slice(-6) : []
-          })
+          body: JSON.stringify({ audio, mode: selectedMode, history })
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.error || 'The demo server could not process this clip.');
-        if (!result.transcript?.trim()) throw new Error('The model did not hear any words. Try another clip.');
-        const item = { question: result.transcript, answer: result.answer };
-        if (selectedMode === 'conversation') conversation.push(item);
-        else transcript = item;
+        if (selectedMode === 'conversation') {
+          if (!result.answer?.trim()) throw new Error('The model returned an empty reply. Try another clip.');
+          conversation.push({ audio, size: blob.size, answer: result.answer });
+          const expireIndex = conversation.length - config.max_history_turns - 1;
+          if (expireIndex >= 0) delete conversation[expireIndex].audio;
+        } else {
+          if (!result.transcript?.trim()) throw new Error('The model did not hear any words. Try another clip.');
+          transcript = { question: result.transcript };
+        }
         render();
         const endToEnd = ((performance.now() - started) / 1000).toFixed(1);
         status.textContent = Number.isFinite(result.elapsed_ms)

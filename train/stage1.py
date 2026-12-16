@@ -16,6 +16,7 @@ RUNS = Path("/runs")
 ENCODER = "nvidia/stt_en_fastconformer_hybrid_large_pc"
 DECODER = "Qwen/Qwen3-4B"
 PROMPT = "Transcribe this audio. Output only the transcript."
+AUDIO_SLOT = "{gpt_hear_audio_embeddings}"
 SPLITS = ("train-clean-100", "dev-clean", "test-clean")
 SAMPLE_RATE = 16_000
 GPU = os.environ.get("GPT_HEAR_GPU", "H100!")
@@ -117,7 +118,7 @@ class Transcriber:
     def embed(self, ids):
         return self.decoder.get_input_embeddings()(ids)
 
-    def audio_prefixes(self, examples):
+    def audio_frames(self, examples):
         import soundfile
 
         torch = self.torch
@@ -134,10 +135,23 @@ class Transcriber:
             feats, feat_lengths = self.encoder.preprocessor(input_signal=audio, length=lengths)
             encoded, encoded_lengths = self.encoder.encoder(audio_signal=feats, length=feat_lengths)
         projected = self.projector(encoded.transpose(1, 2).float()).to(self.before.dtype)
-        return [
-            torch.cat((self.before, frames[:length], self.after))
-            for frames, length in zip(projected, encoded_lengths.tolist())
-        ]
+        return [frames[:length] for frames, length in zip(projected, encoded_lengths.tolist())]
+
+    def audio_prefixes(self, examples):
+        return [self.torch.cat((self.before, frames, self.after)) for frames in self.audio_frames(examples)]
+
+    def audio_chat_prefix(self, messages, audio_frames):
+        prompt = self.tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
+        )
+        chunks = prompt.split(AUDIO_SLOT)
+        if len(chunks) != len(audio_frames) + 1:
+            raise ValueError("Each spoken chat turn needs exactly one audio input.")
+        prefix = []
+        for text, frames in zip(chunks[:-1], audio_frames, strict=True):
+            prefix.extend((self.embed(self.tokens(text)), frames))
+        prefix.append(self.embed(self.tokens(chunks[-1])))
+        return self.torch.cat(prefix)
 
     def loss(self, examples):
         torch = self.torch
@@ -158,8 +172,10 @@ class Transcriber:
         return torch.nn.functional.cross_entropy(logits, target_tokens), target_tokens.numel()
 
     def transcribe(self, examples, max_new_tokens):
+        return self.generate_from_prefixes(self.audio_prefixes(examples), max_new_tokens)
+
+    def generate_from_prefixes(self, prefixes, max_new_tokens):
         torch = self.torch
-        prefixes = self.audio_prefixes(examples)
         max_length = max(map(len, prefixes))
         padded = torch.stack([
             torch.nn.functional.pad(prefix, (0, 0, max_length - len(prefix), 0)) for prefix in prefixes

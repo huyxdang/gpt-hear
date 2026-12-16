@@ -1,10 +1,12 @@
-"""Run Stage 1 transcription and answer spoken questions with the same Qwen model."""
+"""Transcribe or answer audio through the FastConformer projector."""
 
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter
 import wave
+
+from train.stage1 import AUDIO_SLOT
 
 
 SAMPLE_RATE = 16_000
@@ -38,44 +40,42 @@ class SpeechDemo:
             raise ValueError(f"Use a recording of {self.max_audio_seconds} seconds or less.")
         return result.stdout
 
-    def _answer(self, transcript, history):
+    def _answer(self, clips, history):
         model = self.model
         messages = [{
             "role": "system",
             "content": "You are a conversational assistant. Answer the spoken request directly in a few sentences.",
         }]
-        for turn in history[-MAX_HISTORY_TURNS:]:
-            messages.append({"role": "user", "content": turn["question"]})
+        for turn in history:
+            messages.append({"role": "user", "content": AUDIO_SLOT})
             messages.append({"role": "assistant", "content": turn["answer"]})
-        messages.append({"role": "user", "content": transcript})
-        prompt = model.tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True, enable_thinking=False,
-        )
-        input_ids = model.tokens(prompt)[None, :]
-        output = model.decoder.generate(
-            input_ids=input_ids, attention_mask=model.torch.ones_like(input_ids),
-            max_new_tokens=192, do_sample=False, temperature=None, top_p=None, top_k=None,
-            eos_token_id=model.eos, pad_token_id=model.pad,
-        )
-        return model.tokenizer.decode(output[0, input_ids.shape[1]:], skip_special_tokens=True).strip()
+        messages.append({"role": "user", "content": AUDIO_SLOT})
+        frames = model.audio_frames([(clip, "") for clip in clips])
+        prefix = model.audio_chat_prefix(messages, frames)
+        return model.generate_from_prefixes([prefix], max_new_tokens=192)[0].strip()
+
+    def _prepare_clip(self, audio, workdir, index):
+        upload = workdir / f"upload-{index}"
+        upload.write_bytes(audio)
+        pcm = self._decode(upload)
+        path = workdir / f"clip-{index}.wav"
+        with wave.open(str(path), "wb") as recording:
+            recording.setparams((1, SAMPLE_WIDTH, SAMPLE_RATE, 0, "NONE", "not compressed"))
+            recording.writeframes(pcm)
+        return path
 
     def run(self, audio, mode, history):
         if mode not in {"transcribe", "conversation"}:
             raise ValueError("Choose Transcribe or Conversation mode.")
         start = perf_counter()
+        transcript = answer = None
         with TemporaryDirectory() as directory, self.model.torch.inference_mode():
-            upload = Path(directory) / "upload"
-            upload.write_bytes(audio)
-            pcm = self._decode(upload)
-            path = Path(directory) / "speech.wav"
-            with wave.open(str(path), "wb") as recording:
-                recording.setparams((1, SAMPLE_WIDTH, SAMPLE_RATE, 0, "NONE", "not compressed"))
-                recording.writeframes(pcm)
-            transcript = self.model.transcribe([(path, "")], max_new_tokens=256)[0].strip()
-            answer = None
+            workdir = Path(directory)
+            path = self._prepare_clip(audio, workdir, 0)
             if mode == "conversation":
-                if not transcript:
-                    raise ValueError("No words were recognized. Try recording again.")
-                answer = self._answer(transcript, history)
+                previous = [self._prepare_clip(turn["audio"], workdir, i) for i, turn in enumerate(history, 1)]
+                answer = self._answer([*previous, path], history)
+            else:
+                transcript = self.model.transcribe([(path, "")], max_new_tokens=256)[0].strip()
 
         return {"transcript": transcript, "answer": answer, "elapsed_ms": round((perf_counter() - start) * 1000)}

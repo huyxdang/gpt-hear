@@ -19,4 +19,4 @@ Run the Stage 2 checkpoint on the spoken prompts and generate text responses in 
 
 ## Recorded baselines
 
-The [baseline report](eval/baselines.md) records the Stage 1 speech pipeline and Qwen3-4B text results on the same 140 prompts, with exact model revisions, decoding settings, and scoring rules.
+The [baseline report](eval/baselines.md) records the Stage 1 direct-audio, Stage 1 transcript-based, and Qwen3-4B text results on the same 140 prompts.

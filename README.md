@@ -88,7 +88,7 @@ From the repository root, start the demo with a Stage 1 checkpoint in your activ
 modal run -m demo.app --checkpoint 1125ba8ef374/epoch-1.safetensors
 ```
 
-Open the local URL printed in the terminal. The demo defaults to port 8765 and picks a free port if it is busy. Click the microphone to start recording, then click again to submit, or choose an audio file. **Transcribe** shows the Stage 1 transcript. **Conversation** passes that transcript and the recent conversation to Qwen3-4B for a text answer. Both modes accept clips up to 60 seconds.
+Open the local URL printed in the terminal. The demo defaults to port 8765 and picks a free port if it is busy. Click the microphone to start recording, then click again to submit, or choose an audio file. **Transcribe** shows the Stage 1 transcript. **Conversation** puts the projected audio embeddings in Qwen3-4B’s user message and generates a text reply in one pass. It can include up to six previous spoken turns and their replies. Both modes accept clips up to 60 seconds. The current Stage 1 projector was trained for transcription.
 
 The page runs locally and sends clips to the Modal GPU for inference. The demo starts warming the model when you launch it. Stop the terminal command when you’re done.
 
@@ -114,4 +114,4 @@ python -m pip install numpy pyarrow
 python data/prepare_stage2_eval.py
 ```
 
-The baseline runner reproduces the recorded experiment using the original projector and exact cached model revisions. To run it, use the Modal workspace and environment with the original `gpt-hear-stage1-runs` and `gpt-hear-model-cache` volumes. Follow the [baseline report](eval/baselines.md) for the inference and scoring commands.
+The benchmark runner compares direct audio embeddings with the paired text prompts using the original projector and exact cached model revisions. Use the Modal workspace and environment with the original `gpt-hear-stage1-runs` and `gpt-hear-model-cache` volumes. The [baseline report](eval/baselines.md) has the inference and scoring commands and records the earlier transcript-based experiment.

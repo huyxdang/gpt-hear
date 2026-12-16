@@ -11,6 +11,7 @@ import traceback
 
 import modal
 
+from inference.demo_speech import MAX_HISTORY_TURNS
 from train.stage1 import training_image
 
 
@@ -19,7 +20,6 @@ DEFAULT_PORT = 8765
 MAX_AUDIO_BYTES = 12 * 1024 * 1024
 MAX_AUDIO_SECONDS = 60
 MAX_REQUEST_BYTES = 4 * ((MAX_AUDIO_BYTES + 2) // 3) + 256 * 1024
-MAX_HISTORY_TURNS = 6
 
 app = modal.App("gpt-hear-demo")
 image = training_image.add_local_python_source("train", "inference")
@@ -76,13 +76,23 @@ def parse_request(body):
     history = payload.get("history", []) if mode == "conversation" else []
     if not isinstance(history, list) or len(history) > MAX_HISTORY_TURNS:
         raise ValueError("Send at most six prior conversation turns.")
+    previous = []
+    total_audio_bytes = len(audio)
     for turn in history:
-        if not isinstance(turn, dict) or any(
-            not isinstance(turn.get(key), str) or len(turn[key]) > 8192
-            for key in ("question", "answer")
-        ):
+        if (not isinstance(turn, dict) or not isinstance(turn.get("audio"), str)
+                or not isinstance(turn.get("answer"), str) or len(turn["answer"]) > 8192):
             raise ValueError("The conversation history is invalid.")
-    return audio, mode, history
+        try:
+            clip = base64.b64decode(turn["audio"], validate=True)
+        except ValueError as error:
+            raise ValueError("The conversation history contains an invalid audio clip.") from error
+        if not clip:
+            raise ValueError("The conversation history contains an empty audio clip.")
+        total_audio_bytes += len(clip)
+        previous.append({"audio": clip, "answer": turn["answer"]})
+    if total_audio_bytes > MAX_AUDIO_BYTES:
+        raise ValueError("The current recording and conversation history can total at most 12 MiB.")
+    return audio, mode, previous
 
 
 def create_server(port, checkpoint_name, predict):
@@ -108,6 +118,7 @@ def create_server(port, checkpoint_name, predict):
                     "checkpoint": checkpoint_name,
                     "max_audio_bytes": MAX_AUDIO_BYTES,
                     "max_audio_seconds": MAX_AUDIO_SECONDS,
+                    "max_history_turns": MAX_HISTORY_TURNS,
                 })
             elif self.path == "/favicon.ico":
                 self.send_data(204, "image/x-icon", b"")

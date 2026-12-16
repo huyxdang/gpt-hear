@@ -1,4 +1,4 @@
-"""Compare Stage 1 speech input and Qwen3-4B text input on matched prompts."""
+"""Compare direct Stage 1 audio input and Qwen3-4B text input on matched prompts."""
 
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -9,7 +9,7 @@ from time import perf_counter
 
 import modal
 
-from train.stage1 import Transcriber, batches, training_image
+from train.stage1 import AUDIO_SLOT, Transcriber, batches, training_image
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +20,6 @@ STAGE1_SHA256 = "063c89b5a8d58265c767daf5aa14cc77fe2a0876caafbfef3e3de7f65ecbace
 DECODER_REVISION = "1cfa9a7208912126459214e8b04321603b3df60c"
 ENCODER_REVISION = "e60371c84e0d84d12d3ce5c94732022c8388b7ea"
 SEED = 42
-ASR_LIMIT = 768
 SYSTEM_PROMPTS = {
     "voicebench_ifeval": "You are a helpful assistant. Follow the user's instructions, including their formatting and length requirements.",
     "big_bench_audio": "Answer the user's question. Return only the final answer using the options when provided.",
@@ -44,12 +43,16 @@ def read_examples(root, benchmark):
     return examples
 
 
-def answer_batch(model, benchmark, questions):
+def answer_messages(benchmark, question):
     if benchmark == "big_bench_audio":
-        questions = [question + BBA_SUFFIX for question in questions]
+        question += BBA_SUFFIX
+    return [{"role": "system", "content": SYSTEM_PROMPTS[benchmark]}, {"role": "user", "content": question}]
+
+
+def answer_batch(model, benchmark, questions):
     prompts = [
         model.tokenizer.apply_chat_template(
-            [{"role": "system", "content": SYSTEM_PROMPTS[benchmark]}, {"role": "user", "content": question}],
+            answer_messages(benchmark, question),
             tokenize=False, add_generation_prompt=True, enable_thinking=False,
         )
         for question in questions
@@ -71,21 +74,13 @@ def evaluate_benchmark(model, benchmark, batch_size):
     started = perf_counter()
     with model.torch.inference_mode():
         for batch in batches(ordered, batch_size):
-            # The prepared WAVs already match the Stage 1 encoder input format.
-            transcripts = model.transcribe([(SETS / item["audio_path"], "") for item in batch], max_new_tokens=ASR_LIMIT)
-            transcripts = [transcript.strip() for transcript in transcripts]
+            speech_messages = answer_messages(benchmark, AUDIO_SLOT)
+            frames = model.audio_frames([(SETS / item["audio_path"], "") for item in batch])
+            prefixes = [model.audio_chat_prefix(speech_messages, [clip]) for clip in frames]
+            speech_answers = model.generate_from_prefixes(prefixes, max_new_tokens=ANSWER_LIMITS[benchmark])
             text_answers = answer_batch(model, benchmark, [item["prompt"] for item in batch])
-            nonempty = [index for index, transcript in enumerate(transcripts) if transcript]
-            speech_answers = [""] * len(batch)
-            if nonempty:
-                answers = answer_batch(model, benchmark, [transcripts[index] for index in nonempty])
-                for index, answer in zip(nonempty, answers, strict=True):
-                    speech_answers[index] = answer
-            for item, transcript, speech_answer, text_answer in zip(batch, transcripts, speech_answers, text_answers, strict=True):
-                output[item["id"]] = {
-                    **item, "speech_transcript": transcript, "speech_answer": speech_answer,
-                    "text_answer": text_answer,
-                }
+            for item, speech_answer, text_answer in zip(batch, speech_answers, text_answers, strict=True):
+                output[item["id"]] = {**item, "speech_answer": speech_answer.strip(), "text_answer": text_answer}
             print(f"[eval] {benchmark} pairs={len(output)}/{len(examples)} elapsed_s={perf_counter() - started:.1f}", flush=True)
     return [output[item["id"]] for item in examples]
 
@@ -128,7 +123,7 @@ def evaluate(benchmarks, batch_size):
         "decoder": DECODER, "decoder_revision": decoder_config.parent.name,
         "encoder": ENCODER, "encoder_revision": encoder_archive.parent.name,
         "projector": STAGE1_CHECKPOINT, "projector_sha256": projector_sha,
-        "batch_size": batch_size, "seed": SEED, "asr_max_new_tokens": ASR_LIMIT,
+        "batch_size": batch_size, "seed": SEED, "speech_input": "projected_audio_embeddings",
         "answer_max_new_tokens": {name: ANSWER_LIMITS[name] for name in benchmarks},
         "system_prompts": {name: SYSTEM_PROMPTS[name] for name in benchmarks},
         "benchmarks": {name: BENCHMARKS[name] for name in benchmarks}, "think": False, "do_sample": False,
