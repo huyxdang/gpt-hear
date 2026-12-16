@@ -3,4 +3,5 @@
 /eval/results/
 /checkpoint/*.safetensors
 /misc/
+/.venv/
 __pycache__/

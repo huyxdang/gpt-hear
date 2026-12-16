@@ -9,6 +9,29 @@ An experiment to teach Qwen3-4B to accept audio input and respond based on what 
 | [`checkpoint/`](checkpoint/) | Downloaded model checkpoints |
 | [`inference/`](inference/) | Model loading and response generation from audio |
 | [`demo/`](demo/) | User interface for submitting audio and getting a response |
+| [`eval/`](eval/) | Benchmark runner, scoring code, and recorded baseline results |
+
+## Set up a fresh clone
+
+From the repo root, create a Python 3.11 environment and sign in to the Modal workspace you plan to use. The Modal images install the training and inference dependencies in the cloud. [Modal setup guide](https://modal.com/docs/guide/getting-started)
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install modal
+modal setup
+```
+
+A clone includes the demo UI and source code. Get the datasets, weights, and generated outputs separately as needed.
+
+| Resource outside Git | How to get it |
+| --- | --- |
+| LibriSpeech `train-clean-100`, `dev-clean`, and `test-clean` | Run `modal run train/stage1.py::prepare` for cloud training. For local audio, install `aria2` and run [`download_librispeech.sh`](data/download_librispeech.sh). |
+| FastConformer and Qwen3-4B weights | The first Stage 1 training run downloads them to `gpt-hear-model-cache` in your Modal workspace. |
+| Trained audio projector (`.safetensors`) | Use the original checkpoint if you have access to its Modal workspace, or train your own with the [Stage 1 commands](#stage-1-training-on-modal). Use `modal volume get` as shown below to make a local copy. |
+| VoiceAssistant-400K training subset | Run `modal run -m train.stage2::prepare` to assemble the subset on Modal. |
+| VoiceBench IFEval and Big Bench Audio clips and manifests | Install the local benchmark dependencies and run the [benchmark preparation commands](#benchmark-data-and-results). |
+| Raw evaluation outputs | Rerun the benchmarks to generate `eval/results/`. The [baseline report](eval/baselines.md) includes the recorded scores and run configuration. |
 
 ## Stage 1 speech-to-text data
 
@@ -59,7 +82,7 @@ modal volume get gpt-hear-stage1-runs RUN_ID/epoch-1.safetensors checkpoint/RUN_
 
 ## Microphone demo
 
-From the repository root, start the demo with the full Stage 1 checkpoint.
+From the repository root, start the demo with a Stage 1 checkpoint in your active Modal workspace. This example uses the original run. If you trained your own projector, substitute the relative checkpoint path printed by your run.
 
 ```sh
 modal run -m demo.app --checkpoint 1125ba8ef374/epoch-1.safetensors
@@ -71,13 +94,24 @@ The page runs locally and sends clips to the Modal GPU for inference. The demo s
 
 ## Stage 2 spoken Q&A on Modal
 
-Prepare the dataset and start training from the full Stage 1 projector checkpoint.
+Prepare the dataset and train from a Stage 1 projector. Use the relative checkpoint path printed by your Stage 1 run. The original workspace can use `1125ba8ef374/epoch-1.safetensors`.
 
 ```sh
 modal run -m train.stage2::prepare
-modal run -m train.stage2::train
+modal run -m train.stage2::train --checkpoint RUN_ID/epoch-1.safetensors
 ```
 
 Preparation reads the required columns from VoiceAssistant-400K on a Modal CPU worker and stores 30,000 train and 500 dev examples in `gpt-hear-stage2-data`. The manifests contain question transcripts for inspection, answer text, and paths to 16 kHz mono FLAC clips. Preparation keeps first-turn questions, deduplicates normalized prompts, and excludes prompt matches from both evaluation benchmarks. Questions must be at most 20 seconds and answers at most 192 tokens including end of turn.
 
 Training defaults to one pass on an H100 with batch size 16. FastConformer and Qwen stay frozen. Only the projector learns from cross-entropy on the answer and end-of-turn tokens. The trainer logs batch and running training loss. It saves projectors after 5,000, 15,000, and 30,000 examples in `gpt-hear-stage2-runs`, with dev loss and generated answers for a fixed sample. The dev token F1 measures word overlap with the reference. Use the lowest dev loss to select a checkpoint for the held-out [evaluation](plan.md).
+
+## Benchmark data and results
+
+Install `ffmpeg` with your system package manager, then run these commands locally from the repo root. The script recreates the 140 benchmark clips and their manifests in `data/eval_sets/`.
+
+```sh
+python -m pip install numpy pyarrow
+python data/prepare_stage2_eval.py
+```
+
+The baseline runner reproduces the recorded experiment using the original projector and exact cached model revisions. To run it, use the Modal workspace and environment with the original `gpt-hear-stage1-runs` and `gpt-hear-model-cache` volumes. Follow the [baseline report](eval/baselines.md) for the inference and scoring commands.
