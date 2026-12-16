@@ -90,3 +90,54 @@ The output directory contains paired responses and scoring artifacts. The histor
 | Web of Lies | 2/10 | 7/10 |
 
 There were 8 unrecognized Big Bench Audio speech answers and 1 unrecognized text answer. The speech transcripts matched exactly across both Big Bench Audio passes on all 40 recordings. The stored predictions are in `eval/results/20261215T173956975065Z/`. Both jobs completed and released their GPU. [VoiceBench run](https://modal.com/apps/dxuanhuy2003/main/ap-QADZxMXEjtG8liZtqyZIUL) · [Corrected Big Bench Audio run](https://modal.com/apps/dxuanhuy2003/main/ap-3VGXtSFsCAAM68mJO2Vv7U)
+
+## Expanded evaluation with GPT-6 Luna · 2026-12-17
+
+Run `eval/results/expanded-ced277dcb34f/`. We rescored the same 1,635 saved replies across 545 prompts. No new generation. Each cell shows passes / prompts and pass rate.
+
+| Benchmark | Grader | Stage 1 direct audio | Stage 2 direct audio | Qwen typed |
+| --- | --- | ---: | ---: | ---: |
+| VoiceBench IFEval | Luna | 1/345 (0.3%) | 72/345 (20.9%) | 155/345 (44.9%) |
+| VoiceBench IFEval | Strict rules | 44/345 (12.8%) | 145/345 (42.0%) | 267/345 (77.4%) |
+| Big Bench Audio | Luna | 22/200 (11.0%) | 61/200 (30.5%) | 116/200 (58.0%) |
+| Big Bench Audio | Answer match | 16/200 (8.0%) | 60/200 (30.0%) | 110/200 (55.0%) |
+
+**Stage 2 improved over Stage 1 under both graders on both benchmarks.** Treat the VoiceBench Luna scores as provisional. IFEval checks explicit constraints. Our custom Luna rubric also asks whether the reply completes the task. Luna saw the written request and reply, without the audio or rule results. For Big Bench Audio it also saw the official answer and could accept equivalent wording. We used `gpt-6-luna` with reasoning effort `none`.
+
+### Where the graders disagree
+
+Counts below follow the model order above.
+
+| Benchmark | Grader disagreement | Stage 1 | Stage 2 | Qwen typed |
+| --- | --- | ---: | ---: | ---: |
+| VoiceBench IFEval | Rules passed, Luna failed | 43 | 80 | 123 |
+| VoiceBench IFEval | Rules failed, Luna passed | 0 | 7 | 11 |
+| Big Bench Audio | Answer match passed, Luna failed | 0 | 0 | 0 |
+| Big Bench Audio | Answer match failed, Luna passed | 6 | 1 | 6 |
+
+Big Bench Audio graders agreed on 587/600 replies. Short answers such as counts and yes/no decisions may help explain the agreement. On VoiceBench they agreed on 771/1,035. The gap also appears on typed input, so audio quality alone cannot explain it.
+
+VoiceBench #1075 illustrates a rules-only pass. Stage 1 repeated the diaper ad request inside quotes. A quoted string can be valid JSON even though the reply contains no ad. Luna rejected it. Stage 1’s sole Luna pass was #1092, a short post about Japan.
+
+**Next check** — Manually review examples from both disagreement directions, especially typed Qwen and Stage 2. Check task completion and exact constraints separately, including word counts and formatting. Neither grader establishes ground truth on its own.
+
+### Luna passes by category
+
+Each entry counts whole replies that passed. VoiceBench categories overlap, so each prompt counts once in the overall score even if it appears in several rows.
+
+| Benchmark | Category | Stage 1 direct audio | Stage 2 direct audio | Qwen typed |
+| --- | --- | ---: | ---: | ---: |
+| VoiceBench IFEval | Change Case | 0/66 | 20/66 | 37/66 |
+| VoiceBench IFEval | Combination | 0/20 | 0/20 | 9/20 |
+| VoiceBench IFEval | Detectable Content | 0/23 | 3/23 | 15/23 |
+| VoiceBench IFEval | Detectable Format | 0/88 | 12/88 | 50/88 |
+| VoiceBench IFEval | Keywords | 0/106 | 22/106 | 36/106 |
+| VoiceBench IFEval | Length Constraints | 1/90 | 13/90 | 28/90 |
+| VoiceBench IFEval | Punctuation | 0/33 | 2/33 | 8/33 |
+| VoiceBench IFEval | Startend | 0/45 | 17/45 | 21/45 |
+| Big Bench Audio | Formal Fallacies | 3/50 | 25/50 | 28/50 |
+| Big Bench Audio | Navigate | 18/50 | 24/50 | 24/50 |
+| Big Bench Audio | Object Counting | 1/50 | 12/50 | 24/50 |
+| Big Bench Audio | Web Of Lies | 0/50 | 0/50 | 40/50 |
+
+[Open the Luna explorer](benchmark-explorer.html) locally to inspect replies and verdicts. Playback requires the recordings under `data/eval_sets_expanded/`. The local Benchmark Explorer workspace contains the grading script `judge_saved_replies.py`, per-reply judgments in `luna-verdicts.jsonl`, and `benchmark-explorer.html`.
