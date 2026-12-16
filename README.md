@@ -65,6 +65,19 @@ From the repository root, start the demo with the full Stage 1 checkpoint.
 modal run -m demo.app --checkpoint 1125ba8ef374/epoch-1.safetensors
 ```
 
-Open `http://127.0.0.1:8765`. Click the microphone to start recording, then click again to submit, or choose an audio file. **Transcribe** shows the Stage 1 transcript. **Conversation** passes that transcript and the recent conversation to Qwen3-4B for a text answer. Both modes accept clips up to 60 seconds.
+Open the local URL printed in the terminal. The demo defaults to port 8765 and picks a free port if it is busy. Click the microphone to start recording, then click again to submit, or choose an audio file. **Transcribe** shows the Stage 1 transcript. **Conversation** passes that transcript and the recent conversation to Qwen3-4B for a text answer. Both modes accept clips up to 60 seconds.
 
 The page runs locally and sends clips to the Modal GPU for inference. The demo starts warming the model when you launch it. Stop the terminal command when you’re done.
+
+## Stage 2 spoken Q&A on Modal
+
+Prepare the dataset and start training from the full Stage 1 projector checkpoint.
+
+```sh
+modal run -m train.stage2::prepare
+modal run -m train.stage2::train
+```
+
+Preparation reads the required columns from VoiceAssistant-400K on a Modal CPU worker and stores 30,000 train and 500 dev examples in `gpt-hear-stage2-data`. The manifests contain question transcripts for inspection, answer text, and paths to 16 kHz mono FLAC clips. Preparation keeps first-turn questions, deduplicates normalized prompts, and excludes prompt matches from both evaluation benchmarks. Questions must be at most 20 seconds and answers at most 192 tokens including end of turn.
+
+Training defaults to one pass on an H100 with batch size 16. FastConformer and Qwen stay frozen. Only the projector learns from cross-entropy on the answer and end-of-turn tokens. The trainer logs batch and running training loss. It saves projectors after 5,000, 15,000, and 30,000 examples in `gpt-hear-stage2-runs`, with dev loss and generated answers for a fixed sample. The dev token F1 measures word overlap with the reference. Use the lowest dev loss to select a checkpoint for the held-out [evaluation](plan.md).

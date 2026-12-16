@@ -79,7 +79,7 @@ def read_split(path):
 
 
 class Transcriber:
-    def __init__(self):
+    def __init__(self, prompt=PROMPT):
         import torch
         from nemo.collections.asr.models import EncDecHybridRNNTCTCBPEModel
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -97,7 +97,7 @@ class Transcriber:
         self.eos = self.tokenizer.convert_tokens_to_ids("<|im_end|>")
         self.pad = self.tokenizer.pad_token_id
         before, after = self.tokenizer.apply_chat_template(
-            [{"role": "user", "content": PROMPT + "\n{audio}"}], tokenize=False,
+            [{"role": "user", "content": prompt + "\n{audio}"}], tokenize=False,
             add_generation_prompt=True, enable_thinking=False,
         ).split("{audio}")
         self.before = self.embed(self.tokens(before))
@@ -142,8 +142,8 @@ class Transcriber:
     def loss(self, examples):
         torch = self.torch
         sequences, labels = [], []
-        for prefix, (_, transcript) in zip(self.audio_prefixes(examples), examples):
-            target = self.tokens(transcript + "<|im_end|>")
+        for prefix, (_, reference) in zip(self.audio_prefixes(examples), examples):
+            target = self.tokens(reference + "<|im_end|>")
             sequences.append(torch.cat((prefix, self.embed(target))))
             labels.append(torch.cat((target.new_full((len(prefix),), -100), target)))
         padded = torch.nn.utils.rnn.pad_sequence(sequences, batch_first=True)

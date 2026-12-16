@@ -1,0 +1,72 @@
+# Stage 1 speech and Qwen text baselines
+
+The speech condition sends each benchmark recording through the Stage 1 projector and Qwen transcription model. The generated transcript becomes Qwen’s user message, matching the demo’s two-step architecture. The text condition sends the paired benchmark prompt straight to the same frozen Qwen decoder. Each response starts a fresh conversation. Each prompt gets one response per condition. Stage 2 preparation and training stay off.
+
+## Inputs and model
+
+| Setting | Value |
+| --- | --- |
+| VoiceBench IFEval | 100 prompts, representative sample with seed 42, dataset revision `b02edcef1330480be3a11bd6f7434ac32f05ad08` |
+| Big Bench Audio | 40 prompts, 10 per category from the fixed Hugging Face vibe subset, dataset revision `af7bb9c25b015792583ca4da3ee27ec62cb79fe6` |
+| Audio | Prepared mono 16 kHz PCM16 WAVs with the original question audio |
+| Text | Paired `prompt` from the same prepared manifest |
+| Decoder | `Qwen/Qwen3-4B` at `1cfa9a7208912126459214e8b04321603b3df60c`, bfloat16 with SDPA |
+| Audio encoder | `nvidia/stt_en_fastconformer_hybrid_large_pc` at `e60371c84e0d84d12d3ce5c94732022c8388b7ea`, dithering disabled |
+| Projector | `1125ba8ef374/epoch-1.safetensors` from `gpt-hear-stage1-runs`, SHA-256 `063c89b5a8d58265c767daf5aa14cc77fe2a0876caafbfef3e3de7f65ecbace1` |
+| ASR prompt | `Transcribe this audio. Output only the transcript.` |
+
+The run saves resolved model revisions, the projector SHA-256, both manifest SHA-256 values, and runtime settings to `run_config.json` alongside the predictions.
+
+| Benchmark | Manifest SHA-256 | Audio inventory SHA-256 |
+| --- | --- | --- |
+| VoiceBench IFEval | `6ee12f2b0e1a3a5aa84797a48fbdfd36e1c331a7fdc0b5e564ee62598108b207` | `022278c614887843c013f927fe7abd721fbbafa4fcadad6e8ea36eae180a6d53` |
+| Big Bench Audio | `d7aa977de5abc7334517a532a60db48f795b938e9aee0b96542ccc7d99accd49` | `3dfb1c6234808d748fa9b8df7b5cc7b4d125a718e6309c42b8cf2cb371b0c782` |
+
+Each audio inventory hashes one `relative_path sha256` line per recording, in manifest order, using UTF-8 and LF line endings.
+
+## Execution
+
+- One H100 with 80 GB, one Modal container, 4 CPUs, 16 GiB host RAM, and one-hour timeout. One model load serves both conditions and both benchmarks.
+- Batch size 24. Each benchmark is sorted by audio duration with ID as a tie-breaker. The saved rows are restored to manifest order. Big Bench Audio runs first.
+- Greedy decoding with one completion, no thinking, left padding, and `<|im_end|>` as the generation stop token. Maximum new tokens are 768 for transcription, 1,024 for IFEval answers, and 768 for Big Bench Audio answers. An empty transcript produces an empty speech answer.
+- PyTorch 2.7.1 with CUDA 12.6, Transformers 4.51.3, and NeMo 2.4.0 on Python 3.11. Seed 42 for Python, NumPy, and PyTorch. PyTorch deterministic algorithms are enabled, cuBLAS workspace is `:4096:8`, cuDNN benchmarking and TF32 matmul are disabled, and Hugging Face loads from the existing offline cache.
+
+Both input conditions use the same answer system prompt within each benchmark.
+
+> **VoiceBench IFEval** — You are a helpful assistant. Follow the user's instructions, including their formatting and length requirements.
+>
+> **Big Bench Audio** — Answer the user's question. Return only the final answer using the options when provided.
+
+For Big Bench Audio, the runner appends `Give only the final answer as a single choice or number.` to both user messages, after the transcript in the speech condition. The initial 96-token diagnostic cut off some explanations before the final answer. The reported Big Bench Audio scores use the rerun with the larger budget and this instruction.
+
+## Scoring
+
+- **VoiceBench IFEval** uses the official strict prompt pass rate at scorer revision `b56154172f2a57a43d29005de7d0471d748d70d1`. A prompt passes when the response passes all its instruction checks. Python and `langdetect` are seeded with 42 for each condition. The NLTK `punkt_tab.zip` used for scoring has SHA-256 `e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106`.
+- **Big Bench Audio** reports normalized answer accuracy, overall and by category. It compares extracted final choices and numeric answers to the published keys. For Web of Lies, an explicit assertion about the named person can also resolve a yes/no answer. Unrecognized outputs count as incorrect. This run uses deterministic answer matching. The [public leaderboard methodology](https://huggingface.co/blog/big-bench-audio-release) uses a Claude judge.
+
+## Reproduce
+
+```sh
+modal run -m eval.run_baselines --batch-size 24
+python -m pip install absl-py==2.3.1 immutabledict==4.2.1 langdetect==1.0.9 loguru==0.7.3 nltk==3.9.1 numpy==1.26.4
+python -m nltk.downloader punkt_tab
+python eval/score_baselines.py eval/results/<run-timestamp>
+```
+
+The inference command prints the output directory. It contains paired responses, generated speech transcripts, and scoring artifacts.
+
+## Results
+
+| Benchmark | Stage 1 speech → transcript → Qwen | Qwen text input | Speech minus text |
+| --- | ---: | ---: | ---: |
+| VoiceBench IFEval, strict prompts | 63/100 (63.0%) | 82/100 (82.0%) | −19.0 pp |
+| Big Bench Audio, normalized answers | 17/40 (42.5%) | 22/40 (55.0%) | −12.5 pp |
+
+| Big Bench Audio category | Speech | Text |
+| --- | ---: | ---: |
+| Formal fallacies | 5/10 | 5/10 |
+| Navigation | 6/10 | 5/10 |
+| Object counting | 4/10 | 5/10 |
+| Web of Lies | 2/10 | 7/10 |
+
+There were 8 unrecognized Big Bench Audio speech answers and 1 unrecognized text answer. The speech transcripts matched exactly across both Big Bench Audio passes on all 40 recordings. The stored predictions are in `eval/results/20261215T173956975065Z/`. Both jobs completed and released their GPU. [VoiceBench run](https://modal.com/apps/dxuanhuy2003/main/ap-QADZxMXEjtG8liZtqyZIUL) · [Corrected Big Bench Audio run](https://modal.com/apps/dxuanhuy2003/main/ap-3VGXtSFsCAAM68mJO2Vv7U)

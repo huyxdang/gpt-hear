@@ -1,5 +1,6 @@
 /data/librispeech/
 /data/eval_sets/
+/eval/results/
 /checkpoint/*.safetensors
 /misc/
 __pycache__/

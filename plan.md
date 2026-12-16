@@ -16,3 +16,7 @@ Run `python data/prepare_stage2_eval.py` with `numpy`, `pyarrow`, and `ffmpeg` i
 ## Test conditions
 
 Run the Stage 2 checkpoint on the spoken prompts and generate text responses in no-thinking mode. Score the first response to each item (pass@1), for **140 responses total**. Report the results as subset scores.
+
+## Recorded baselines
+
+The [baseline report](eval/baselines.md) records the Stage 1 speech pipeline and Qwen3-4B text results on the same 140 prompts, with exact model revisions, decoding settings, and scoring rules.

@@ -1,6 +1,7 @@
 """Serve the local microphone demo with inference on a Modal GPU."""
 
 import base64
+import errno
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -14,6 +15,7 @@ from train.stage1 import training_image
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PORT = 8765
 MAX_AUDIO_BYTES = 12 * 1024 * 1024
 MAX_AUDIO_SECONDS = 60
 MAX_REQUEST_BYTES = 4 * ((MAX_AUDIO_BYTES + 2) // 3) + 256 * 1024
@@ -147,11 +149,17 @@ def create_server(port, checkpoint_name, predict):
                 return
             self.send_json(200, result)
 
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    try:
+        return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE or port != DEFAULT_PORT:
+            raise
+        print(f"Port {DEFAULT_PORT} is busy. Choosing a free port.", flush=True)
+        return ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 
 
 @app.local_entrypoint()
-def main(checkpoint: str, port: int = 8765, warm_up: bool = True):
+def main(checkpoint: str, port: int = DEFAULT_PORT, warm_up: bool = True):
     if not re.fullmatch(r"[0-9a-f]{12}/epoch-[1-9][0-9]*\.safetensors", checkpoint):
         raise ValueError("Pass the checkpoint path from Stage 1, such as RUN_ID/epoch-1.safetensors.")
 
