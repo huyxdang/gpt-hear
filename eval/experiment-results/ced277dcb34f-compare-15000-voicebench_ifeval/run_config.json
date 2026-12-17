@@ -1,0 +1,31 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "decoder": "Qwen/Qwen3-4B",
+  "decoder_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "encoder": "nvidia/stt_en_fastconformer_hybrid_large_pc",
+  "encoder_revision": "e60371c84e0d84d12d3ce5c94732022c8388b7ea",
+  "projector": "1125ba8ef374/epoch-1.safetensors",
+  "projector_sha256": "063c89b5a8d58265c767daf5aa14cc77fe2a0876caafbfef3e3de7f65ecbace1",
+  "batch_size": 24,
+  "seed": 42,
+  "speech_input": "projected_audio_embeddings",
+  "answer_max_new_tokens": {
+    "voicebench_ifeval": 1024
+  },
+  "system_prompts": {
+    "voicebench_ifeval": "You are a helpful assistant. Follow the user's instructions, including their formatting and length requirements."
+  },
+  "benchmarks": {
+    "voicebench_ifeval": 345
+  },
+  "think": false,
+  "do_sample": false,
+  "big_bench_audio_suffix": null,
+  "manifest_sha256": {
+    "voicebench_ifeval": "48cca94349901516902998e4a4f7cf7f3de2c176909c606438e2dbe18bb35fb0"
+  },
+  "stage2_projector": "ced277dcb34f/clips-15000.safetensors",
+  "stage2_projector_sha256": "3d8cd0ce47f8853605c2578dc617709b985b4328481920339f8e08bc1b13acd4"
+}

@@ -1,0 +1,901 @@
+Task,Original ID,Original question,Original key,Original reply,Replacement ID,Replacement question,Replacement key,Replacement reply,Reply changed (normalized),Matches original key after swap,Matches replacement key
+formal_fallacies,233,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First, not being a niece of Ashley is sufficient for being a schoolmate of Latisha and a close friend of Jaime. Second, Bernice is a schoolmate of Latisha or a close friend of Jaime. In consequence, it is false that Bernice is a niece of Ashley.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,152,"""Here comes a perfectly valid argument: First premise: Every ingredient of Go for the Glow that is an ingredient of LIP TINTS is not an ingredient of LOTION APRES-RASAGE. We may conclude: No ingredient of LOTION APRES-RASAGE is an ingredient of LIP TINTS and, in the same time, an ingredient of Go for the Glow.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,214,"""Here comes a perfectly valid argument: There exists a workmate of Guadalupe who is an ancestor of Jewel while not a niece of Nelda. Nobody is neither a stepsister of Christine nor a niece of Nelda. So, necessarily, there exists a workmate of Guadalupe who is an ancestor of Jewel and a stepsister of Christine.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,90,"""Here comes a perfectly valid argument: To begin with, being an ingredient of Lacquer Aquadelic is necessary for being an ingredient of Fashion Week Chic. Moreover, no ingredient of Most Wanted that is an ingredient of Juicy Kitten is an ingredient of Lacquer Aquadelic. From this follows: Whatever is neither an ingredient of Juicy Kitten nor an ingredient of Most Wanted is an ingredient of Fashion Week Chic.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,97,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First premise: Being a regular consumer of Kiss My Face soap is necessary for being a regular user of Nag Champa soap. Second premise: Whoever is rare consumer of John Frieda shampoo is at least one of these: a regular consumer of Mrs. Meyer's soap, a regular user of Nag Champa soap or a regular user of René Furterer shampoo. Third premise: No regular consumer of Mrs. Meyer's soap is a regular consumer of Kiss My Face soap. Therefore, whoever is a rare consumer of John Frieda shampoo is not a regular consumer of Kiss My Face soap or a regular user of René Furterer shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,173,"""Here comes a perfectly valid argument: First of all, being an ingredient of Hair and Body Wash is sufficient for being an ingredient of Fungus Treatment. Next, every ingredient of Lip Gloss (BCMK) that is an ingredient of Fungus Treatment is also an ingredient of Eye Shadow (Bronze). Plus,everything that is an ingredient of Hair and Body Wash is an ingredient of Lip Gloss (BCMK), too. We may conclude that being an ingredient of Hair and Body Wash is sufficient for being an ingredient of Eye Shadow (Bronze).""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,236,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First of all, Donald is an infrequent user of CHI shampoo. Next, every infrequent user of CHI shampoo and every loyal buyer of Lifebuoy soap is an infrequent user of Natural Bar soap. It follows that Donald is an infrequent user of Natural Bar soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,62,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To begin with, some regular consumer of AXE shampoo is not an occasional purchaser of Sexy Hair shampoo. Moreover, everyone who is a regular user of Nubian Heritage soap is an occasional purchaser of Sexy Hair shampoo, too. From this follows: Somebody is a regular consumer of AXE shampoo and not a regular user of Nubian Heritage soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,211,"""Here comes a perfectly valid argument: First, being a daughter of Alicia is necessary for not being a niece of Theresa. Second, being a daughter of Alicia is necessary for not being a workmate of Pricilla. Third, every aunt of Dawn is a niece of Theresa and a workmate of Pricilla. We may conclude: Everyone who is an aunt of Dawn is a daughter of Alicia, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,20,"""Is Fred a fan of Liverpool? Are supporters of Real Madrid devotees of PSG? In European football, it is sometimes difficult to keep track of the mutual admiration and dislike. The following argument seeks to clarify some such relations: Every supporter of Tottenham Hotspur is not an expert of Trabzonspor AŞ and not a backer of US Sassuolo Calcio. Every backer of US Sassuolo Calcio who is an expert of Trabzonspor AŞ is a supporter of Tottenham Hotspur or a devotee of FC Zenit. In consequence, everyone who is not both an expert of Trabzonspor AŞ and a backer of US Sassuolo Calcio is a devotee of FC Zenit.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,169,"""Here comes a perfectly valid argument: To start with, nobody is neither a rare consumer of L'Oreal shampoo nor a loyal buyer of Dial soap. Now, everyone who is not a loyal buyer of Matrix shampoo is not both a loyal buyer of Dial soap and a rare consumer of Softsoap soap. Moreover, being a rare consumer of Softsoap soap is necessary for not being a rare consumer of L'Oreal shampoo. It follows that nobody is neither a rare consumer of L'Oreal shampoo nor a loyal buyer of Matrix shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,236,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First of all, Donald is an infrequent user of CHI shampoo. Next, every infrequent user of CHI shampoo and every loyal buyer of Lifebuoy soap is an infrequent user of Natural Bar soap. It follows that Donald is an infrequent user of Natural Bar soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,242,"""Here comes a perfectly valid argument: First, being an ingredient of CND VINYLUX is necessary for being an ingredient of Liquid Lips Catnip. Second, every ingredient of TV Paint Stick is not an ingredient of HIGHLIGHTER DUO or not an ingredient of Liquid Lips Catnip. Third, being an ingredient of CND VINYLUX is necessary for being an ingredient of HIGHLIGHTER DUO. We may conclude: Being an ingredient of CND VINYLUX is necessary for being an ingredient of TV Paint Stick.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,190,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: Being a half-brother of Guadalupe is necessary for being a half-brother of Ronald. Being an uncle of Tom is sufficient for being a half-brother of Guadalupe. To be a half-brother of Ronald or an uncle of Tom is necessary for being an ancestor of Francesco. So, necessarily, every ancestor of Francesco is a half-brother of Guadalupe.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,47,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, every close friend of Myra is neither a cousin of Sue nor a daughter of Tommy. We may conclude that no cousin of Sue and no daughter of Tommy is a close friend of Myra.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,169,"""Here comes a perfectly valid argument: To start with, nobody is neither a rare consumer of L'Oreal shampoo nor a loyal buyer of Dial soap. Now, everyone who is not a loyal buyer of Matrix shampoo is not both a loyal buyer of Dial soap and a rare consumer of Softsoap soap. Moreover, being a rare consumer of Softsoap soap is necessary for not being a rare consumer of L'Oreal shampoo. It follows that nobody is neither a rare consumer of L'Oreal shampoo nor a loyal buyer of Matrix shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,101,"""It is not always easy to grasp who is consuming which products. The following argument pertains to this question: First premise: Some frequent consumer of Kiss My Face soap is not an infrequent user of AXE shampoo. Second premise: Being a frequent consumer of Kiss My Face soap is necessary for being a regular user of Sexy Hair shampoo. Hence, not every infrequent user of AXE shampoo is a regular user of Sexy Hair shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,222,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, everyone who is an uncle of Dennis is a half-brother of Troy, too. Next, whoever is uncle of Dennis is at least one of these: a half-brother of Troy, a brother of Mathew or a classmate of Henry. Hence, every uncle of Dennis is either a brother of Mathew or a classmate of Henry, or both.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,152,"""Here comes a perfectly valid argument: First premise: Every ingredient of Go for the Glow that is an ingredient of LIP TINTS is not an ingredient of LOTION APRES-RASAGE. We may conclude: No ingredient of LOTION APRES-RASAGE is an ingredient of LIP TINTS and, in the same time, an ingredient of Go for the Glow.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,146,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: First of all, Thomas is neither a grandson of Tony nor a stepbrother of Andy. Next, whoever is neither a grandson of Tony nor a stepbrother of Andy is a workmate of Joseph. Hence, Thomas is a workmate of Joseph.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,VALID,True,True,True
+formal_fallacies,6,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: Every ingredient of Sahara Saphire is both an ingredient of Pink Lotion Soap and an ingredient of Brushless Mascara. Cocamide is an ingredient of Pink Lotion Soap. Therefore, Cocamide is an ingredient of Sahara Saphire.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,68,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: Every expert of AS Saint-Étienne is an admirer of FC Krasnodar. Every ex-fan of FC Sion is not an expert of AS Saint-Étienne or not an ex-fan of Osmanlıspor. Being an admirer of FC Krasnodar is necessary for being an ex-fan of Osmanlıspor. We may conclude: Being an ex-fan of FC Sion is sufficient for being an admirer of FC Krasnodar.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,62,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To begin with, some regular consumer of AXE shampoo is not an occasional purchaser of Sexy Hair shampoo. Moreover, everyone who is a regular user of Nubian Heritage soap is an occasional purchaser of Sexy Hair shampoo, too. From this follows: Somebody is a regular consumer of AXE shampoo and not a regular user of Nubian Heritage soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,47,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, every close friend of Myra is neither a cousin of Sue nor a daughter of Tommy. We may conclude that no cousin of Sue and no daughter of Tommy is a close friend of Myra.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,63,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First, Nick is a frequent consumer of Colgate-Palmolive soap. Second, being a frequent consumer of Burt's Bees soap or not being a frequent consumer of Colgate-Palmolive soap is sufficient for being an occasional purchaser of Redken shampoo. All this entails that it is not the case that Nick is an occasional purchaser of Redken shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,67,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: To begin with, nobody is neither an ancestor of Alvin nor a workmate of Tony. Moreover, whoever is a schoolmate of Keith is not an ancestor of Alvin. Therefore, everyone who is a schoolmate of Keith is a workmate of Tony, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,120,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: First premise: Being an ingredient of Totally Concealed is sufficient for not being an ingredient of Venus di Violet. All this entails that whatever is an ingredient of Venus di Violet is not an ingredient of Totally Concealed.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,185,"""Here comes a perfectly valid argument: First of all, everyone who is a close friend of Andy or an uncle of Reyes is also a classmate of Marvin. Next, Johnnie is a close friend of Andy. All this entails that Johnnie is a classmate of Marvin.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,VALID,True,True,True
+formal_fallacies,143,"""Is Siri a stepsister of Mary? Is Susan related to Kate? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To start with, Merle is a cousin of Annie. Now, whoever is not both a classmate of Hazel and a cousin of Annie is a great-grandmother of Doria. We may conclude that it is false that Merle is a great-grandmother of Doria.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,245,"""Here comes a perfectly valid argument: First, not being a fan of FC Slovan Liberec is sufficient for not being a critic of Real Sociedad de Fútbol. Second, every backer of Ferencvárosi TC is a critic of Real Sociedad de Fútbol. Therefore, every backer of Ferencvárosi TC is a fan of FC Slovan Liberec.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,138,"""Here comes a perfectly valid argument: To begin with, being an ex-supporter of Vitória SC is necessary for being an opponent to SønderjyskE. Moreover, whoever is neither a backer of PAOK FC nor an ex-supporter of Lyngby BK is a backer of Everton FC or an opponent to SønderjyskE.finally, every backer of Everton FC is an ex-supporter of Vitória SC. In consequence, whoever is not an ex-supporter of Vitória SC is however a backer of PAOK FC or an ex-supporter of Lyngby BK.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,74,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: Every ingredient of Hawaiian Punch is not an ingredient of Ice Queen Anyone? or not an ingredient of Exfoliating Balm. Everything that is an ingredient of Black Shadow is an ingredient of Hawaiian Punch, too. In consequence, every ingredient of Black Shadow is an ingredient of Exfoliating Balm and an ingredient of Ice Queen Anyone?.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,136,"""Here comes a perfectly valid argument: To start with, some sister of Doreen is a daughter of Melinda. Now, whoever is not a daughter of Melinda is a cousin of Leslie. From this follows: Some cousin of Leslie is not a sister of Doreen.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,138,"""Here comes a perfectly valid argument: To begin with, being an ex-supporter of Vitória SC is necessary for being an opponent to SønderjyskE. Moreover, whoever is neither a backer of PAOK FC nor an ex-supporter of Lyngby BK is a backer of Everton FC or an opponent to SønderjyskE.finally, every backer of Everton FC is an ex-supporter of Vitória SC. In consequence, whoever is not an ex-supporter of Vitória SC is however a backer of PAOK FC or an ex-supporter of Lyngby BK.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,146,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: First of all, Thomas is neither a grandson of Tony nor a stepbrother of Andy. Next, whoever is neither a grandson of Tony nor a stepbrother of Andy is a workmate of Joseph. Hence, Thomas is a workmate of Joseph.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,VALID,50,"""Here comes a perfectly valid argument: To start with, every aunt of Rosa who is a sister of Amanda is also a great-grandmother of Hellen. Now, it is not the case that Amy is an aunt of Rosa. Moreover, Amy is a sister of Amanda. Hence, Amy is not a great-grandmother of Hellen.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,True,False,True
+formal_fallacies,99,"""Here comes a perfectly valid argument: To start with, everyone who is both a rare consumer of Pantene shampoo and an occasional purchaser of Herbal Essences shampoo is a frequent consumer of Tom's of Maine soap or a regular user of Mysore soap. Now, every frequent consumer of Tom's of Maine soap is neither a rare consumer of Pantene shampoo nor an occasional purchaser of Herbal Essences shampoo. We may conclude that everyone who is not both a rare consumer of Pantene shampoo and an occasional purchaser of Herbal Essences shampoo is however a regular user of Mysore soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,231,"""Here comes a perfectly valid argument: First of all, every frequent consumer of Pre De Provence soap is not a rare consumer of Aussie shampoo and not a frequent consumer of Bio Ionic shampoo. From this follows: No frequent consumer of Bio Ionic shampoo and no rare consumer of Aussie shampoo is a frequent consumer of Pre De Provence soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,86,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To start with, every rare consumer of Pre De Provence soap is a frequent consumer of Sexy Hair shampoo. Now, being a rare consumer of Camay soap is necessary for being a rare consumer of Pre De Provence soap. Moreover, not every infrequent user of Organix Hair shampoo is both a frequent consumer of Sexy Hair shampoo and a rare consumer of Camay soap. So, necessarily, somebody is an infrequent user of Organix Hair shampoo and not a rare consumer of Pre De Provence soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,72,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To begin with, being a cousin of Lawrence is sufficient for being a schoolmate of Kenneth. Moreover, somebody is a close friend of Philip and not a schoolmate of Kenneth. All this entails that not every close friend of Philip is a cousin of Lawrence.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,222,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, everyone who is an uncle of Dennis is a half-brother of Troy, too. Next, whoever is uncle of Dennis is at least one of these: a half-brother of Troy, a brother of Mathew or a classmate of Henry. Hence, every uncle of Dennis is either a brother of Mathew or a classmate of Henry, or both.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,136,"""Here comes a perfectly valid argument: To start with, some sister of Doreen is a daughter of Melinda. Now, whoever is not a daughter of Melinda is a cousin of Leslie. From this follows: Some cousin of Leslie is not a sister of Doreen.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,195,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First, nobody is neither a workmate of Candida nor a classmate of Zenaida. So, necessarily, nobody is neither a classmate of Zenaida nor a workmate of Candida.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,8,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: First of all, not being an opponent to FC Utrecht is sufficient for not being an admirer of St Johnstone FC. All this entails that everyone who is an admirer of St Johnstone FC is an opponent to FC Utrecht, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,74,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: Every ingredient of Hawaiian Punch is not an ingredient of Ice Queen Anyone? or not an ingredient of Exfoliating Balm. Everything that is an ingredient of Black Shadow is an ingredient of Hawaiian Punch, too. In consequence, every ingredient of Black Shadow is an ingredient of Exfoliating Balm and an ingredient of Ice Queen Anyone?.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,150,"""Is Fred a fan of Liverpool? Are supporters of Real Madrid devotees of PSG? In European football, it is sometimes difficult to keep track of the mutual admiration and dislike. The following argument seeks to clarify some such relations: To begin with, every ex-fan of KKS Lech Poznań is not an opponent to FC Arouca or not an admirer of FC Dinamo Minsk. Moreover, everyone who is a follower of Tottenham Hotspur is an ex-fan of KKS Lech Poznań, too. It follows that no follower of Tottenham Hotspur is an admirer of FC Dinamo Minsk or an opponent to FC Arouca.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,VALID,True,False,False
+formal_fallacies,53,"""Is Siri a stepsister of Mary? Is Susan related to Kate? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To begin with, no great-grandmother of Doreen is a half-sister of Kathy. Moreover, every great-grandmother of Doreen is a workmate of Inocencia or an ancestor of Wanda or a half-sister of Kathy. Finally, being a great-grandmother of Doreen is sufficient for not being a workmate of Inocencia. So, necessarily, every great-grandmother of Doreen is an ancestor of Wanda.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,101,"""It is not always easy to grasp who is consuming which products. The following argument pertains to this question: First premise: Some frequent consumer of Kiss My Face soap is not an infrequent user of AXE shampoo. Second premise: Being a frequent consumer of Kiss My Face soap is necessary for being a regular user of Sexy Hair shampoo. Hence, not every infrequent user of AXE shampoo is a regular user of Sexy Hair shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,133,"""It is not always easy to grasp who is consuming which products. The following argument pertains to this question: First of all, every occasional purchaser of Matrix shampoo is an occasional purchaser of Organix Hair shampoo. Next, Linda is an occasional purchaser of Organix Hair shampoo. It follows that Linda is an occasional purchaser of Matrix shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,60,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: First, every expert of PFC Ludogorets 1945 is an ex-fan of KF Skënderbeu. Second, every expert of PFC Ludogorets 1945 is an opponent to OGC Nice. Third, some fan of Burnley FC is an opponent to OGC Nice and an ex-fan of KF Skënderbeu. It follows that some fan of Burnley FC is an expert of PFC Ludogorets 1945.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,67,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: To begin with, nobody is neither an ancestor of Alvin nor a workmate of Tony. Moreover, whoever is a schoolmate of Keith is not an ancestor of Alvin. Therefore, everyone who is a schoolmate of Keith is a workmate of Tony, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,61,"""Here comes a perfectly valid argument: Every uncle of Harvey is not an ancestor of Adrian and not a nephew of Ward. In consequence, no nephew of Ward and no ancestor of Adrian is an uncle of Harvey.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,90,"""Here comes a perfectly valid argument: To begin with, being an ingredient of Lacquer Aquadelic is necessary for being an ingredient of Fashion Week Chic. Moreover, no ingredient of Most Wanted that is an ingredient of Juicy Kitten is an ingredient of Lacquer Aquadelic. From this follows: Whatever is neither an ingredient of Juicy Kitten nor an ingredient of Most Wanted is an ingredient of Fashion Week Chic.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,97,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First premise: Being a regular consumer of Kiss My Face soap is necessary for being a regular user of Nag Champa soap. Second premise: Whoever is rare consumer of John Frieda shampoo is at least one of these: a regular consumer of Mrs. Meyer's soap, a regular user of Nag Champa soap or a regular user of René Furterer shampoo. Third premise: No regular consumer of Mrs. Meyer's soap is a regular consumer of Kiss My Face soap. Therefore, whoever is a rare consumer of John Frieda shampoo is not a regular consumer of Kiss My Face soap or a regular user of René Furterer shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,8,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: First of all, not being an opponent to FC Utrecht is sufficient for not being an admirer of St Johnstone FC. All this entails that everyone who is an admirer of St Johnstone FC is an opponent to FC Utrecht, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,63,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: First, Nick is a frequent consumer of Colgate-Palmolive soap. Second, being a frequent consumer of Burt's Bees soap or not being a frequent consumer of Colgate-Palmolive soap is sufficient for being an occasional purchaser of Redken shampoo. All this entails that it is not the case that Nick is an occasional purchaser of Redken shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,160,"""Here comes a perfectly valid argument: First of all, being a classmate of Williams is necessary for not being a workmate of Leslie. Next, being a classmate of Williams is necessary for not being a great-grandfather of Joseph. Plus,every cousin of Tony is a workmate of Leslie and a great-grandfather of Joseph. Therefore, everyone who is a cousin of Tony is a classmate of Williams, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,214,"""Here comes a perfectly valid argument: There exists a workmate of Guadalupe who is an ancestor of Jewel while not a niece of Nelda. Nobody is neither a stepsister of Christine nor a niece of Nelda. So, necessarily, there exists a workmate of Guadalupe who is an ancestor of Jewel and a stepsister of Christine.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,173,"""Here comes a perfectly valid argument: First of all, being an ingredient of Hair and Body Wash is sufficient for being an ingredient of Fungus Treatment. Next, every ingredient of Lip Gloss (BCMK) that is an ingredient of Fungus Treatment is also an ingredient of Eye Shadow (Bronze). Plus,everything that is an ingredient of Hair and Body Wash is an ingredient of Lip Gloss (BCMK), too. We may conclude that being an ingredient of Hair and Body Wash is sufficient for being an ingredient of Eye Shadow (Bronze).""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,53,"""Is Siri a stepsister of Mary? Is Susan related to Kate? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To begin with, no great-grandmother of Doreen is a half-sister of Kathy. Moreover, every great-grandmother of Doreen is a workmate of Inocencia or an ancestor of Wanda or a half-sister of Kathy. Finally, being a great-grandmother of Doreen is sufficient for not being a workmate of Inocencia. So, necessarily, every great-grandmother of Doreen is an ancestor of Wanda.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,50,"""Here comes a perfectly valid argument: To start with, every aunt of Rosa who is a sister of Amanda is also a great-grandmother of Hellen. Now, it is not the case that Amy is an aunt of Rosa. Moreover, Amy is a sister of Amanda. Hence, Amy is not a great-grandmother of Hellen.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,141,"""Here comes a perfectly valid argument: First, everything that is both an ingredient of DAGGER TATTOO LINER and an ingredient of AMANDE MILK VEIL is not an ingredient of All Wrapped Up. Second, being an ingredient of All Wrapped Up is necessary for being an ingredient of Gloss cuivre nacre. Hence, whatever is not an ingredient of DAGGER TATTOO LINER and not an ingredient of AMANDE MILK VEIL is however an ingredient of Gloss cuivre nacre.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,72,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To begin with, being a cousin of Lawrence is sufficient for being a schoolmate of Kenneth. Moreover, somebody is a close friend of Philip and not a schoolmate of Kenneth. All this entails that not every close friend of Philip is a cousin of Lawrence.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,33,"""Here comes a perfectly valid argument: To begin with, whatever is an ingredient of Vertica Rush and an ingredient of Liqua Versa Gel is not an ingredient of Eyeshadow Quad. It follows that every ingredient of Eyeshadow Quad is not an ingredient of Liqua Versa Gel or not an ingredient of Vertica Rush.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,141,"""Here comes a perfectly valid argument: First, everything that is both an ingredient of DAGGER TATTOO LINER and an ingredient of AMANDE MILK VEIL is not an ingredient of All Wrapped Up. Second, being an ingredient of All Wrapped Up is necessary for being an ingredient of Gloss cuivre nacre. Hence, whatever is not an ingredient of DAGGER TATTOO LINER and not an ingredient of AMANDE MILK VEIL is however an ingredient of Gloss cuivre nacre.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,242,"""Here comes a perfectly valid argument: First, being an ingredient of CND VINYLUX is necessary for being an ingredient of Liquid Lips Catnip. Second, every ingredient of TV Paint Stick is not an ingredient of HIGHLIGHTER DUO or not an ingredient of Liquid Lips Catnip. Third, being an ingredient of CND VINYLUX is necessary for being an ingredient of HIGHLIGHTER DUO. We may conclude: Being an ingredient of CND VINYLUX is necessary for being an ingredient of TV Paint Stick.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,33,"""Here comes a perfectly valid argument: To begin with, whatever is an ingredient of Vertica Rush and an ingredient of Liqua Versa Gel is not an ingredient of Eyeshadow Quad. It follows that every ingredient of Eyeshadow Quad is not an ingredient of Liqua Versa Gel or not an ingredient of Vertica Rush.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,109,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, it is not the case that Santo is a grandson of Lance. Next, being a nephew of Ned or a cousin of Tony is sufficient for being a grandson of Lance. Hence, it is not the case that Santo is a nephew of Ned or a cousin of Tony.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,30,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: To start with, every opponent to FC Dnipro is an opponent to West Ham United FC or an expert of SCR Altach. Now, being a backer of Chelsea FC is necessary for not being an expert of SCR Altach. Moreover, nobody is neither an opponent to West Ham United FC nor a backer of Chelsea FC. All this entails that being a backer of Chelsea FC is necessary for being an opponent to FC Dnipro.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,99,"""Here comes a perfectly valid argument: To start with, everyone who is both a rare consumer of Pantene shampoo and an occasional purchaser of Herbal Essences shampoo is a frequent consumer of Tom's of Maine soap or a regular user of Mysore soap. Now, every frequent consumer of Tom's of Maine soap is neither a rare consumer of Pantene shampoo nor an occasional purchaser of Herbal Essences shampoo. We may conclude that everyone who is not both a rare consumer of Pantene shampoo and an occasional purchaser of Herbal Essences shampoo is however a regular user of Mysore soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,168,"""Here comes a perfectly valid argument: No occasional purchaser of Purpose soap is a rare consumer of Bumble and bumble shampoo or an occasional purchaser of Organic Fiji soap. Hence, no occasional purchaser of Organic Fiji soap and no rare consumer of Bumble and bumble shampoo is an occasional purchaser of Purpose soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,96,"""Here comes a perfectly valid argument: First of all, being an ingredient of Gorgeous is necessary for not being an ingredient of Baked Eyeshadow. Next, something is not an ingredient of Gorgeous and, in addition, not an ingredient of Coverage Duo or not an ingredient of Deternined. Hence, there is something that is an ingredient of Baked Eyeshadow and not both an ingredient of Coverage Duo and an ingredient of Deternined.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,68,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: Every expert of AS Saint-Étienne is an admirer of FC Krasnodar. Every ex-fan of FC Sion is not an expert of AS Saint-Étienne or not an ex-fan of Osmanlıspor. Being an admirer of FC Krasnodar is necessary for being an ex-fan of Osmanlıspor. We may conclude: Being an ex-fan of FC Sion is sufficient for being an admirer of FC Krasnodar.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,209,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To start with, being a regular consumer of Lever soap is necessary for being a frequent consumer of Nubian Heritage soap. Now, every regular consumer of Lever soap is not a regular user of Biolage shampoo or not a loyal buyer of Lush soap. We may conclude: Everyone who is a frequent consumer of Nubian Heritage soap is also a loyal buyer of Lush soap and a regular user of Biolage shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,61,"""Here comes a perfectly valid argument: Every uncle of Harvey is not an ancestor of Adrian and not a nephew of Ward. In consequence, no nephew of Ward and no ancestor of Adrian is an uncle of Harvey.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,172,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: First of all, whoever is not a half-brother of Steven is a great-grandfather of Craig. Next, there is somebody who is a great-grandfather of Craig and, in addition, not an ancestor of Jordon or not a stepbrother of Gustavo. It follows that not every half-brother of Steven is both an ancestor of Jordon and a stepbrother of Gustavo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,VALID,True,True,False
+formal_fallacies,216,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: To start with, no admirer of CFR 1907 Cluj is an expert of Inverness Caledonian Thistle FC. Now, being an expert of Inverness Caledonian Thistle FC is necessary for being an ex-fan of FC Viitorul. It follows that being an admirer of CFR 1907 Cluj is necessary for not being an ex-fan of FC Viitorul.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,160,"""Here comes a perfectly valid argument: First of all, being a classmate of Williams is necessary for not being a workmate of Leslie. Next, being a classmate of Williams is necessary for not being a great-grandfather of Joseph. Plus,every cousin of Tony is a workmate of Leslie and a great-grandfather of Joseph. Therefore, everyone who is a cousin of Tony is a classmate of Williams, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,96,"""Here comes a perfectly valid argument: First of all, being an ingredient of Gorgeous is necessary for not being an ingredient of Baked Eyeshadow. Next, something is not an ingredient of Gorgeous and, in addition, not an ingredient of Coverage Duo or not an ingredient of Deternined. Hence, there is something that is an ingredient of Baked Eyeshadow and not both an ingredient of Coverage Duo and an ingredient of Deternined.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,30,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: To start with, every opponent to FC Dnipro is an opponent to West Ham United FC or an expert of SCR Altach. Now, being a backer of Chelsea FC is necessary for not being an expert of SCR Altach. Moreover, nobody is neither an opponent to West Ham United FC nor a backer of Chelsea FC. All this entails that being a backer of Chelsea FC is necessary for being an opponent to FC Dnipro.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,209,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To start with, being a regular consumer of Lever soap is necessary for being a frequent consumer of Nubian Heritage soap. Now, every regular consumer of Lever soap is not a regular user of Biolage shampoo or not a loyal buyer of Lush soap. We may conclude: Everyone who is a frequent consumer of Nubian Heritage soap is also a loyal buyer of Lush soap and a regular user of Biolage shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,86,"""Consumer research aims at understanding whether users of some products also tend to consume other ones, or not. The following argument seeks to clarify some such relations: To start with, every rare consumer of Pre De Provence soap is a frequent consumer of Sexy Hair shampoo. Now, being a rare consumer of Camay soap is necessary for being a rare consumer of Pre De Provence soap. Moreover, not every infrequent user of Organix Hair shampoo is both a frequent consumer of Sexy Hair shampoo and a rare consumer of Camay soap. So, necessarily, somebody is an infrequent user of Organix Hair shampoo and not a rare consumer of Pre De Provence soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,185,"""Here comes a perfectly valid argument: First of all, everyone who is a close friend of Andy or an uncle of Reyes is also a classmate of Marvin. Next, Johnnie is a close friend of Andy. All this entails that Johnnie is a classmate of Marvin.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,VALID,233,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First, not being a niece of Ashley is sufficient for being a schoolmate of Latisha and a close friend of Jaime. Second, Bernice is a schoolmate of Latisha or a close friend of Jaime. In consequence, it is false that Bernice is a niece of Ashley.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,True,False,True
+formal_fallacies,20,"""Is Fred a fan of Liverpool? Are supporters of Real Madrid devotees of PSG? In European football, it is sometimes difficult to keep track of the mutual admiration and dislike. The following argument seeks to clarify some such relations: Every supporter of Tottenham Hotspur is not an expert of Trabzonspor AŞ and not a backer of US Sassuolo Calcio. Every backer of US Sassuolo Calcio who is an expert of Trabzonspor AŞ is a supporter of Tottenham Hotspur or a devotee of FC Zenit. In consequence, everyone who is not both an expert of Trabzonspor AŞ and a backer of US Sassuolo Calcio is a devotee of FC Zenit.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,143,"""Is Siri a stepsister of Mary? Is Susan related to Kate? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: To start with, Merle is a cousin of Annie. Now, whoever is not both a classmate of Hazel and a cousin of Annie is a great-grandmother of Doria. We may conclude that it is false that Merle is a great-grandmother of Doria.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,True,True
+formal_fallacies,245,"""Here comes a perfectly valid argument: First, not being a fan of FC Slovan Liberec is sufficient for not being a critic of Real Sociedad de Fútbol. Second, every backer of Ferencvárosi TC is a critic of Real Sociedad de Fútbol. Therefore, every backer of Ferencvárosi TC is a fan of FC Slovan Liberec.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,216,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: To start with, no admirer of CFR 1907 Cluj is an expert of Inverness Caledonian Thistle FC. Now, being an expert of Inverness Caledonian Thistle FC is necessary for being an ex-fan of FC Viitorul. It follows that being an admirer of CFR 1907 Cluj is necessary for not being an ex-fan of FC Viitorul.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,172,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: First of all, whoever is not a half-brother of Steven is a great-grandfather of Craig. Next, there is somebody who is a great-grandfather of Craig and, in addition, not an ancestor of Jordon or not a stepbrother of Gustavo. It follows that not every half-brother of Steven is both an ancestor of Jordon and a stepbrother of Gustavo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,VALID,120,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: First premise: Being an ingredient of Totally Concealed is sufficient for not being an ingredient of Venus di Violet. All this entails that whatever is an ingredient of Venus di Violet is not an ingredient of Totally Concealed.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,True,True,False
+formal_fallacies,231,"""Here comes a perfectly valid argument: First of all, every frequent consumer of Pre De Provence soap is not a rare consumer of Aussie shampoo and not a frequent consumer of Bio Ionic shampoo. From this follows: No frequent consumer of Bio Ionic shampoo and no rare consumer of Aussie shampoo is a frequent consumer of Pre De Provence soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,133,"""It is not always easy to grasp who is consuming which products. The following argument pertains to this question: First of all, every occasional purchaser of Matrix shampoo is an occasional purchaser of Organix Hair shampoo. Next, Linda is an occasional purchaser of Organix Hair shampoo. It follows that Linda is an occasional purchaser of Matrix shampoo.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+formal_fallacies,60,"""Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? The following argument pertains to this question: First, every expert of PFC Ludogorets 1945 is an ex-fan of KF Skënderbeu. Second, every expert of PFC Ludogorets 1945 is an opponent to OGC Nice. Third, some fan of Burnley FC is an opponent to OGC Nice and an ex-fan of KF Skënderbeu. It follows that some fan of Burnley FC is an expert of PFC Ludogorets 1945.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,168,"""Here comes a perfectly valid argument: No occasional purchaser of Purpose soap is a rare consumer of Bumble and bumble shampoo or an occasional purchaser of Organic Fiji soap. Hence, no occasional purchaser of Organic Fiji soap and no rare consumer of Bumble and bumble shampoo is an occasional purchaser of Purpose soap.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,True,False
+formal_fallacies,109,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First of all, it is not the case that Santo is a grandson of Lance. Next, being a nephew of Ned or a cousin of Tony is sufficient for being a grandson of Lance. Hence, it is not the case that Santo is a nephew of Ned or a cousin of Tony.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,195,"""It is not always easy to see who is related to whom -- and in which ways. The following argument pertains to this question: First, nobody is neither a workmate of Candida nor a classmate of Zenaida. So, necessarily, nobody is neither a classmate of Zenaida nor a workmate of Candida.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,False,False,False
+formal_fallacies,150,"""Is Fred a fan of Liverpool? Are supporters of Real Madrid devotees of PSG? In European football, it is sometimes difficult to keep track of the mutual admiration and dislike. The following argument seeks to clarify some such relations: To begin with, every ex-fan of KKS Lech Poznań is not an opponent to FC Arouca or not an admirer of FC Dinamo Minsk. Moreover, everyone who is a follower of Tottenham Hotspur is an ex-fan of KKS Lech Poznań, too. It follows that no follower of Tottenham Hotspur is an admirer of FC Dinamo Minsk or an opponent to FC Arouca.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,VALID,211,"""Here comes a perfectly valid argument: First, being a daughter of Alicia is necessary for not being a niece of Theresa. Second, being a daughter of Alicia is necessary for not being a workmate of Pricilla. Third, every aunt of Dawn is a niece of Theresa and a workmate of Pricilla. We may conclude: Everyone who is an aunt of Dawn is a daughter of Alicia, too.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,True,True,True
+formal_fallacies,190,"""Is Fred a cousin of Robert? Is Joe related to Bob? In large families, it is sometimes difficult to keep track of all one's relatives. The following argument seeks to clarify some such relations: Being a half-brother of Guadalupe is necessary for being a half-brother of Ronald. Being an uncle of Tom is sufficient for being a half-brother of Guadalupe. To be a half-brother of Ronald or an uncle of Tom is necessary for being an ancestor of Francesco. So, necessarily, every ancestor of Francesco is a half-brother of Guadalupe.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",valid,INVALID,6,"""Is Titanium oxide an ingredient of my washing power? Which chemicals does my perfume contain? It is really difficult to keep track of all chemicals one is regularly exposed to. The following argument seeks to clarify some such relations: Every ingredient of Sahara Saphire is both an ingredient of Pink Lotion Soap and an ingredient of Brushless Mascara. Cocamide is an ingredient of Pink Lotion Soap. Therefore, Cocamide is an ingredient of Sahara Saphire.""
+Is the argument, given the explicitly stated premises, deductively valid or invalid?
+Options:
+- valid 
+- invalid. Answer the question",invalid,INVALID,False,False,True
+navigate,250,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step backward. Take 9 steps left. Take 2 steps backward. Take 6 steps forward. Take 4 steps forward. Take 4 steps backward. Take 3 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,374,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps right. Take 10 steps left. Take 10 steps backward. Take 3 steps backward. Take 5 steps backward. Take 8 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,331,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps forward. Take 9 steps right. Take 2 steps forward. Take 10 steps backward. Take 9 steps left.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,353,"If you follow these instructions, do you return to the starting point? Turn left. Take 7 steps. Turn left. Turn left. Take 9 steps. Take 2 steps. Turn left. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,True,False
+navigate,341,"If you follow these instructions, do you return to the starting point? Turn left. Take 9 steps. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,429,"If you follow these instructions, do you return to the starting point? Take 6 steps. Take 2 steps. Take 2 steps. Turn left. Take 5 steps. Take 8 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,False,False
+navigate,368,"If you follow these instructions, do you return to the starting point? Always face forward. Take 4 steps backward. Take 8 steps forward. Take 10 steps backward. Take 2 steps forward. Take 4 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,265,"If you follow these instructions, do you return to the starting point? Turn left. Turn right. Turn around. Turn left. Take 4 steps. Turn left. Turn around. Take 3 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,398,"If you follow these instructions, do you return to the starting point? Take 1 step. Take 5 steps. Take 1 step. Turn left. Turn left. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,277,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps forward. Take 5 steps backward. Take 5 steps left. Take 5 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,285,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps forward. Take 4 steps backward. Take 4 steps backward. Take 5 steps forward. Take 7 steps forward. Take 10 steps backward. Take 1 step backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,420,"If you follow these instructions, do you return to the starting point? Turn right. Take 10 steps. Turn around. Take 10 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,False,True,True
+navigate,324,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps left. Take 7 steps forward. Take 9 steps right. Take 7 steps left. Take 7 steps backward. Take 8 steps right. Take 10 steps left. Take 1 step backward. Take 1 step forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,287,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps right. Take 5 steps right. Take 7 steps left. Take 3 steps left. Take 7 steps left. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,284,"If you follow these instructions, do you return to the starting point? Take 7 steps. Take 8 steps. Turn right. Turn right. Take 1 step. Take 7 steps. Take 6 steps. Take 1 step.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,297,"If you follow these instructions, do you return to the starting point? Turn left. Turn around. Take 1 step. Take 10 steps. Turn around. Take 7 steps. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,True,True
+navigate,359,"If you follow these instructions, do you return to the starting point? Take 10 steps. Take 8 steps. Turn left. Take 3 steps. Take 1 step. Take 6 steps. Take 7 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,448,"If you follow these instructions, do you return to the starting point? Take 3 steps. Take 5 steps. Turn around. Take 3 steps. Take 5 steps. Turn right. Turn right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,420,"If you follow these instructions, do you return to the starting point? Turn right. Take 10 steps. Turn around. Take 10 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,388,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step right. Take 4 steps forward. Take 8 steps forward. Take 6 steps backward. Take 1 step left. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,353,"If you follow these instructions, do you return to the starting point? Turn left. Take 7 steps. Turn left. Turn left. Take 9 steps. Take 2 steps. Turn left. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,416,"If you follow these instructions, do you return to the starting point? Take 2 steps. Take 1 step. Take 8 steps. Take 4 steps. Turn right. Turn right. Take 4 steps. Turn left. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,390,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps left. Take 8 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,328,"If you follow these instructions, do you return to the starting point? Always face forward. Take 5 steps right. Take 8 steps backward. Take 1 step right. Take 7 steps backward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,443,"If you follow these instructions, do you return to the starting point? Take 3 steps. Turn right. Turn left. Take 5 steps. Take 10 steps. Take 7 steps. Turn left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,425,"If you follow these instructions, do you return to the starting point? Take 2 steps. Take 10 steps. Turn around. Take 6 steps. Turn left. Turn right. Take 6 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,383,"If you follow these instructions, do you return to the starting point? Take 5 steps. Take 4 steps. Turn around. Take 10 steps. Take 8 steps. Turn around. Take 2 steps. Take 7 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,430,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left. Take 7 steps right. Take 4 steps backward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,416,"If you follow these instructions, do you return to the starting point? Take 2 steps. Take 1 step. Take 8 steps. Take 4 steps. Turn right. Turn right. Take 4 steps. Turn left. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes,343,"If you follow these instructions, do you return to the starting point? Take 7 steps. Turn around. Take 10 steps. Take 2 steps. Turn around. Take 5 steps. Turn left.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,346,"If you follow these instructions, do you return to the starting point? Take 6 steps. Turn right. Turn right. Take 7 steps. Turn around. Take 1 step.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,375,"If you follow these instructions, do you return to the starting point? Turn right. Take 2 steps. Take 8 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,True,False
+navigate,429,"If you follow these instructions, do you return to the starting point? Take 6 steps. Take 2 steps. Take 2 steps. Turn left. Take 5 steps. Take 8 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,262,"If you follow these instructions, do you return to the starting point? Take 3 steps. Turn around. Take 3 steps. Turn right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,480,"If you follow these instructions, do you return to the starting point? Take 9 steps. Turn around. Take 9 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,424,"If you follow these instructions, do you return to the starting point? Take 1 step. Take 2 steps. Turn right. Take 6 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,True,False
+navigate,265,"If you follow these instructions, do you return to the starting point? Turn left. Turn right. Turn around. Turn left. Take 4 steps. Turn left. Turn around. Take 3 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,464,"If you follow these instructions, do you return to the starting point? Always face forward. Take 3 steps right. Take 1 step backward. Take 6 steps left. Take 1 step forward. Take 3 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,287,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps right. Take 5 steps right. Take 7 steps left. Take 3 steps left. Take 7 steps left. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,331,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps forward. Take 9 steps right. Take 2 steps forward. Take 10 steps backward. Take 9 steps left.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,True,True
+navigate,424,"If you follow these instructions, do you return to the starting point? Take 1 step. Take 2 steps. Turn right. Take 6 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,446,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps forward. Take 8 steps left. Take 3 steps backward. Take 7 steps right. Take 2 steps forward. Take 4 steps forward. Take 10 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,483,"If you follow these instructions, do you return to the starting point? Always face forward. Take 5 steps backward. Take 4 steps backward. Take 9 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,496,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps right. Take 9 steps left. Take 5 steps left. Take 8 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,The answer is 2.,True,False,False
+navigate,430,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left. Take 7 steps right. Take 4 steps backward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,286,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps forward. Take 7 steps left. Take 5 steps backward. Take 4 steps right. Take 3 steps right. Take 4 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,286,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps forward. Take 7 steps left. Take 5 steps backward. Take 4 steps right. Take 3 steps right. Take 4 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,492,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps left. Take 8 steps right. Take 10 steps backward. Take 4 steps left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,270,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps backward. Take 6 steps forward. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,383,"If you follow these instructions, do you return to the starting point? Take 5 steps. Take 4 steps. Turn around. Take 10 steps. Take 8 steps. Turn around. Take 2 steps. Take 7 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,464,"If you follow these instructions, do you return to the starting point? Always face forward. Take 3 steps right. Take 1 step backward. Take 6 steps left. Take 1 step forward. Take 3 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,285,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps forward. Take 4 steps backward. Take 4 steps backward. Take 5 steps forward. Take 7 steps forward. Take 10 steps backward. Take 1 step backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,True,True
+navigate,328,"If you follow these instructions, do you return to the starting point? Always face forward. Take 5 steps right. Take 8 steps backward. Take 1 step right. Take 7 steps backward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,284,"If you follow these instructions, do you return to the starting point? Take 7 steps. Take 8 steps. Turn right. Turn right. Take 1 step. Take 7 steps. Take 6 steps. Take 1 step.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,401,"If you follow these instructions, do you return to the starting point? Take 9 steps. Turn left. Turn left. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,442,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps backward. Take 9 steps backward. Take 9 steps backward. Take 9 steps left. Take 10 steps right. Take 3 steps right. Take 3 steps forward. Take 9 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,491,"If you follow these instructions, do you return to the starting point? Take 10 steps. Turn around. Turn right. Turn left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,270,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps backward. Take 6 steps forward. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,False,False
+navigate,369,"If you follow these instructions, do you return to the starting point? Always face forward. Take 3 steps forward. Take 3 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,294,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps forward. Take 7 steps backward. Take 10 steps backward. Take 10 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,True,True
+navigate,277,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps forward. Take 5 steps backward. Take 5 steps left. Take 5 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,341,"If you follow these instructions, do you return to the starting point? Turn left. Take 9 steps. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,262,"If you follow these instructions, do you return to the starting point? Take 3 steps. Turn around. Take 3 steps. Turn right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,250,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step backward. Take 9 steps left. Take 2 steps backward. Take 6 steps forward. Take 4 steps forward. Take 4 steps backward. Take 3 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,374,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps right. Take 10 steps left. Take 10 steps backward. Take 3 steps backward. Take 5 steps backward. Take 8 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,368,"If you follow these instructions, do you return to the starting point? Always face forward. Take 4 steps backward. Take 8 steps forward. Take 10 steps backward. Take 2 steps forward. Take 4 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,False,False,True
+navigate,496,"If you follow these instructions, do you return to the starting point? Always face forward. Take 6 steps right. Take 9 steps left. Take 5 steps left. Take 8 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,The answer is 2.,450,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps left. Take 10 steps forward. Take 9 steps right. Take 10 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,True,True,True
+navigate,495,"If you follow these instructions, do you return to the starting point? Turn left. Take 9 steps. Take 3 steps. Turn right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,360,"If you follow these instructions, do you return to the starting point? Turn around. Turn left. Take 6 steps. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,False,False,False
+navigate,343,"If you follow these instructions, do you return to the starting point? Take 7 steps. Turn around. Take 10 steps. Take 2 steps. Turn around. Take 5 steps. Turn left.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,398,"If you follow these instructions, do you return to the starting point? Take 1 step. Take 5 steps. Take 1 step. Turn left. Turn left. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,492,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps left. Take 8 steps right. Take 10 steps backward. Take 4 steps left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,282,"If you follow these instructions, do you return to the starting point? Take 10 steps. Turn left. Turn left. Take 10 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,294,"If you follow these instructions, do you return to the starting point? Always face forward. Take 7 steps forward. Take 7 steps backward. Take 10 steps backward. Take 10 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,369,"If you follow these instructions, do you return to the starting point? Always face forward. Take 3 steps forward. Take 3 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,False,True,True
+navigate,375,"If you follow these instructions, do you return to the starting point? Turn right. Take 2 steps. Take 8 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,480,"If you follow these instructions, do you return to the starting point? Take 9 steps. Turn around. Take 9 steps. Turn around.
+Options:
+- Yes
+- No. Answer the question",yes,Yes.,False,False,True
+navigate,297,"If you follow these instructions, do you return to the starting point? Turn left. Turn around. Take 1 step. Take 10 steps. Turn around. Take 7 steps. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,390,"If you follow these instructions, do you return to the starting point? Always face forward. Take 8 steps left. Take 8 steps right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,True,True
+navigate,442,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps backward. Take 9 steps backward. Take 9 steps backward. Take 9 steps left. Take 10 steps right. Take 3 steps right. Take 3 steps forward. Take 9 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,401,"If you follow these instructions, do you return to the starting point? Take 9 steps. Turn left. Turn left. Take 9 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,448,"If you follow these instructions, do you return to the starting point? Take 3 steps. Take 5 steps. Turn around. Take 3 steps. Take 5 steps. Turn right. Turn right.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,359,"If you follow these instructions, do you return to the starting point? Take 10 steps. Take 8 steps. Turn left. Take 3 steps. Take 1 step. Take 6 steps. Take 7 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,360,"If you follow these instructions, do you return to the starting point? Turn around. Turn left. Take 6 steps. Take 4 steps.
+Options:
+- Yes
+- No. Answer the question",no,Yes.,491,"If you follow these instructions, do you return to the starting point? Take 10 steps. Turn around. Turn right. Turn left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,False,False
+navigate,425,"If you follow these instructions, do you return to the starting point? Take 2 steps. Take 10 steps. Turn around. Take 6 steps. Turn left. Turn right. Take 6 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,495,"If you follow these instructions, do you return to the starting point? Turn left. Take 9 steps. Take 3 steps. Turn right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,446,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps forward. Take 8 steps left. Take 3 steps backward. Take 7 steps right. Take 2 steps forward. Take 4 steps forward. Take 10 steps forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,363,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left. Take 10 steps right. Take 7 steps backward. Take 7 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,363,"If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left. Take 10 steps right. Take 7 steps backward. Take 7 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,443,"If you follow these instructions, do you return to the starting point? Take 3 steps. Turn right. Turn left. Take 5 steps. Take 10 steps. Take 7 steps. Turn left.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,381,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step right. Take 2 steps forward. Take 2 steps right. Take 4 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,346,"If you follow these instructions, do you return to the starting point? Take 6 steps. Turn right. Turn right. Take 7 steps. Turn around. Take 1 step.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,450,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps left. Take 10 steps forward. Take 9 steps right. Take 10 steps backward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,324,"If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps left. Take 7 steps forward. Take 9 steps right. Take 7 steps left. Take 7 steps backward. Take 8 steps right. Take 10 steps left. Take 1 step backward. Take 1 step forward.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+navigate,388,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step right. Take 4 steps forward. Take 8 steps forward. Take 6 steps backward. Take 1 step left. Take 6 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,483,"If you follow these instructions, do you return to the starting point? Always face forward. Take 5 steps backward. Take 4 steps backward. Take 9 steps forward.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,False,False,True
+navigate,282,"If you follow these instructions, do you return to the starting point? Take 10 steps. Turn left. Turn left. Take 10 steps.
+Options:
+- Yes
+- No. Answer the question",yes,Yes,381,"If you follow these instructions, do you return to the starting point? Always face forward. Take 1 step right. Take 2 steps forward. Take 2 steps right. Take 4 steps right.
+Options:
+- Yes
+- No. Answer the question",no,Yes,False,True,False
+object_counting,692,"I have a carrot, and a head of broccoli. How many vegetables do I have?. Answer the question",2,2,514,"I have a trumpet, a clarinet, two trombones, a flute, five violins, and a piano. How many musical instruments do I have?. Answer the question",11,13,True,False,False
+object_counting,687,"I have a grape, an apple, and a banana. How many fruits do I have?. Answer the question",3,3,714,"I have a table, a yam, a cauliflower, two cabbages, a head of broccoli, two potatoes, an onion, and two garlics. How many vegetables do I have?. Answer the question",10,13,True,False,False
+object_counting,725,"I have a peach, a plum, a blackberry, and an apple. How many fruits do I have?. Answer the question",4,4,529,"I have a piano, an accordion, three trombones, five clarinets, a violin, a drum, a trumpet, and three flutes. How many musical instruments do I have?. Answer the question",16,17,True,False,False
+object_counting,661,"I have a trombone, a flute, two nectarines, a violin, a strawberry, a peach, and a grape. How many fruits do I have?. Answer the question",5,You have 6 fruits.,641,"I have a car, a chair, three toasters, four stoves, two fridges, a bed, and four ovens. How many objects do I have?. Answer the question",16,17,True,False,False
+object_counting,584,"I have a trombone, a flute, a violin, an accordion, a piano, and a trumpet. How many musical instruments do I have?. Answer the question",6,6,557,"I have four nectarines, three bananas, a peach, a strawberry, a raspberry, a plum, an apple, and an orange. How many fruits do I have?. Answer the question",13,You have 10 fruits.,True,False,False
+object_counting,577,"I have four couches, a bed, a table, and a lamp. How many objects do I have?. Answer the question",7,5,726,"I have three drums, a flute, a clarinet, two violins, and a trumpet. How many musical instruments do I have?. Answer the question",8,11,True,False,False
+object_counting,595,"I have a grape, an apple, a strawberry, a nectarine, a banana, two raspberries, and a plum. How many fruits do I have?. Answer the question",8,You have 9 fruits.,692,"I have a carrot, and a head of broccoli. How many vegetables do I have?. Answer the question",2,2,True,False,True
+object_counting,715,"I have an oven, a table, a lamp, three couches, a toaster, a microwave, and a bed. How many objects do I have?. Answer the question",9,11,624,"I have a stove, a bed, five cars, a couch, a toaster, two fridges, a chair, and a lamp. How many objects do I have?. Answer the question",13,15,True,False,False
+object_counting,509,"I have a stove, a chair, two tables, a toaster, a fridge, three beds, and a couch. How many objects do I have?. Answer the question",10,13,609,"I have three stalks of celery, a duck, a yam, a head of broccoli, four pigs, and a garlic. How many vegetables do I have?. Answer the question",6,You have 5 vegetables.,True,False,False
+object_counting,514,"I have a trumpet, a clarinet, two trombones, a flute, five violins, and a piano. How many musical instruments do I have?. Answer the question",11,13,650,"I have a couch, a bed, a car, a fridge, two tables, an oven, a toaster, and a chair. How many objects do I have?. Answer the question",9,13,False,False,False
+object_counting,612,"I have a potato, five stalks of celery, a yam, a garlic, two lettuce heads, a cabbage, and a head of broccoli. How many vegetables do I have?. Answer the question",12,You have 8 vegetables.,606,"I have a chair, a toaster, and a microwave. How many objects do I have?. Answer the question",3,3,True,False,True
+object_counting,694,"I have a cow, two dogs, a mouse, a donkey, a snail, a snake, a cat, a pig, a bear, and three rabbits. How many animals do I have?. Answer the question",13,17,551,"I have four carrots, a cabbage, an onion, a head of broccoli, a yam, a stalk of celery, a lettuce head, a potato, and three cauliflowers. How many vegetables do I have?. Answer the question",14,You have 11 vegetables.,True,False,False
+object_counting,551,"I have four carrots, a cabbage, an onion, a head of broccoli, a yam, a stalk of celery, a lettuce head, a potato, and three cauliflowers. How many vegetables do I have?. Answer the question",14,You have 11 vegetables.,541,"I have a piano, and a trombone. How many musical instruments do I have?. Answer the question",2,2,True,False,True
+object_counting,620,"I have an oven, a bed, three couches, a car, a lamp, a microwave, four tables, a toaster, a stove, and a chair. How many objects do I have?. Answer the question",15,You have 13 objects.,573,"I have two microwaves, a fridge, a chair, a car, two couches, a toaster, a stove, a lamp, and a bed. How many objects do I have?. Answer the question",11,17,True,False,False
+object_counting,641,"I have a car, a chair, three toasters, four stoves, two fridges, a bed, and four ovens. How many objects do I have?. Answer the question",16,17,628,"I have a drum, three flutes, a trumpet, a piano, and a trombone. How many musical instruments do I have?. Answer the question",7,5,True,False,False
+object_counting,711,"I have a snail, a dog, three cats, a fish, two chickens, a donkey, four rabbits, a cow, two snakes, and a duck. How many animals do I have?. Answer the question",17,23,540,"I have a banana, four strawberries, an apple, two peaches, a plum, a blackberry, and two raspberries. How many fruits do I have?. Answer the question",12,You have 9 fruits.,True,False,False
+object_counting,575,"I have a lettuce head, a cabbage, five onions, a potato, three stalks of celery, a cauliflower, a garlic, a yam, and four heads of broccoli. How many vegetables do I have?. Answer the question",18,17,576,"I have a garlic, a cabbage, an onion, a head of broccoli, a yam, and two potatoes. How many vegetables do I have?. Answer the question",7,You have 6 vegetables.,True,False,False
+object_counting,541,"I have a piano, and a trombone. How many musical instruments do I have?. Answer the question",2,2,686,"I have four couches, a microwave, a table, a chair, a fridge, four stoves, a lamp, a car, an oven, and a toaster. How many objects do I have?. Answer the question",16,17,True,False,False
+object_counting,629,"I have two grapes, and a plum. How many fruits do I have?. Answer the question",3,3,595,"I have a grape, an apple, a strawberry, a nectarine, a banana, two raspberries, and a plum. How many fruits do I have?. Answer the question",8,You have 9 fruits.,True,False,False
+object_counting,545,"I have a donkey, a chicken, a pig, and a snail. How many animals do I have?. Answer the question",4,4,509,"I have a stove, a chair, two tables, a toaster, a fridge, three beds, and a couch. How many objects do I have?. Answer the question",10,13,True,False,False
+object_counting,515,"I have a duck, a peach, a strawberry, a fish, two chickens, a bear, and a banana. How many animals do I have?. Answer the question",5,You have 5 animals.,738,"I have a pig, a fish, a mouse, a frog, a dog, a rabbit, a donkey, a chicken, and a duck. How many animals do I have?. Answer the question",9,12,True,False,False
+object_counting,684,"I have two violins, a drum, a flute, a trumpet, and a clarinet. How many musical instruments do I have?. Answer the question",6,5,575,"I have a lettuce head, a cabbage, five onions, a potato, three stalks of celery, a cauliflower, a garlic, a yam, and four heads of broccoli. How many vegetables do I have?. Answer the question",18,17,True,False,False
+object_counting,628,"I have a drum, three flutes, a trumpet, a piano, and a trombone. How many musical instruments do I have?. Answer the question",7,5,741,"I have a duck, a cow, a donkey, a mouse, a bear, a snake, a snail, and a goat. How many animals do I have?. Answer the question",8,You have 9 animals.,True,False,False
+object_counting,741,"I have a duck, a cow, a donkey, a mouse, a bear, a snake, a snail, and a goat. How many animals do I have?. Answer the question",8,You have 9 animals.,739,"I have a yam, a garlic, a lettuce head, a potato, a lamp, a carrot, two heads of broccoli, a stalk of celery, an onion, and three cabbages. How many vegetables do I have?. Answer the question",12,17,True,False,False
+object_counting,650,"I have a couch, a bed, a car, a fridge, two tables, an oven, a toaster, and a chair. How many objects do I have?. Answer the question",9,13,684,"I have two violins, a drum, a flute, a trumpet, and a clarinet. How many musical instruments do I have?. Answer the question",6,5,True,False,False
+object_counting,743,"I have a drum, a piano, a clarinet, four violins, a flute, and two trumpets. How many musical instruments do I have?. Answer the question",10,You have 6 musical instruments.,620,"I have an oven, a bed, three couches, a car, a lamp, a microwave, four tables, a toaster, a stove, and a chair. How many objects do I have?. Answer the question",15,You have 13 objects.,True,False,False
+object_counting,573,"I have two microwaves, a fridge, a chair, a car, two couches, a toaster, a stove, a lamp, and a bed. How many objects do I have?. Answer the question",11,17,725,"I have a peach, a plum, a blackberry, and an apple. How many fruits do I have?. Answer the question",4,4,True,False,True
+object_counting,540,"I have a banana, four strawberries, an apple, two peaches, a plum, a blackberry, and two raspberries. How many fruits do I have?. Answer the question",12,You have 9 fruits.,740,"I have a head of broccoli, an onion, a garlic, two carrots, a lettuce head, two cabbages, a cauliflower, a stalk of celery, two potatoes, and two yams. How many vegetables do I have?. Answer the question",14,19,True,False,False
+object_counting,624,"I have a stove, a bed, five cars, a couch, a toaster, two fridges, a chair, and a lamp. How many objects do I have?. Answer the question",13,15,687,"I have a grape, an apple, and a banana. How many fruits do I have?. Answer the question",3,3,True,False,True
+object_counting,740,"I have a head of broccoli, an onion, a garlic, two carrots, a lettuce head, two cabbages, a cauliflower, a stalk of celery, two potatoes, and two yams. How many vegetables do I have?. Answer the question",14,19,545,"I have a donkey, a chicken, a pig, and a snail. How many animals do I have?. Answer the question",4,4,True,False,True
+object_counting,674,"I have a fish, a snake, a lettuce head, a mouse, four bears, a rabbit, a pig, three goats, a cow, and two snails. How many animals do I have?. Answer the question",15,19,629,"I have two grapes, and a plum. How many fruits do I have?. Answer the question",3,3,True,False,True
+object_counting,529,"I have a piano, an accordion, three trombones, five clarinets, a violin, a drum, a trumpet, and three flutes. How many musical instruments do I have?. Answer the question",16,17,651,"I have a head of broccoli, and a cabbage. How many vegetables do I have?. Answer the question",2,2,True,False,True
+object_counting,585,"I have two garlics, a cabbage, a stalk of celery, five carrots, a lettuce head, four heads of broccoli, a potato, an onion, and a yam. How many vegetables do I have?. Answer the question",17,17,715,"I have an oven, a table, a lamp, three couches, a toaster, a microwave, and a bed. How many objects do I have?. Answer the question",9,11,True,False,False
+object_counting,570,"I have four oranges, a peach, a plum, three apples, three grapes, two raspberries, a nectarine, a strawberry, a blackberry, and a banana. How many fruits do I have?. Answer the question",18,You have 16 fruits.,743,"I have a drum, a piano, a clarinet, four violins, a flute, and two trumpets. How many musical instruments do I have?. Answer the question",10,You have 6 musical instruments.,True,False,False
+object_counting,651,"I have a head of broccoli, and a cabbage. How many vegetables do I have?. Answer the question",2,2,711,"I have a snail, a dog, three cats, a fish, two chickens, a donkey, four rabbits, a cow, two snakes, and a duck. How many animals do I have?. Answer the question",17,23,True,False,False
+object_counting,606,"I have a chair, a toaster, and a microwave. How many objects do I have?. Answer the question",3,3,603,"I have a table, and three cars. How many objects do I have?. Answer the question",4,You have 4 objects.,True,False,True
+object_counting,603,"I have a table, and three cars. How many objects do I have?. Answer the question",4,You have 4 objects.,584,"I have a trombone, a flute, a violin, an accordion, a piano, and a trumpet. How many musical instruments do I have?. Answer the question",6,6,True,False,True
+object_counting,519,"I have a piano, a trombone, a clarinet, a goat, an accordion, and a trumpet. How many musical instruments do I have?. Answer the question",5,You have 6 musical instruments.,694,"I have a cow, two dogs, a mouse, a donkey, a snail, a snake, a cat, a pig, a bear, and three rabbits. How many animals do I have?. Answer the question",13,17,True,False,False
+object_counting,609,"I have three stalks of celery, a duck, a yam, a head of broccoli, four pigs, and a garlic. How many vegetables do I have?. Answer the question",6,You have 5 vegetables.,577,"I have four couches, a bed, a table, and a lamp. How many objects do I have?. Answer the question",7,5,False,False,False
+object_counting,576,"I have a garlic, a cabbage, an onion, a head of broccoli, a yam, and two potatoes. How many vegetables do I have?. Answer the question",7,You have 6 vegetables.,616,"I have a plum, a banana, an apple, three grapes, an orange, a peach, a blackberry, and two strawberries. How many fruits do I have?. Answer the question",11,You have 12 fruits.,True,False,False
+object_counting,726,"I have three drums, a flute, a clarinet, two violins, and a trumpet. How many musical instruments do I have?. Answer the question",8,11,582,"I have a lettuce head, a cauliflower, a yam, two cabbages, four heads of broccoli, a potato, a garlic, a carrot, a stalk of celery, and an onion. How many vegetables do I have?. Answer the question",14,You have 13 vegetables.,True,False,False
+object_counting,738,"I have a pig, a fish, a mouse, a frog, a dog, a rabbit, a donkey, a chicken, and a duck. How many animals do I have?. Answer the question",9,12,612,"I have a potato, five stalks of celery, a yam, a garlic, two lettuce heads, a cabbage, and a head of broccoli. How many vegetables do I have?. Answer the question",12,You have 8 vegetables.,True,False,False
+object_counting,714,"I have a table, a yam, a cauliflower, two cabbages, a head of broccoli, two potatoes, an onion, and two garlics. How many vegetables do I have?. Answer the question",10,13,570,"I have four oranges, a peach, a plum, three apples, three grapes, two raspberries, a nectarine, a strawberry, a blackberry, and a banana. How many fruits do I have?. Answer the question",18,You have 16 fruits.,True,False,False
+object_counting,616,"I have a plum, a banana, an apple, three grapes, an orange, a peach, a blackberry, and two strawberries. How many fruits do I have?. Answer the question",11,You have 12 fruits.,585,"I have two garlics, a cabbage, a stalk of celery, five carrots, a lettuce head, four heads of broccoli, a potato, an onion, and a yam. How many vegetables do I have?. Answer the question",17,17,True,False,True
+object_counting,739,"I have a yam, a garlic, a lettuce head, a potato, a lamp, a carrot, two heads of broccoli, a stalk of celery, an onion, and three cabbages. How many vegetables do I have?. Answer the question",12,17,674,"I have a fish, a snake, a lettuce head, a mouse, four bears, a rabbit, a pig, three goats, a cow, and two snails. How many animals do I have?. Answer the question",15,19,True,False,False
+object_counting,557,"I have four nectarines, three bananas, a peach, a strawberry, a raspberry, a plum, an apple, and an orange. How many fruits do I have?. Answer the question",13,You have 10 fruits.,519,"I have a piano, a trombone, a clarinet, a goat, an accordion, and a trumpet. How many musical instruments do I have?. Answer the question",5,You have 6 musical instruments.,True,False,False
+object_counting,582,"I have a lettuce head, a cauliflower, a yam, two cabbages, four heads of broccoli, a potato, a garlic, a carrot, a stalk of celery, and an onion. How many vegetables do I have?. Answer the question",14,You have 13 vegetables.,530,"I have an orange, three strawberries, an apple, three bananas, three raspberries, a peach, a blackberry, a grape, a plum, and two nectarines. How many fruits do I have?. Answer the question",17,19,True,False,False
+object_counting,501,"I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a nectarine, and a blackberry. How many fruits do I have?. Answer the question",15,19,661,"I have a trombone, a flute, two nectarines, a violin, a strawberry, a peach, and a grape. How many fruits do I have?. Answer the question",5,You have 6 fruits.,True,False,False
+object_counting,686,"I have four couches, a microwave, a table, a chair, a fridge, four stoves, a lamp, a car, an oven, and a toaster. How many objects do I have?. Answer the question",16,17,515,"I have a duck, a peach, a strawberry, a fish, two chickens, a bear, and a banana. How many animals do I have?. Answer the question",5,You have 5 animals.,True,False,False
+object_counting,530,"I have an orange, three strawberries, an apple, three bananas, three raspberries, a peach, a blackberry, a grape, a plum, and two nectarines. How many fruits do I have?. Answer the question",17,19,501,"I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a nectarine, and a blackberry. How many fruits do I have?. Answer the question",15,19,False,False,False
+web_of_lies,911,Question: Sima tells the truth. Jerry says Sima tells the truth. Sal says Jerry lies. Inga says Sal lies. Willian says Inga lies. Does Willian tell the truth?. Answer the question,no,4,867,Question: Teressa tells the truth. Vernell says Teressa lies. Sherrie says Vernell tells the truth. Tamika says Sherrie lies. Millicent says Tamika tells the truth. Does Millicent tell the truth?. Answer the question,yes,3,True,False,False
+web_of_lies,839,Question: Ryan lies. Kandi says Ryan lies. Lorine says Kandi lies. Christie says Lorine tells the truth. Fletcher says Christie lies. Does Fletcher tell the truth?. Answer the question,yes,3,786,Question: Fidel lies. Fletcher says Fidel tells the truth. Yoland says Fletcher lies. Raymond says Yoland lies. Leda says Raymond lies. Does Leda tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,922,Question: Antwan lies. Jerry says Antwan tells the truth. Delfina says Jerry lies. Conception says Delfina lies. Bernita says Conception tells the truth. Does Bernita tell the truth?. Answer the question,no,3,822,Question: Millicent lies. Shenna says Millicent lies. Willian says Shenna tells the truth. Kandi says Willian lies. Vernell says Kandi lies. Does Vernell tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,844,Question: Jamey tells the truth. Delfina says Jamey lies. Vina says Delfina tells the truth. Teressa says Vina tells the truth. Conception says Teressa lies. Does Conception tell the truth?. Answer the question,yes,3,805,Question: Kandi tells the truth. Alejandro says Kandi tells the truth. Millicent says Alejandro lies. Shalonda says Millicent lies. Conception says Shalonda lies. Does Conception tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,848,Question: Millicent tells the truth. Alexis says Millicent lies. Jaymie says Alexis lies. Willian says Jaymie tells the truth. Leda says Willian lies. Does Leda tell the truth?. Answer the question,no,3,895,Question: Bernita tells the truth. Ka says Bernita lies. Yoland says Ka lies. Gwenn says Yoland lies. Fidel says Gwenn lies. Does Fidel tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,895,Question: Bernita tells the truth. Ka says Bernita lies. Yoland says Ka lies. Gwenn says Yoland lies. Fidel says Gwenn lies. Does Fidel tell the truth?. Answer the question,yes,4,890,Question: Lorine tells the truth. Michaela says Lorine lies. Millicent says Michaela tells the truth. Fletcher says Millicent tells the truth. Shaunda says Fletcher tells the truth. Does Shaunda tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,764,Question: Amberly lies. Shenna says Amberly tells the truth. Willian says Shenna tells the truth. Raymond says Willian lies. Sal says Raymond lies. Does Sal tell the truth?. Answer the question,no,3,853,Question: Andree lies. Jamey says Andree lies. Shaunda says Jamey lies. Delfina says Shaunda lies. Christie says Delfina lies. Does Christie tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,866,Question: Conception lies. Rashida says Conception tells the truth. Alejandro says Rashida tells the truth. Sherrie says Alejandro lies. Amberly says Sherrie tells the truth. Does Amberly tell the truth?. Answer the question,yes,3,865,Question: Yoland tells the truth. Michaela says Yoland tells the truth. Sima says Michaela tells the truth. Shaunda says Sima tells the truth. Osvaldo says Shaunda lies. Does Osvaldo tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,821,Question: Kandi tells the truth. Crista says Kandi lies. Ryan says Crista tells the truth. Gwenn says Ryan tells the truth. Delfina says Gwenn tells the truth. Does Delfina tell the truth?. Answer the question,no,4,844,Question: Jamey tells the truth. Delfina says Jamey lies. Vina says Delfina tells the truth. Teressa says Vina tells the truth. Conception says Teressa lies. Does Conception tell the truth?. Answer the question,yes,3,True,False,False
+web_of_lies,786,Question: Fidel lies. Fletcher says Fidel tells the truth. Yoland says Fletcher lies. Raymond says Yoland lies. Leda says Raymond lies. Does Leda tell the truth?. Answer the question,yes,3,869,Question: Jim tells the truth. Ryan says Jim tells the truth. Millicent says Ryan tells the truth. Audrie says Millicent tells the truth. Elanor says Audrie tells the truth. Does Elanor tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,865,Question: Yoland tells the truth. Michaela says Yoland tells the truth. Sima says Michaela tells the truth. Shaunda says Sima tells the truth. Osvaldo says Shaunda lies. Does Osvaldo tell the truth?. Answer the question,no,3,859,Question: Alexis tells the truth. Shenna says Alexis tells the truth. Yoland says Shenna tells the truth. Ka says Yoland tells the truth. Inga says Ka tells the truth. Does Inga tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,885,Question: Osvaldo lies. Gwenn says Osvaldo lies. Michael says Gwenn lies. Elanor says Michael lies. Sal says Elanor tells the truth. Does Sal tell the truth?. Answer the question,yes,The answer is 3.,839,Question: Ryan lies. Kandi says Ryan lies. Lorine says Kandi lies. Christie says Lorine tells the truth. Fletcher says Christie lies. Does Fletcher tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,919,Question: Ryan lies. Jaymie says Ryan lies. Michael says Jaymie tells the truth. Ka says Michael lies. Millicent says Ka tells the truth. Does Millicent tell the truth?. Answer the question,no,3,955,Question: Sima lies. Maybelle says Sima tells the truth. Audrie says Maybelle lies. Leda says Audrie tells the truth. Shaunda says Leda lies. Does Shaunda tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,912,Question: Willian tells the truth. Shalonda says Willian tells the truth. Helene says Shalonda tells the truth. Millicent says Helene lies. Andree says Millicent lies. Does Andree tell the truth?. Answer the question,yes,The answer is 3.,918,Question: Andree lies. Rashida says Andree tells the truth. Amberly says Rashida lies. Tamika says Amberly lies. Leda says Tamika lies. Does Leda tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,850,Question: Michael lies. Leda says Michael lies. Delbert says Leda tells the truth. Tamika says Delbert tells the truth. Fidel says Tamika lies. Does Fidel tell the truth?. Answer the question,no,3,932,Question: Shaunda lies. Fletcher says Shaunda lies. Jaymie says Fletcher lies. Millie says Jaymie lies. Gwenn says Millie tells the truth. Does Gwenn tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,818,Question: Fidel lies. Michael says Fidel lies. Fletcher says Michael lies. Inga says Fletcher tells the truth. Andree says Inga lies. Does Andree tell the truth?. Answer the question,yes,3,876,Question: Amberly lies. Shalonda says Amberly tells the truth. Helene says Shalonda tells the truth. Sima says Helene tells the truth. Christie says Sima tells the truth. Does Christie tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,998,Question: Fletcher tells the truth. Alexis says Fletcher lies. Jerry says Alexis lies. Elanor says Jerry tells the truth. Jim says Elanor lies. Does Jim tell the truth?. Answer the question,no,3,810,Question: Delbert tells the truth. Delfina says Delbert lies. Antwan says Delfina tells the truth. Helene says Antwan lies. Sima says Helene lies. Does Sima tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,835,Question: Bernita tells the truth. Audrie says Bernita lies. Delfina says Audrie tells the truth. Vina says Delfina lies. Sal says Vina tells the truth. Does Sal tell the truth?. Answer the question,yes,3,919,Question: Ryan lies. Jaymie says Ryan lies. Michael says Jaymie tells the truth. Ka says Michael lies. Millicent says Ka tells the truth. Does Millicent tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,890,Question: Lorine tells the truth. Michaela says Lorine lies. Millicent says Michaela tells the truth. Fletcher says Millicent tells the truth. Shaunda says Fletcher tells the truth. Does Shaunda tell the truth?. Answer the question,no,3,874,Question: Willian tells the truth. Phoebe says Willian lies. Alejandro says Phoebe lies. Lorine says Alejandro tells the truth. Christie says Lorine tells the truth. Does Christie tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,900,Question: Elanor tells the truth. Crista says Elanor lies. Vernell says Crista lies. Shalonda says Vernell lies. Teressa says Shalonda lies. Does Teressa tell the truth?. Answer the question,yes,4,922,Question: Antwan lies. Jerry says Antwan tells the truth. Delfina says Jerry lies. Conception says Delfina lies. Bernita says Conception tells the truth. Does Bernita tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,759,Question: Rashida tells the truth. Jim says Rashida lies. Alejandro says Jim lies. Tamika says Alejandro tells the truth. Fidel says Tamika lies. Does Fidel tell the truth?. Answer the question,no,3,868,Question: Vernell lies. Michael says Vernell lies. Dallas says Michael lies. Shalonda says Dallas tells the truth. Jamey says Shalonda lies. Does Jamey tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,867,Question: Teressa tells the truth. Vernell says Teressa lies. Sherrie says Vernell tells the truth. Tamika says Sherrie lies. Millicent says Tamika tells the truth. Does Millicent tell the truth?. Answer the question,yes,3,751,Question: Kristian lies. Sherrie says Kristian lies. Delbert says Sherrie lies. Jerry says Delbert tells the truth. Shalonda says Jerry tells the truth. Does Shalonda tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,853,Question: Andree lies. Jamey says Andree lies. Shaunda says Jamey lies. Delfina says Shaunda lies. Christie says Delfina lies. Does Christie tell the truth?. Answer the question,no,4,851,Question: Leda tells the truth. Vina says Leda lies. Delfina says Vina tells the truth. Alejandro says Delfina lies. Shaunda says Alejandro tells the truth. Does Shaunda tell the truth?. Answer the question,yes,3,True,False,False
+web_of_lies,932,Question: Shaunda lies. Fletcher says Shaunda lies. Jaymie says Fletcher lies. Millie says Jaymie lies. Gwenn says Millie tells the truth. Does Gwenn tell the truth?. Answer the question,yes,4,848,Question: Millicent tells the truth. Alexis says Millicent lies. Jaymie says Alexis lies. Willian says Jaymie tells the truth. Leda says Willian lies. Does Leda tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,858,Question: Shaunda lies. Ryan says Shaunda tells the truth. Shalonda says Ryan lies. Bernita says Shalonda lies. Michaela says Bernita tells the truth. Does Michaela tell the truth?. Answer the question,no,3,912,Question: Willian tells the truth. Shalonda says Willian tells the truth. Helene says Shalonda tells the truth. Millicent says Helene lies. Andree says Millicent lies. Does Andree tell the truth?. Answer the question,yes,The answer is 3.,False,False,False
+web_of_lies,851,Question: Leda tells the truth. Vina says Leda lies. Delfina says Vina tells the truth. Alejandro says Delfina lies. Shaunda says Alejandro tells the truth. Does Shaunda tell the truth?. Answer the question,yes,3,871,Question: Alejandro tells the truth. Shenna says Alejandro tells the truth. Christie says Shenna tells the truth. Shalonda says Christie lies. Jerry says Shalonda lies. Does Jerry tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,751,Question: Kristian lies. Sherrie says Kristian lies. Delbert says Sherrie lies. Jerry says Delbert tells the truth. Shalonda says Jerry tells the truth. Does Shalonda tell the truth?. Answer the question,no,3,840,Question: Jamey lies. Gwenn says Jamey tells the truth. Yoland says Gwenn tells the truth. Kandi says Yoland tells the truth. Osvaldo says Kandi tells the truth. Does Osvaldo tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,799,Question: Fletcher lies. Teressa says Fletcher lies. Vernell says Teressa lies. Dallas says Vernell lies. Millicent says Dallas tells the truth. Does Millicent tell the truth?. Answer the question,yes,3,764,Question: Amberly lies. Shenna says Amberly tells the truth. Willian says Shenna tells the truth. Raymond says Willian lies. Sal says Raymond lies. Does Sal tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,861,Question: Gwenn tells the truth. Andree says Gwenn tells the truth. Yoland says Andree lies. Sal says Yoland lies. Crista says Sal lies. Does Crista tell the truth?. Answer the question,no,4,821,Question: Kandi tells the truth. Crista says Kandi lies. Ryan says Crista tells the truth. Gwenn says Ryan tells the truth. Delfina says Gwenn tells the truth. Does Delfina tell the truth?. Answer the question,no,4,False,False,False
+web_of_lies,868,Question: Vernell lies. Michael says Vernell lies. Dallas says Michael lies. Shalonda says Dallas tells the truth. Jamey says Shalonda lies. Does Jamey tell the truth?. Answer the question,yes,3,942,Question: Osvaldo lies. Fletcher says Osvaldo tells the truth. Michael says Fletcher tells the truth. Dallas says Michael tells the truth. Teressa says Dallas tells the truth. Does Teressa tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,942,Question: Osvaldo lies. Fletcher says Osvaldo tells the truth. Michael says Fletcher tells the truth. Dallas says Michael tells the truth. Teressa says Dallas tells the truth. Does Teressa tell the truth?. Answer the question,no,4,986,Question: Ka tells the truth. Inga says Ka lies. Bernita says Inga lies. Osvaldo says Bernita tells the truth. Michaela says Osvaldo lies. Does Michaela tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,869,Question: Jim tells the truth. Ryan says Jim tells the truth. Millicent says Ryan tells the truth. Audrie says Millicent tells the truth. Elanor says Audrie tells the truth. Does Elanor tell the truth?. Answer the question,yes,4,799,Question: Fletcher lies. Teressa says Fletcher lies. Vernell says Teressa lies. Dallas says Vernell lies. Millicent says Dallas tells the truth. Does Millicent tell the truth?. Answer the question,yes,3,True,False,False
+web_of_lies,840,Question: Jamey lies. Gwenn says Jamey tells the truth. Yoland says Gwenn tells the truth. Kandi says Yoland tells the truth. Osvaldo says Kandi tells the truth. Does Osvaldo tell the truth?. Answer the question,no,3,866,Question: Conception lies. Rashida says Conception tells the truth. Alejandro says Rashida tells the truth. Sherrie says Alejandro lies. Amberly says Sherrie tells the truth. Does Amberly tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,918,Question: Andree lies. Rashida says Andree tells the truth. Amberly says Rashida lies. Tamika says Amberly lies. Leda says Tamika lies. Does Leda tell the truth?. Answer the question,yes,3,905,Question: Delbert tells the truth. Gwenn says Delbert lies. Audrie says Gwenn lies. Christie says Audrie lies. Alexis says Christie lies. Does Alexis tell the truth?. Answer the question,yes,3,False,False,False
+web_of_lies,989,Question: Shaunda tells the truth. Maybelle says Shaunda tells the truth. Lorine says Maybelle lies. Millie says Lorine tells the truth. Vina says Millie tells the truth. Does Vina tell the truth?. Answer the question,no,The answer is 3.,787,Question: Tamika tells the truth. Ka says Tamika tells the truth. Fidel says Ka tells the truth. Elanor says Fidel tells the truth. Amberly says Elanor tells the truth. Does Amberly tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,874,Question: Willian tells the truth. Phoebe says Willian lies. Alejandro says Phoebe lies. Lorine says Alejandro tells the truth. Christie says Lorine tells the truth. Does Christie tell the truth?. Answer the question,yes,3,911,Question: Sima tells the truth. Jerry says Sima tells the truth. Sal says Jerry lies. Inga says Sal lies. Willian says Inga lies. Does Willian tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,810,Question: Delbert tells the truth. Delfina says Delbert lies. Antwan says Delfina tells the truth. Helene says Antwan lies. Sima says Helene lies. Does Sima tell the truth?. Answer the question,no,3,885,Question: Osvaldo lies. Gwenn says Osvaldo lies. Michael says Gwenn lies. Elanor says Michael lies. Sal says Elanor tells the truth. Does Sal tell the truth?. Answer the question,yes,The answer is 3.,False,False,False
+web_of_lies,822,Question: Millicent lies. Shenna says Millicent lies. Willian says Shenna tells the truth. Kandi says Willian lies. Vernell says Kandi lies. Does Vernell tell the truth?. Answer the question,yes,3,900,Question: Elanor tells the truth. Crista says Elanor lies. Vernell says Crista lies. Shalonda says Vernell lies. Teressa says Shalonda lies. Does Teressa tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,986,Question: Ka tells the truth. Inga says Ka lies. Bernita says Inga lies. Osvaldo says Bernita tells the truth. Michaela says Osvaldo lies. Does Michaela tell the truth?. Answer the question,no,3,998,Question: Fletcher tells the truth. Alexis says Fletcher lies. Jerry says Alexis lies. Elanor says Jerry tells the truth. Jim says Elanor lies. Does Jim tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,871,Question: Alejandro tells the truth. Shenna says Alejandro tells the truth. Christie says Shenna tells the truth. Shalonda says Christie lies. Jerry says Shalonda lies. Does Jerry tell the truth?. Answer the question,yes,3,759,Question: Rashida tells the truth. Jim says Rashida lies. Alejandro says Jim lies. Tamika says Alejandro tells the truth. Fidel says Tamika lies. Does Fidel tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,831,Question: Rashida lies. Ryan says Rashida tells the truth. Vernell says Ryan tells the truth. Shaunda says Vernell lies. Amberly says Shaunda lies. Does Amberly tell the truth?. Answer the question,no,3,989,Question: Shaunda tells the truth. Maybelle says Shaunda tells the truth. Lorine says Maybelle lies. Millie says Lorine tells the truth. Vina says Millie tells the truth. Does Vina tell the truth?. Answer the question,no,The answer is 3.,False,False,False
+web_of_lies,905,Question: Delbert tells the truth. Gwenn says Delbert lies. Audrie says Gwenn lies. Christie says Audrie lies. Alexis says Christie lies. Does Alexis tell the truth?. Answer the question,yes,3,984,Question: Jerry tells the truth. Lorine says Jerry lies. Shenna says Lorine lies. Gwenn says Shenna lies. Shaunda says Gwenn lies. Does Shaunda tell the truth?. Answer the question,yes,4,True,False,False
+web_of_lies,876,Question: Amberly lies. Shalonda says Amberly tells the truth. Helene says Shalonda tells the truth. Sima says Helene tells the truth. Christie says Sima tells the truth. Does Christie tell the truth?. Answer the question,no,3,771,Question: Ryan tells the truth. Sal says Ryan tells the truth. Leda says Sal tells the truth. Rashida says Leda tells the truth. Alejandro says Rashida tells the truth. Does Alejandro tell the truth?. Answer the question,yes,The answer is 3.,False,False,False
+web_of_lies,771,Question: Ryan tells the truth. Sal says Ryan tells the truth. Leda says Sal tells the truth. Rashida says Leda tells the truth. Alejandro says Rashida tells the truth. Does Alejandro tell the truth?. Answer the question,yes,The answer is 3.,766,Question: Ka lies. Christie says Ka tells the truth. Jerry says Christie lies. Crista says Jerry lies. Yoland says Crista tells the truth. Does Yoland tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,766,Question: Ka lies. Christie says Ka tells the truth. Jerry says Christie lies. Crista says Jerry lies. Yoland says Crista tells the truth. Does Yoland tell the truth?. Answer the question,no,3,858,Question: Shaunda lies. Ryan says Shaunda tells the truth. Shalonda says Ryan lies. Bernita says Shalonda lies. Michaela says Bernita tells the truth. Does Michaela tell the truth?. Answer the question,no,3,False,False,False
+web_of_lies,859,Question: Alexis tells the truth. Shenna says Alexis tells the truth. Yoland says Shenna tells the truth. Ka says Yoland tells the truth. Inga says Ka tells the truth. Does Inga tell the truth?. Answer the question,yes,3,861,Question: Gwenn tells the truth. Andree says Gwenn tells the truth. Yoland says Andree lies. Sal says Yoland lies. Crista says Sal lies. Does Crista tell the truth?. Answer the question,no,4,True,False,False
+web_of_lies,805,Question: Kandi tells the truth. Alejandro says Kandi tells the truth. Millicent says Alejandro lies. Shalonda says Millicent lies. Conception says Shalonda lies. Does Conception tell the truth?. Answer the question,no,4,850,Question: Michael lies. Leda says Michael lies. Delbert says Leda tells the truth. Tamika says Delbert tells the truth. Fidel says Tamika lies. Does Fidel tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,984,Question: Jerry tells the truth. Lorine says Jerry lies. Shenna says Lorine lies. Gwenn says Shenna lies. Shaunda says Gwenn lies. Does Shaunda tell the truth?. Answer the question,yes,4,831,Question: Rashida lies. Ryan says Rashida tells the truth. Vernell says Ryan tells the truth. Shaunda says Vernell lies. Amberly says Shaunda lies. Does Amberly tell the truth?. Answer the question,no,3,True,False,False
+web_of_lies,955,Question: Sima lies. Maybelle says Sima tells the truth. Audrie says Maybelle lies. Leda says Audrie tells the truth. Shaunda says Leda lies. Does Shaunda tell the truth?. Answer the question,no,4,818,Question: Fidel lies. Michael says Fidel lies. Fletcher says Michael lies. Inga says Fletcher tells the truth. Andree says Inga lies. Does Andree tell the truth?. Answer the question,yes,3,True,False,False
+web_of_lies,787,Question: Tamika tells the truth. Ka says Tamika tells the truth. Fidel says Ka tells the truth. Elanor says Fidel tells the truth. Amberly says Elanor tells the truth. Does Amberly tell the truth?. Answer the question,yes,4,835,Question: Bernita tells the truth. Audrie says Bernita lies. Delfina says Audrie tells the truth. Vina says Delfina lies. Sal says Vina tells the truth. Does Sal tell the truth?. Answer the question,yes,3,True,False,False

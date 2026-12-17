@@ -1,0 +1,76 @@
+{
+  "voicebench_ifeval": {
+    "metric": "official_strict_prompt_accuracy",
+    "scorer_revision": "b56154172f2a57a43d29005de7d0471d748d70d1",
+    "seed": 42,
+    "speech": {
+      "correct": 63,
+      "total": 100,
+      "accuracy": 0.63
+    },
+    "text": {
+      "correct": 82,
+      "total": 100,
+      "accuracy": 0.82
+    }
+  },
+  "big_bench_audio": {
+    "metric": "normalized_final_answer_accuracy",
+    "speech": {
+      "correct": 17,
+      "total": 40,
+      "accuracy": 0.425,
+      "unrecognized": 8,
+      "by_category": {
+        "formal_fallacies": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "navigate": {
+          "correct": 6,
+          "total": 10,
+          "accuracy": 0.6
+        },
+        "object_counting": {
+          "correct": 4,
+          "total": 10,
+          "accuracy": 0.4
+        },
+        "web_of_lies": {
+          "correct": 2,
+          "total": 10,
+          "accuracy": 0.2
+        }
+      }
+    },
+    "text": {
+      "correct": 22,
+      "total": 40,
+      "accuracy": 0.55,
+      "unrecognized": 1,
+      "by_category": {
+        "formal_fallacies": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "navigate": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "object_counting": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "web_of_lies": {
+          "correct": 7,
+          "total": 10,
+          "accuracy": 0.7
+        }
+      }
+    }
+  }
+}

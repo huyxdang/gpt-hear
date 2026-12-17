@@ -1,0 +1,3 @@
+{"dev_loss": 1.1435473999488948, "dev_examples": 500, "generated_examples": 24, "dev_token_f1": 0.3852390658530545, "clips": 5000, "steps": 313, "checkpoint": "ced277dcb34f/clips-5000.safetensors"}
+{"dev_loss": 1.0993600871579141, "dev_examples": 500, "generated_examples": 24, "dev_token_f1": 0.38980193692903065, "clips": 15000, "steps": 938, "checkpoint": "ced277dcb34f/clips-15000.safetensors"}
+{"dev_loss": 1.0788258249929588, "dev_examples": 500, "generated_examples": 24, "dev_token_f1": 0.4031456468883841, "clips": 30000, "steps": 1876, "checkpoint": "ced277dcb34f/clips-30000.safetensors"}

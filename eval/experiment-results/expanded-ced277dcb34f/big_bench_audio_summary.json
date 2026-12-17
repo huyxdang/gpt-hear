@@ -1,0 +1,87 @@
+{
+  "metric": "normalized_final_answer_accuracy",
+  "text": {
+    "correct": 110,
+    "total": 200,
+    "accuracy": 0.55,
+    "unrecognized": 10,
+    "by_category": {
+      "formal_fallacies": {
+        "correct": 28,
+        "total": 50,
+        "accuracy": 0.56
+      },
+      "navigate": {
+        "correct": 24,
+        "total": 50,
+        "accuracy": 0.48
+      },
+      "object_counting": {
+        "correct": 24,
+        "total": 50,
+        "accuracy": 0.48
+      },
+      "web_of_lies": {
+        "correct": 34,
+        "total": 50,
+        "accuracy": 0.68
+      }
+    }
+  },
+  "speech": {
+    "correct": 16,
+    "total": 200,
+    "accuracy": 0.08,
+    "unrecognized": 141,
+    "by_category": {
+      "formal_fallacies": {
+        "correct": 0,
+        "total": 50,
+        "accuracy": 0.0
+      },
+      "navigate": {
+        "correct": 15,
+        "total": 50,
+        "accuracy": 0.3
+      },
+      "object_counting": {
+        "correct": 1,
+        "total": 50,
+        "accuracy": 0.02
+      },
+      "web_of_lies": {
+        "correct": 0,
+        "total": 50,
+        "accuracy": 0.0
+      }
+    }
+  },
+  "stage2": {
+    "correct": 60,
+    "total": 200,
+    "accuracy": 0.3,
+    "unrecognized": 53,
+    "by_category": {
+      "formal_fallacies": {
+        "correct": 25,
+        "total": 50,
+        "accuracy": 0.5
+      },
+      "navigate": {
+        "correct": 24,
+        "total": 50,
+        "accuracy": 0.48
+      },
+      "object_counting": {
+        "correct": 11,
+        "total": 50,
+        "accuracy": 0.22
+      },
+      "web_of_lies": {
+        "correct": 0,
+        "total": 50,
+        "accuracy": 0.0
+      }
+    }
+  }
+}

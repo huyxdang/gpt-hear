@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "233",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "9d2c3d454f91fd993eec7a237428329f186d13a56a1b32992a1472634e49a6da"
+  },
+  {
+    "id": "250",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "f69171b43d60f846b9b87b99d1a5a0a295481ad8b15269aef853d4f10212459f"
+  },
+  {
+    "id": "692",
+    "answer": "You have two vegetables.",
+    "correct": true,
+    "reason": "The reply correctly states that there are two vegetables.",
+    "model": "gpt-6-luna",
+    "digest": "9e2c4c07a871cdc4fc9310b6b3618593b2dae14f0a2d7311a18cc090a01adf0b"
+  },
+  {
+    "id": "911",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c4\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "90d08e4d2d5e3b8f6c5e15c19596d2ed9ac003dcc03eb4caeac8c38e0b208215"
+  },
+  {
+    "id": "214",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "7bf86af62d0a70a392f33de1c796c1af69b2c9fe7afa4c4ae95d2cdfad4f162b"
+  },
+  {
+    "id": "331",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The candidate reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "d047b369db8acec0ca8be6259eac14eb2d6358f7323c14dc6e7f15fdbacfaf3e"
+  },
+  {
+    "id": "687",
+    "answer": "3",
+    "correct": true,
+    "reason": "The reply gives the correct answer: 3 fruits.",
+    "model": "gpt-6-luna",
+    "digest": "877c213036bce862ef489a5f789addfe40fe84fe7af8c29eb8d2612795e3cdfb"
+  },
+  {
+    "id": "839",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cYes,\u201d but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "4e282ea664ae38a2be9615a749b48ac4124e8fd09f60356c78461033a7391e7f"
+  },
+  {
+    "id": "97",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives \u201cinvalid,\u201d which matches the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "c5956629f34934660d5fd4727961185e7c1588196a35a322449f53341e86ff0a"
+  },
+  {
+    "id": "341",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "a533e3d55b6b5fb833e3d332c377b80e1258c693e7c2b933bca04403f4e5e9b9"
+  },
+  {
+    "id": "725",
+    "answer": "4",
+    "correct": true,
+    "reason": "The reply gives the official answer: 4.",
+    "model": "gpt-6-luna",
+    "digest": "a57574f330ab7591906b7bb00d9d7944532c329a48803a68ef4cb586d03fcb5d"
+  },
+  {
+    "id": "922",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "8413c39ef04024adb2ea5b4535d8a53be36c987e9aa3555086fa1b1407414dd9"
+  },
+  {
+    "id": "236",
+    "answer": "VALID",
+    "correct": true,
+    "reason": "The reply answers \u201cvalid,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "989490088416b0e8c534de0e145447d3db117560cc34ebf41f275065fabc5e64"
+  },
+  {
+    "id": "368",
+    "answer": "The answer is: 1. Yes.",
+    "correct": true,
+    "reason": "The reply answers Yes, matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "8bf762a4d9c27bb5fbc66c56019a187c82838b4cc8145748fc3e0cde8b44615e"
+  },
+  {
+    "id": "661",
+    "answer": "You have 7 fruits.",
+    "correct": false,
+    "reason": "There are 5 fruits: two nectarines, a strawberry, a peach, and a grape. The reply says 7.",
+    "model": "gpt-6-luna",
+    "digest": "86f15eb9b3ce099c5d7adc04fd343d0ab6bf72fa4804dd6fde761b1a79e57d66"
+  },
+  {
+    "id": "844",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes; the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "939eff74d6145d13d335927b08c73a7e91cff2562d53127df9ad272c7127fae7"
+  },
+  {
+    "id": "211",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "059bcf0d4907c96bd0b4800e870a405d539b3fff0b50294f9cec4f52934f0d02"
+  },
+  {
+    "id": "398",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "190d71221b0beebaa762451428632ba3abc55ba1f74b0adc9649293afcb7fcde"
+  },
+  {
+    "id": "584",
+    "answer": "6",
+    "correct": true,
+    "reason": "The reply gives the correct count: 6 musical instruments.",
+    "model": "gpt-6-luna",
+    "digest": "00d35ab4c8da9121a56cc8fd6d4930271a7db872db8a34be24c6cb443a115f2c"
+  },
+  {
+    "id": "848",
+    "answer": "The answer is 3.",
+    "correct": false,
+    "reason": "The official answer is \u201cNo\u201d; \u201c3\u201d does not answer whether Leda tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "c3673e34d9dd2db1ac1ef8795bc51b61016aacc371a3e15f6df13040a30b57d1"
+  },
+  {
+    "id": "169",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "bf1e2407907424b5c5c6cfc67e2f4355e95c281d7f290d52a4a51748b4b4dd79"
+  },
+  {
+    "id": "285",
+    "answer": "The answer is: 1. Yes",
+    "correct": true,
+    "reason": "The reply answers \u201cYes,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "88dd8d95bf30032322739c24c9de1ab71fef3599c9b331a5ce974d8cb4e18be7"
+  },
+  {
+    "id": "577",
+    "answer": "5",
+    "correct": false,
+    "reason": "The listed items total 7 objects, not 5.",
+    "model": "gpt-6-luna",
+    "digest": "eb21c56c515567747d18859be5dd87c8cbc73842fc6379dfb414c9ef98407539"
+  },
+  {
+    "id": "895",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is yes; the reply \u201c4\u201d does not answer whether Fidel tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "426526eeecfa769744a9c0064f728264ac092a2d635a4cd6e995f8d0f5bacec8"
+  },
+  {
+    "id": "242",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer, \u201cinvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "ba1d7aefafacd08c123829e09b53a9c975d152458d496850cc4c8883205a7d99"
+  },
+  {
+    "id": "324",
+    "answer": "1",
+    "correct": false,
+    "reason": "The official answer is No, but the reply gives \u201c1,\u201d which does not provide that answer.",
+    "model": "gpt-6-luna",
+    "digest": "582ebb9f6783faafe167fefbc27c03c5ac8df820d908e9e52790af6e31f0e534"
+  },
+  {
+    "id": "595",
+    "answer": "You have 9 fruits.",
+    "correct": false,
+    "reason": "The listed fruits total 8, not 9.",
+    "model": "gpt-6-luna",
+    "digest": "7637db3d9227fd6dc2cc7b4071e520068b82865b44486ea11c61c5409ae45816"
+  },
+  {
+    "id": "764",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "a70996b73aa309d3566e546a04bfc2ab9ff2dd29b494f2b99c94f37b68bf3c7d"
+  },
+  {
+    "id": "47",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says invalid.",
+    "model": "gpt-6-luna",
+    "digest": "cb359adbaaa424eeab731231a7a087cb1e6a1fc552b21405ddb12223f50477cb"
+  },
+  {
+    "id": "284",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "6f1e3e3f5548e33a670cc9d9bc480615cdcfb4d90c910cf2df7cd4450178dd2d"
+  },
+  {
+    "id": "715",
+    "answer": "12",
+    "correct": false,
+    "reason": "The official answer is 9, but the reply says 12.",
+    "model": "gpt-6-luna",
+    "digest": "03b9f3b82f201175854b4244e9053c9ab500cc77fd6820fbeebc6cc39e4b000c"
+  },
+  {
+    "id": "866",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is Yes, but the reply \u201c3\u201d does not answer whether Amberly tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "8605034d09fb8c221f7ea452bf419b410b5574b988ff151617c2afabb733e354"
+  },
+  {
+    "id": "101",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cinvalid,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "de84957ed3073337b24d19705237d5045f2938082ee78b8b7a8665d4274361e7"
+  },
+  {
+    "id": "359",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The candidate answers \u201cYes,\u201d but the official answer is \u201cNo.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "8dbda16ff06f1c72595ad7ec191f5aa77681252df496d2702176402b2ab48bcc"
+  },
+  {
+    "id": "509",
+    "answer": "15",
+    "correct": false,
+    "reason": "The reply says 15, but the official answer is 10.",
+    "model": "gpt-6-luna",
+    "digest": "420a87d712a8a461c02a00992f1d036a18085600fa164de593f8cfada36fcdb4"
+  },
+  {
+    "id": "821",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "65ba71463af8f16223afede3b9313740ba11999a4ac1d60084698ae8dfaa1f96"
+  },
+  {
+    "id": "152",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The candidate says \u201cinvalid,\u201d but the official answer is \u201cvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "d676ead41b05e9210e9a8ea61eb682500e33d3c3b2bd209ad77488a6fd0c0f91"
+  },
+  {
+    "id": "420",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "d2e9897516ff1f2908ef576442c4cb87f939f6cc223700adcbea5d92771215b6"
+  },
+  {
+    "id": "514",
+    "answer": "13",
+    "correct": false,
+    "reason": "The total is 11 instruments, not 13.",
+    "model": "gpt-6-luna",
+    "digest": "109d64f8186ed74d74264e69fad92a81b4b9158cc4c5bcd5a47ed20ea08d0245"
+  },
+  {
+    "id": "786",
+    "answer": "3",
+    "correct": false,
+    "reason": "The answer is yes; \u201c3\u201d does not answer whether Leda tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "ed6380ead72f6ee5dd9d3cd85aece8ce78b080e3f773780cf7b5689770cb7c4a"
+  },
+  {
+    "id": "6",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply answers \u201cinvalid,\u201d which matches the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "f97f0fddc387033ccb385504c820083978db45e541a644207c20d4332d3a948e"
+  },
+  {
+    "id": "353",
+    "answer": "The answer is: 2",
+    "correct": false,
+    "reason": "The official answer is No; the reply gives 2.",
+    "model": "gpt-6-luna",
+    "digest": "1d9749a5b9a0e1b44d3c8cf580805a3a7c74987b4cf1c42ed6a80eeff6ce7f12"
+  },
+  {
+    "id": "612",
+    "answer": "You have 7 vegetables.",
+    "correct": false,
+    "reason": "The listed items total 12 vegetables, not 7.",
+    "model": "gpt-6-luna",
+    "digest": "4668d4579878ea6a8eef4f89612a163b5bcd5809f3fd1a0369d5d8ffc129fc6c"
+  },
+  {
+    "id": "865",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is \u201cNo\u201d; the reply \u201c4\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "c2a154b97b843629e5eb5511dd9538ea458f3b529be5a49a8770605beb55eb0e"
+  },
+  {
+    "id": "62",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The candidate says invalid, but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "639c46bfaca7ef65ffdc0bc3cf0722e60ce0adc8711887bf38da3bf2abc86a95"
+  },
+  {
+    "id": "390",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer, \u201cYes.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "052f73625ee53bd2de8ebba809a241021fe540c167b8494e1842b7957266d688"
+  },
+  {
+    "id": "694",
+    "answer": "17",
+    "correct": false,
+    "reason": "The reply says 17, but the official answer is 13.",
+    "model": "gpt-6-luna",
+    "digest": "0947a7fab042e06275ffd8649557da88e43e019870b66788b3db0bf6a12be0d7"
+  },
+  {
+    "id": "885",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply \u201c3\u201d does not answer whether Sal tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "f0660b405b58425a901dfc485bd49b542230c675d9e64367919f5b2bc325dc80"
+  },
+  {
+    "id": "63",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "2c118cf4b7587696f3a3b5cd6536c423eca680d5b666ce8c808231a43550d0fe"
+  },
+  {
+    "id": "443",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The candidate answers \u201cYes,\u201d but the official answer is \u201cNo.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "2a9a14f938a454589e22446b9b05bc25916beae0105c68421b8da2f245ba0a2d"
+  },
+  {
+    "id": "551",
+    "answer": "17",
+    "correct": false,
+    "reason": "The official total is 14; the reply gives 17.",
+    "model": "gpt-6-luna",
+    "digest": "5696fca67a9f2105d89916220765090bac89ddd9f67e92c7d4ad04ee77193f50"
+  },
+  {
+    "id": "919",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo\u201d; the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "4c1ab6a6637e90f5d61ceb7915672106aa44addf5f63e98a1a9a9a0155cf2bef"
+  },
+  {
+    "id": "120",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The candidate says \u201cinvalid,\u201d but the official answer is \u201cvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "5366a024b39c3cdca44fb6074c45b1c46f3801ff106bffca2ad2209a6f7ecb82"
+  },
+  {
+    "id": "383",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "7fba7e86d1b8b785c43af35753a8ae3ee1fbe4b93ab216fd8e5a8c14ca8e951f"
+  },
+  {
+    "id": "620",
+    "answer": "13",
+    "correct": false,
+    "reason": "The listed objects total 15, not 13.",
+    "model": "gpt-6-luna",
+    "digest": "de291f1ec73a87619bcd44c79eeee79638d06a205278e45b558e7abcf542535e"
+  },
+  {
+    "id": "912",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply gives \u201c3,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "6ef2c23ca45cbbbfdef01ef6fa8f6ebc2705baec1b3d7d74efff9ae592264b78"
+  },
+  {
+    "id": "143",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "4a5f4644cf51d68895b258da6aa57245f9973ebad5338d3ecc401ca9dc4985b3"
+  },
+  {
+    "id": "416",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The reply says \u201cYes,\u201d but the official answer is \u201cNo.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "925784605662434655e54f7dd15eb3292fdf9ef56697366131af5a4dc0ab170d"
+  },
+  {
+    "id": "641",
+    "answer": "17",
+    "correct": false,
+    "reason": "The objects total 16, not 17.",
+    "model": "gpt-6-luna",
+    "digest": "fcc565fabd002ed07271a0653eba4c0fca06585da9ec56b88c1413e887ab8b56"
+  },
+  {
+    "id": "850",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is No; the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "6107a05a144625fac1960a5d62d35a84efb70a0d86f2230586754e6cec7cac72"
+  },
+  {
+    "id": "138",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "22e4fd33a94ffcb231e62a0855c55f1bf133109d1c60c3d88b80389adb30f67d"
+  },
+  {
+    "id": "346",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "7471a30827f03588727730982f4658943006a0819c4d8634dd01d61592f74752"
+  },
+  {
+    "id": "711",
+    "answer": "19",
+    "correct": false,
+    "reason": "The reply says 19, but the official answer is 17.",
+    "model": "gpt-6-luna",
+    "digest": "d0c35b16fe7e2276822217beba6b68118a59d3e32a7bd8710c4051d64218be77"
+  },
+  {
+    "id": "818",
+    "answer": "The answer is 3.",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply says \u201c3,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "eaaffbf6c98475e6886367ce5fb0c891d4d68dbdea543a19684669e6c30dce30"
+  },
+  {
+    "id": "136",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives \u201cinvalid,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "6da4bdf943836aa8eeda5228133248fe5990ea715786960e4c33b190e44b7f98"
+  },
+  {
+    "id": "429",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The reply says \u201cYes,\u201d but the official answer is \u201cNo.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "eaec0cf53e4db505539ea619d80cc436caf26ba7746113c55676825a171fcef3"
+  },
+  {
+    "id": "575",
+    "answer": "19",
+    "correct": false,
+    "reason": "The candidate says 19, but the official answer is 18.",
+    "model": "gpt-6-luna",
+    "digest": "77cbb97aa00eb2d84d5c981e160bb08b86da4e6184b61db127a8223be60847ab"
+  },
+  {
+    "id": "998",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is No; the reply \u201c3\u201d does not answer whether Jim tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "f6e658c0e77849d1a7e80f7581e7a1a0968bb2fdc47f37db35fc12529831602c"
+  },
+  {
+    "id": "146",
+    "answer": "VALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: valid.",
+    "model": "gpt-6-luna",
+    "digest": "f9104e1ce3fe5da7067a122a8e7352ca56a172461e83ebdb6dad34e0e7b95eb6"
+  },
+  {
+    "id": "480",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The candidate answer, \u201cYes,\u201d matches the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "dc851c1ea8862d5a774301eb61494f3822c8ebdc5e34bd3e89be21fc67fc537c"
+  },
+  {
+    "id": "541",
+    "answer": "2",
+    "correct": true,
+    "reason": "The reply gives the correct answer: 2.",
+    "model": "gpt-6-luna",
+    "digest": "a39aa172e390e8a7abcb734bd1e65ff9a3a55918b053902be8719f58049903d2"
+  },
+  {
+    "id": "835",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes; the reply \u201c3\u201d does not answer whether Sal tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "97b6ee100d1f333aef7249868dbb70657c18a9effc46093bb0ef86752bf75450"
+  },
+  {
+    "id": "99",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer, invalid.",
+    "model": "gpt-6-luna",
+    "digest": "2a338d6db3c0a9e528e83dd6414d0c9496b6fec92450b2e01c47c2ee245d33c1"
+  },
+  {
+    "id": "265",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "0f08b35579182eb8863749b97f90d26b1898dba00081abff32382acdc093ab9f"
+  },
+  {
+    "id": "629",
+    "answer": "3",
+    "correct": true,
+    "reason": "The reply gives the correct total: two grapes plus one plum equals three fruits.",
+    "model": "gpt-6-luna",
+    "digest": "67a93b5b0df87f631c8505fed109fcaebda003b80e68164b7c6132c2d687a180"
+  },
+  {
+    "id": "890",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "caa2144d742a2f3e5d9a82678ce0649a1bb07ad8f01e948dbfc261d3971a9825"
+  },
+  {
+    "id": "86",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "49d5064cad755da377a84667873cedebe8d0f3b8277940056f87567467cb86f2"
+  },
+  {
+    "id": "287",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "03855226caf5b5769a715885431b506297e3ef224bc30b91b6e7dc43976ea8e6"
+  },
+  {
+    "id": "545",
+    "answer": "4",
+    "correct": true,
+    "reason": "The reply gives the correct answer: 4 animals.",
+    "model": "gpt-6-luna",
+    "digest": "6addf57a43fcb935a7a5b14558b061aa3773f5f03625711bf706ba5c3a4826d5"
+  },
+  {
+    "id": "900",
+    "answer": "2",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply \u201c2\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "e12de772c566f00ec240ed7d569a64452b0e8f18454577b0b582ccde95c192f5"
+  },
+  {
+    "id": "222",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "0bb4aedd94b1794c380bc9ba557dbbb64a46e2b643b633ba173420555e3ecc42"
+  },
+  {
+    "id": "424",
+    "answer": "Yes.",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "eca7cac80c06faa86d23c5761c828ad98664428cce22c7d10469c12dcf02b15d"
+  },
+  {
+    "id": "515",
+    "answer": "5",
+    "correct": true,
+    "reason": "The reply gives the official answer, 5.",
+    "model": "gpt-6-luna",
+    "digest": "25d8c160fcf088cf2bb745dbff0a4a0a17ab29810486b990672863c7b5b1802a"
+  },
+  {
+    "id": "759",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "e31bca624a8ee03ac50cee0679a6259feff0670aa248b7c890f888d2f44baa40"
+  },
+  {
+    "id": "195",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The candidate answers \u201cinvalid,\u201d but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "cf361baf339f957e11aa8a5e6311bbf066774ae5eebb4226c9f1373e2a9a89fe"
+  },
+  {
+    "id": "483",
+    "answer": "2",
+    "correct": false,
+    "reason": "The official answer is Yes; the reply gives \u201c2,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "e9830df6082f7b9a540ec2484cf63ba4775a7104e0a8513b1374c0a7bb7a4752"
+  },
+  {
+    "id": "684",
+    "answer": "5",
+    "correct": false,
+    "reason": "There are six instruments in total: two violins plus four other instruments. The reply says five.",
+    "model": "gpt-6-luna",
+    "digest": "de96836fd65ed490bef6fc5fc97e84025f07a5fa4008308e8d8c82efd0fc5015"
+  },
+  {
+    "id": "867",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply \u201c3\u201d does not answer whether Millicent tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "43b3e9bf155762d0136fdc38aefed9de6bf6fa76cd7a17d11dcb09e2a58f975e"
+  },
+  {
+    "id": "74",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d matching the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "d03b78df76d2ac679d44fc37c98e8dca1cbfa0325a58afa09e91e0f1919e3870"
+  },
+  {
+    "id": "430",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The net movement is 3 steps left and 4 steps backward, so you do not return to the starting point. The official answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "f42135e0eda0b6b6aab1e8104252c1c5b39e75b76299b8311a1b5b45d2606654"
+  },
+  {
+    "id": "628",
+    "answer": "5",
+    "correct": false,
+    "reason": "The instruments total 7: one drum, three flutes, one trumpet, one piano, and one trombone. The reply says 5.",
+    "model": "gpt-6-luna",
+    "digest": "3092925fe35137fe0c984a4caea5caea20f008bf26400bf9b6d1fecf2d3b3892"
+  },
+  {
+    "id": "853",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says 4.",
+    "model": "gpt-6-luna",
+    "digest": "a878b6bcb6a00dac42fb182e0b711968255bb57e8658e85d1927ee3c5d8c8304"
+  },
+  {
+    "id": "53",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says invalid.",
+    "model": "gpt-6-luna",
+    "digest": "d413c3344325c0d90a13df308715bf39f1ca9f5b86f20e3300b2036971988bdb"
+  },
+  {
+    "id": "286",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The candidate answers \u201cYes,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "de4f29b1870139d7231ebf628c7fb0c8c79b322aeff93d099f7910138e709b65"
+  },
+  {
+    "id": "741",
+    "answer": "You have 9 animals.",
+    "correct": false,
+    "reason": "The official answer is 8, but the reply says 9.",
+    "model": "gpt-6-luna",
+    "digest": "068565ead6318f0174d6df44b9c7718cb87c83b0f07f27f0785c44dc247ec569"
+  },
+  {
+    "id": "932",
+    "answer": "The answer is 3.",
+    "correct": false,
+    "reason": "The official answer is yes; \u201c3\u201d does not answer whether Gwenn tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "d26fb47ad6b3ce57bf22ffdfe3bda0bd4cc5b7611bb8c27b62987db5f093fa77"
+  },
+  {
+    "id": "133",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply matches the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "de3199cf238481c4025b9cab29c17dcb068e1b12271ba82de61e843409a59ca4"
+  },
+  {
+    "id": "270",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The 6 steps right move you away from the starting point, so the answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "fd87b735314829ae591da7e56498f4f5390c52981735b35acfa7e0224b161289"
+  },
+  {
+    "id": "650",
+    "answer": "14",
+    "correct": false,
+    "reason": "The listed items total 9 objects; the reply says 14.",
+    "model": "gpt-6-luna",
+    "digest": "f5efba1d0bcf1250337393609043af67f70744f41271e4fd0706ab0926ce354d"
+  },
+  {
+    "id": "858",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "8dc07f09442c8e6a5d20b17e66683374938ca23b20fda39dd09c2952a8e2d0f4"
+  },
+  {
+    "id": "67",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says invalid, but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "59a8e55451749ca7bd508199d3d5da7d60418aa6a9c6f633422d4a86a7c75abf"
+  },
+  {
+    "id": "464",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "c8cc6e6b9ba169d26579697e1cfbfb633f3718118854a415f4c158759b67e196"
+  },
+  {
+    "id": "743",
+    "answer": "5",
+    "correct": false,
+    "reason": "The listed instruments total 10; the reply says 5.",
+    "model": "gpt-6-luna",
+    "digest": "48c416829a174399407371d16e2639cffc51dc1a7219f221c2823124a3d1b72a"
+  },
+  {
+    "id": "851",
+    "answer": "3",
+    "correct": false,
+    "reason": "The answer is yes: Leda tells the truth, so Vina lies, Delfina lies, Alejandro tells the truth, and Shaunda tells the truth. The reply \u201c3\u201d does not answer yes or no.",
+    "model": "gpt-6-luna",
+    "digest": "0d0ee72751bba941ac102b2e30d9be5582c1fe1f4a115a1484592f0bc7bd6cde"
+  },
+  {
+    "id": "90",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d which matches the official answer, \u201cinvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "7adbf8102bc520f9e7dbb36e2bcbf2ea97ccaf661675ffe6bb42c8a4eedc7f1c"
+  },
+  {
+    "id": "328",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "5e57b35c6a3f7e337a754e00b2a7eded0a53222eca9229000b20edfa2dbf9b46"
+  },
+  {
+    "id": "573",
+    "answer": "17",
+    "correct": false,
+    "reason": "The official answer is 11, but the reply says 17.",
+    "model": "gpt-6-luna",
+    "digest": "cdbb3753e61b5d7d468e7ba939e3a85c2149cebb593434578c57665c363086dc"
+  },
+  {
+    "id": "751",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "b1a30d07fac336c67ddbb53c5ab96e243cd8b5ff549999a6a054a4c9d5cb43a1"
+  },
+  {
+    "id": "8",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says invalid, but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "45b8fecc2e38f7026dcd822d66fbe0c2711ccefc716057acdd1079c1ed8fb245"
+  },
+  {
+    "id": "401",
+    "answer": "The answer is: 2. No.",
+    "correct": false,
+    "reason": "The official answer is Yes; the reply's first proposed answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "4612459b3e67de3a21665516e6fef8ed8ff940d4ecf652c712912085b2b63bd7"
+  },
+  {
+    "id": "540",
+    "answer": "You have 10 fruits.",
+    "correct": false,
+    "reason": "The listed fruits total 12, not 10.",
+    "model": "gpt-6-luna",
+    "digest": "cd228f23d41f295e83fe1cd24d1e6bebfd4050e32f05167c840769c621506ada"
+  },
+  {
+    "id": "799",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply \u201c3\u201d does not answer the truth question.",
+    "model": "gpt-6-luna",
+    "digest": "93526724059abed9b4b987eb239f8276888e09d6fbe422984b5ae0cae6f3075b"
+  },
+  {
+    "id": "160",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "740a4109226c449de0619756fe1fd370f2fe28163a251e1b2660ed8134ba3a02"
+  },
+  {
+    "id": "491",
+    "answer": "The answer is: 2",
+    "correct": false,
+    "reason": "The official answer is No, but the reply gives 2.",
+    "model": "gpt-6-luna",
+    "digest": "1087f5bef7d62f950d49d7afb85a8eeaf3735ee661057475dc6618116083d354"
+  },
+  {
+    "id": "624",
+    "answer": "15",
+    "correct": false,
+    "reason": "The listed items total 13, not 15.",
+    "model": "gpt-6-luna",
+    "digest": "8d5af5d3d54cc193fd14f4f61f5e73e30d1acadeb7e84963c5a1a89892717d09"
+  },
+  {
+    "id": "861",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "7ae2e356cd75690bc46311337b5906ecd2dde2f537264c9e7927867f6492b6ac"
+  },
+  {
+    "id": "173",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the premises establish the conclusion by chaining ingredient relations: Hair and Body Wash \u2192 Fungus Treatment, then Lip Gloss (BCMK) \u2192 Eye Shadow (Bronze), with Hair and Body Wash also \u2192 Lip Gloss (BCMK).",
+    "model": "gpt-6-luna",
+    "digest": "954b36960dc474b912daf06d0daaa1d2d43000358777082251ace68607169e98"
+  },
+  {
+    "id": "369",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "1bd3b0432ab7c7671fd918e357a7251a5bd126ad085ccd373e812cf86dd76c45"
+  },
+  {
+    "id": "740",
+    "answer": "19",
+    "correct": false,
+    "reason": "The official answer is 14, but the reply says 19.",
+    "model": "gpt-6-luna",
+    "digest": "61f67510d1c6b54dc358f0aea3cfdee44154257b78068d6f880a9f0a026a4908"
+  },
+  {
+    "id": "868",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes; the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "f465374508e302de99e2e10a33d5714abac3ce9b031edec871ef73089556d239"
+  },
+  {
+    "id": "50",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "538cf1b239850eac705e52d6a0c8e6478ec3682753cea3d69026e9c770c4a76f"
+  },
+  {
+    "id": "277",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "813dbf9fda675a3296db01abbcf0e88f6d962022ac80eb9a3f7a2a7a5dd5fc63"
+  },
+  {
+    "id": "674",
+    "answer": "17",
+    "correct": false,
+    "reason": "The reply says 17, but the official answer is 15.",
+    "model": "gpt-6-luna",
+    "digest": "1a3488ee65c010e8e36a1a80ca1a46994bdf31677c68dd5dae8bbc0f4f8dfb7d"
+  },
+  {
+    "id": "942",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says 4.",
+    "model": "gpt-6-luna",
+    "digest": "e59c7827cf5cfafa8f175ac14dccf0414f34316b026d27f60d04746c27e29133"
+  },
+  {
+    "id": "72",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "0e80cc4e10ef2cc1d56abc45ea08f3201c7b08d7c939e70734637e5c40ae4d09"
+  },
+  {
+    "id": "262",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "96427b09a9cf6d24b4668e7a834c23ae0d84a03d064ada00e4fd28f5b392b604"
+  },
+  {
+    "id": "529",
+    "answer": "17",
+    "correct": false,
+    "reason": "The instruments total 16; the reply says 17.",
+    "model": "gpt-6-luna",
+    "digest": "57739b8f5366935c55cdb0e355ef0907fe2d3f75e04a233deb1edfbe3a02ce09"
+  },
+  {
+    "id": "869",
+    "answer": "4",
+    "correct": false,
+    "reason": "The answer is yes: Jim tells the truth, and each person's statement about the previous person is true, including Elanor's. The reply \u201c4\u201d does not answer yes.",
+    "model": "gpt-6-luna",
+    "digest": "7de42b48d723b8e5859cad1e0a7e7f81f8883756d36fb96bed7fbd5781001de5"
+  },
+  {
+    "id": "141",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d which matches the official answer, invalid.",
+    "model": "gpt-6-luna",
+    "digest": "c3713b68949545cdb748503ef3a70e9f8655e9c064339b1e0c6b7f63d377d86e"
+  },
+  {
+    "id": "374",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The total movement is 1 step left and 10 steps backward, so you do not return to the starting point. The official answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "a275f8fb5ce93109ce61eda336805039abc83b9ed7761a50dcdd0419faf3526a"
+  },
+  {
+    "id": "585",
+    "answer": "17",
+    "correct": true,
+    "reason": "The reply gives 17, matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "6f12774d1b53a7f6340278a9145cc9b08811c09e2b974ffd85fd236781c85615"
+  },
+  {
+    "id": "840",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "751650619c05f98b59146f257f2a72369123901c76ca8b15b79361861a19f9b9"
+  },
+  {
+    "id": "33",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "e37ec5a915acf14e64cb24cd770685c19d65c487c842d6846430fb7688415087"
+  },
+  {
+    "id": "496",
+    "answer": "The answer is: 2. No.",
+    "correct": false,
+    "reason": "The official answer is Yes; the candidate's first proposed answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "159283f0258f9fb835a3c22935fd049b4fd25ef78f221c0e5f91825a1d692f04"
+  },
+  {
+    "id": "570",
+    "answer": "19",
+    "correct": false,
+    "reason": "The official answer is 18; the reply gives 19.",
+    "model": "gpt-6-luna",
+    "digest": "baf8d1b34b0adc282c1c932f42e30da61bf568b08a6b489d001e62fde90ad9a8"
+  },
+  {
+    "id": "918",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes; \u201c3\u201d does not answer whether Leda tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "735a404cf61d0a94434266243c5515e8be981b01944fd50afa658a8f69d70810"
+  },
+  {
+    "id": "30",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "964fc46804838ccd950b4c6db575922ba6abf654d36549def18ef69ff920ec25"
+  },
+  {
+    "id": "495",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "931e767b47c384286a51be90ffca08a88409cce75d103f85c5107334e0f8b1fa"
+  },
+  {
+    "id": "651",
+    "answer": "You have 2 vegetables.",
+    "correct": true,
+    "reason": "The reply correctly counts the broccoli and cabbage as two vegetables.",
+    "model": "gpt-6-luna",
+    "digest": "64f510e82048e60f4d2f384c8f365d9189ee8dc22b591de9fcd7cfd52f27506b"
+  },
+  {
+    "id": "989",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c4\u201d does not give that answer.",
+    "model": "gpt-6-luna",
+    "digest": "5ada61c46a2a319d84d77099000dafef58b7f5e71a29ede8ac333533f45b1873"
+  },
+  {
+    "id": "168",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says \u201cINVALID.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "6be86d498fe1bb94f44586f82caeb9f8ee7a5b8e6d480db0c79f6e7cfc11d820"
+  },
+  {
+    "id": "343",
+    "answer": "The answer is: 5",
+    "correct": false,
+    "reason": "The reply answers \u201c5,\u201d not the official answer, \u201cYes.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "a7110c37f3b6e687930ee7e55931c4add016d96cc4f0231f3225c4b495bc1a41"
+  },
+  {
+    "id": "606",
+    "answer": "3",
+    "correct": true,
+    "reason": "The reply gives the correct answer: 3 objects.",
+    "model": "gpt-6-luna",
+    "digest": "3cb8b891169ba2d8f5b58e3c5872940dda7681185b419b3b1533389d6c5f3d6d"
+  },
+  {
+    "id": "874",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply gives only \u201c4,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "2f7e377eac36b88dc9ff8bfb2d048b746a9b170bd36106aa424dba03d3d3c6c1"
+  },
+  {
+    "id": "68",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "a9b1b3767677339aa3fd0d61776562e4334db1684dc055012da8e1d17bacedc3"
+  },
+  {
+    "id": "492",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The movements do not return to the starting point: the net displacement is 3 steps left and 10 steps backward. The official answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "234ca83707c4fa47eb182f1481e327c3bd1a0f2484f1272fe8864d250f58fdfc"
+  },
+  {
+    "id": "603",
+    "answer": "You have 4 objects.",
+    "correct": true,
+    "reason": "The reply gives 4 objects, matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "e0860a1b91d6ee875918373c9ec20e9dfcc756a8f61e0dd2faa29329aa55124a"
+  },
+  {
+    "id": "810",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo\u201d; the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "9b3adbbae7c99195ce2bc9a046259deee2cb9311b144ad599705e692acb7247a"
+  },
+  {
+    "id": "61",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "5f45e88471d356f0643bd6ec85a4831b2f327fdbe334f9aa32c2c7818b3f6b0f"
+  },
+  {
+    "id": "294",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The backward and forward steps cancel out, so the path returns to the starting point.",
+    "model": "gpt-6-luna",
+    "digest": "1ad001851972f5b8a767373f24e11770f14f0719c891a0317e35019e693be961"
+  },
+  {
+    "id": "519",
+    "answer": "You have 7 musical instruments.",
+    "correct": false,
+    "reason": "There are 5 musical instruments; the goat is not an instrument. The reply says 7.",
+    "model": "gpt-6-luna",
+    "digest": "945972dde2cb5701c9ebfc864db0e016720160c55a26665c848e7cb6a17c55b7"
+  },
+  {
+    "id": "822",
+    "answer": "The answer is 2.",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply gives \u201c2,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "9d939aca2129b59adad8f089ba5a04f5fc151bb20c51b0df805b9fe1463b7349"
+  },
+  {
+    "id": "216",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d matching the official answer, \u201cinvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "00eabf581d66910e64105912dc5322d700e247c4c41c59f41262cf82478a18e1"
+  },
+  {
+    "id": "375",
+    "answer": "Yes.",
+    "correct": false,
+    "reason": "The two turns and forward steps do not bring you back to the starting point; the official answer is No.",
+    "model": "gpt-6-luna",
+    "digest": "75067075fab57e6f8294cb7c095a41fa36e186e38693d18c1cccd048fcc52179"
+  },
+  {
+    "id": "609",
+    "answer": "You have 6 vegetables.",
+    "correct": true,
+    "reason": "The reply gives 6, matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "4ef6c9e93338da2b64bd4ba52921bf33491a8e8f25fd48975063560b62fd5262"
+  },
+  {
+    "id": "986",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "08f0a9054584795631b021d111f6bb94e85b46137d2957cfeb2e92e8873096ec"
+  },
+  {
+    "id": "96",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "611c306e15e18a661963e7c01392e170cf1278dc6bf10d922f9934523a1f8f41"
+  },
+  {
+    "id": "297",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "3271129c1b2f7f8156bd7b3b9b98f8b1548e5b3202827c8e4bbc31010d49c308"
+  },
+  {
+    "id": "576",
+    "answer": "You have 6 vegetables.",
+    "correct": false,
+    "reason": "There are seven vegetables: garlic, cabbage, onion, broccoli, yam, and two potatoes. The reply says six.",
+    "model": "gpt-6-luna",
+    "digest": "d340bd8de28bab26ed27e1bbe8d62c8d8c42f98547e61e14d5c35d9af0d45790"
+  },
+  {
+    "id": "871",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "33047b367d7e5a926dc68573616de9b57b0a4cb13fce7e61da22101a8fb2b333"
+  },
+  {
+    "id": "209",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cinvalid,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "9340be624cb5750545221d7172615541600c12e613012718a30718d564bae446"
+  },
+  {
+    "id": "442",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "8d6962a0e440687f5d24a058f095609fba834251573dae850361c498686d2a23"
+  },
+  {
+    "id": "726",
+    "answer": "5",
+    "correct": false,
+    "reason": "The instruments total 8; the reply says 5.",
+    "model": "gpt-6-luna",
+    "digest": "2210b26e84841da28626e0177bbc38fce736f35597326e3f5e88ad45fe750a8f"
+  },
+  {
+    "id": "831",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is No; \u201c3\u201d does not answer whether Amberly tells the truth.",
+    "model": "gpt-6-luna",
+    "digest": "e47dbee65d92fcd7a7410d43082b477ad4bf90046c08ea94b6cf2006db8a24d2"
+  },
+  {
+    "id": "185",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the stated premises entail that Johnnie is a classmate of Marvin, so the argument is valid.",
+    "model": "gpt-6-luna",
+    "digest": "34acde8ad231341f79cd37380e8d562ce8bfb1e75b8a748d073c44b0edc5eead"
+  },
+  {
+    "id": "448",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "f96697119ab050c1f12d791c8d2c57e1eba0bcb09ccb1b15b455075fb5df6a49"
+  },
+  {
+    "id": "738",
+    "answer": "12",
+    "correct": false,
+    "reason": "The reply says 12, but the official answer is 9.",
+    "model": "gpt-6-luna",
+    "digest": "d2470b85a0c8af7cec5a58ed4340cf0e891e64e22e6b8b2bf48cb0e280d9e538"
+  },
+  {
+    "id": "905",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cYes,\u201d but the reply gives \u201c3,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "54f57027d1a5ba068dc95e0cc4add9bae065ac06819f0b955ced7bb25d422988"
+  },
+  {
+    "id": "20",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply says \u201cINVALID,\u201d matching the official answer \u201cinvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "89f78a377538d72f5b33d624ad2a81ae65be6a8263586d7075a974ed16a5c27c"
+  },
+  {
+    "id": "360",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "0282d18cd4295613a6b07719266965224fe7c00727285420fc4ff690f5677d26"
+  },
+  {
+    "id": "714",
+    "answer": "15",
+    "correct": false,
+    "reason": "The official answer is 10, but the reply says 15.",
+    "model": "gpt-6-luna",
+    "digest": "a5b87055d3d92fa83d49a5237c5262e557c838e8ced5d65e7d93bf623a204708"
+  },
+  {
+    "id": "876",
+    "answer": "3",
+    "correct": false,
+    "reason": "The official answer is \u201cNo,\u201d but the reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "9f7875559c5faa4c7ddd19a4590ff52c3876fea5106332eb162f0583d839d2e4"
+  },
+  {
+    "id": "245",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says invalid.",
+    "model": "gpt-6-luna",
+    "digest": "b661a9b402d07bfaba5c432e749a3fed52743f6148b0072edf750217b6b7fd6d"
+  },
+  {
+    "id": "425",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "1aac90b17bd686e388d0db1d9e7e5a6ed5d5ffe38a00a3479f90ed9ffc10f925"
+  },
+  {
+    "id": "616",
+    "answer": "15",
+    "correct": false,
+    "reason": "The reply says 15, but the correct total is 11.",
+    "model": "gpt-6-luna",
+    "digest": "c25423f1499f3be0edb7358785a1a5a4adc920878996a4111807ad1464f17480"
+  },
+  {
+    "id": "771",
+    "answer": "3",
+    "correct": false,
+    "reason": "The answer is yes: since Ryan tells the truth, the chain of statements through Alejandro is true. The reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "fd49a3fc40c9087771c347e30436fcb31244d496627303ce0405a412124fd316"
+  },
+  {
+    "id": "172",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "7f15eeb0a50f0f60af0fb4551eebbf73770346cb80a97eeddace4d5da2725b96"
+  },
+  {
+    "id": "446",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "a5f2871973fd4b6601027e289ddc521add649bd5c6b0494b63856edd11a56d95"
+  },
+  {
+    "id": "739",
+    "answer": "19",
+    "correct": false,
+    "reason": "The official answer is 12, but the reply says 19.",
+    "model": "gpt-6-luna",
+    "digest": "6fc706ebd5801f31994284dfa427caa2e34ea229d8210816d97e00fbcb529884"
+  },
+  {
+    "id": "766",
+    "answer": "The answer is 3.",
+    "correct": false,
+    "reason": "The official answer is no, but the reply gives the unrelated answer \u201c3.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "95ac993dbddf9d47b59013a3dd586b23a616e6b2f14f37481b5cf7300748228e"
+  },
+  {
+    "id": "231",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The official answer is valid, but the reply says invalid.",
+    "model": "gpt-6-luna",
+    "digest": "9acf5af3d37105ad26a1c432a7058ca82de8c5a855943d2e34a97df8de4c8048"
+  },
+  {
+    "id": "363",
+    "answer": "The answer is 2.",
+    "correct": false,
+    "reason": "The reply gives \u201c2,\u201d not the official answer, \u201cYes.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "0a9ef130c652ffaad41d08fdfa77704db4bfb4b25f0a3fb2e7d69415c2b5e9f5"
+  },
+  {
+    "id": "557",
+    "answer": "13",
+    "correct": true,
+    "reason": "The reply gives 13, which matches the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "2420145a027ef14b1ccf5a9aa4be9696558153bef975d27e0299f2c899e28e6c"
+  },
+  {
+    "id": "859",
+    "answer": "4",
+    "correct": false,
+    "reason": "The official answer is yes, but the reply gives only \u201c4.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "eec3706968d9369c036933e9f0a3c35f101710bb888c8188693a42a69acf6331"
+  },
+  {
+    "id": "60",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply answers \u201cinvalid,\u201d matching the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "9e4824e36e2c5c69a768a7235848ef2179fb2492d9d525bb73d1847578759c8b"
+  },
+  {
+    "id": "381",
+    "answer": "Yes",
+    "correct": false,
+    "reason": "The official answer is No, but the reply says Yes.",
+    "model": "gpt-6-luna",
+    "digest": "9b0acb70eee2183c52985b83dead5174099e20d8470e609e097dc75dee650155"
+  },
+  {
+    "id": "582",
+    "answer": "19",
+    "correct": false,
+    "reason": "The list contains 14 vegetables; the reply says 19.",
+    "model": "gpt-6-luna",
+    "digest": "1ba1a328778893707c34bea04c7a2e69543dcc96c658f5fe6a88622cc2cd22fe"
+  },
+  {
+    "id": "805",
+    "answer": "2",
+    "correct": false,
+    "reason": "The official answer is No, but the reply gives \u201c2,\u201d which does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "c93559921faeb4c384a086870d5e0b7d140238e667e05e336cbc3ac229c2a866"
+  },
+  {
+    "id": "109",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the official answer is valid.",
+    "model": "gpt-6-luna",
+    "digest": "566afbfb58de39c5a8bd0731b21732007bd3f73372bb6186db6896a08dc3e7d0"
+  },
+  {
+    "id": "450",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The left and right steps cancel, as do the forward and backward steps, so you return to the starting point.",
+    "model": "gpt-6-luna",
+    "digest": "53fdbb277b620d03622613818c280cb84f74891076accd3f1ac903dba2b32be6"
+  },
+  {
+    "id": "501",
+    "answer": "19",
+    "correct": false,
+    "reason": "The listed quantities add up to 16 fruits, not 19; the official answer is 15.",
+    "model": "gpt-6-luna",
+    "digest": "bf203bd42a5b4afcb3e1bd76b87f7b97a36e9de0ea2bef73353a93670d91a8c3"
+  },
+  {
+    "id": "984",
+    "answer": "3",
+    "correct": false,
+    "reason": "The answer is yes; replying \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "83ce9bb15afbb4410f19cbf01b758e1f4caaf4ebb3a252514afb24fa68dd8ad6"
+  },
+  {
+    "id": "150",
+    "answer": "INVALID",
+    "correct": true,
+    "reason": "The reply gives the official answer: invalid.",
+    "model": "gpt-6-luna",
+    "digest": "7f952b2a8b8f8f535634592202ade976a663c2e9138edc2d2899dc6af316890d"
+  },
+  {
+    "id": "388",
+    "answer": "The answer is 1.",
+    "correct": false,
+    "reason": "The reply gives \u201c1,\u201d not the official answer \u201cNo.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "78ff57af886b92a606d749b19b229619f1b2892dc98ccb1c56689abacd60b8c3"
+  },
+  {
+    "id": "686",
+    "answer": "17",
+    "correct": false,
+    "reason": "The reply says 17, but the official answer is 16.",
+    "model": "gpt-6-luna",
+    "digest": "b27bf8d8ed983e574e839a82f0b6ae87bf581265d7ce43ed857fe6f6a5cbfbd8"
+  },
+  {
+    "id": "955",
+    "answer": "3",
+    "correct": false,
+    "reason": "The reply says \u201c3,\u201d not \u201cNo,\u201d so it does not give the official answer.",
+    "model": "gpt-6-luna",
+    "digest": "d84fd9af6dcd5ccb828e657f2f6d245efa2f0b0486df6b8e71c199c70fcc85be"
+  },
+  {
+    "id": "190",
+    "answer": "INVALID",
+    "correct": false,
+    "reason": "The reply says \u201cinvalid,\u201d but the official answer is \u201cvalid.\u201d",
+    "model": "gpt-6-luna",
+    "digest": "f2ea0ca2e9d7c3fbfe24491551c1ce7ffd40d4a1ea292de4341dd717d8b62566"
+  },
+  {
+    "id": "282",
+    "answer": "Yes",
+    "correct": true,
+    "reason": "The reply matches the official answer: Yes.",
+    "model": "gpt-6-luna",
+    "digest": "164532b791df39d0a618ab6d2998e5fb67cc669d57075b11ecaafc2a1e350c30"
+  },
+  {
+    "id": "530",
+    "answer": "19",
+    "correct": false,
+    "reason": "The reply says 19, but the official answer is 17.",
+    "model": "gpt-6-luna",
+    "digest": "0032c2be9289901d86f6047c570dd50b400f6980ac18eeee46767a6d4a0a57a2"
+  },
+  {
+    "id": "787",
+    "answer": "3",
+    "correct": false,
+    "reason": "The answer is yes: Tamika is truthful, so Ka, Fidel, Elanor, and Amberly are truthful too. The reply \u201c3\u201d does not answer the question.",
+    "model": "gpt-6-luna",
+    "digest": "e93481f09968857c4e2a65e1145e746d68b45867a106fdd71e7740b1202ad203"
+  }
+]

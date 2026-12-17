@@ -1,0 +1,40 @@
+{"id": "233", "category": "formal_fallacies", "expected": "invalid", "speech": {"correct": true, "parsed": "invalid"}}
+{"id": "250", "category": "navigate", "expected": "no", "speech": {"correct": false, "parsed": "yes"}}
+{"id": "692", "category": "object_counting", "expected": "2", "speech": {"correct": true, "parsed": "2"}}
+{"id": "911", "category": "web_of_lies", "expected": "no", "speech": {"correct": false, "parsed": null, "unrecognized_response": "4"}}
+{"id": "214", "category": "formal_fallacies", "expected": "valid", "speech": {"correct": false, "parsed": "invalid"}}
+{"id": "331", "category": "navigate", "expected": "yes", "speech": {"correct": true, "parsed": "yes"}}
+{"id": "687", "category": "object_counting", "expected": "3", "speech": {"correct": true, "parsed": "3"}}
+{"id": "839", "category": "web_of_lies", "expected": "yes", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "97", "category": "formal_fallacies", "expected": "invalid", "speech": {"correct": true, "parsed": "invalid"}}
+{"id": "341", "category": "navigate", "expected": "no", "speech": {"correct": false, "parsed": "yes"}}
+{"id": "725", "category": "object_counting", "expected": "4", "speech": {"correct": true, "parsed": "4"}}
+{"id": "922", "category": "web_of_lies", "expected": "no", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "236", "category": "formal_fallacies", "expected": "valid", "speech": {"correct": false, "parsed": "invalid"}}
+{"id": "368", "category": "navigate", "expected": "yes", "speech": {"correct": true, "parsed": "yes"}}
+{"id": "661", "category": "object_counting", "expected": "5", "speech": {"correct": false, "parsed": "6"}}
+{"id": "844", "category": "web_of_lies", "expected": "yes", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "211", "category": "formal_fallacies", "expected": "invalid", "speech": {"correct": true, "parsed": "invalid"}}
+{"id": "398", "category": "navigate", "expected": "no", "speech": {"correct": false, "parsed": "yes"}}
+{"id": "584", "category": "object_counting", "expected": "6", "speech": {"correct": true, "parsed": "6"}}
+{"id": "848", "category": "web_of_lies", "expected": "no", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "169", "category": "formal_fallacies", "expected": "valid", "speech": {"correct": false, "parsed": "invalid"}}
+{"id": "285", "category": "navigate", "expected": "yes", "speech": {"correct": true, "parsed": "yes"}}
+{"id": "577", "category": "object_counting", "expected": "7", "speech": {"correct": false, "parsed": "5"}}
+{"id": "895", "category": "web_of_lies", "expected": "yes", "speech": {"correct": false, "parsed": null, "unrecognized_response": "4"}}
+{"id": "242", "category": "formal_fallacies", "expected": "invalid", "speech": {"correct": true, "parsed": "invalid"}}
+{"id": "324", "category": "navigate", "expected": "no", "speech": {"correct": false, "parsed": "yes"}}
+{"id": "595", "category": "object_counting", "expected": "8", "speech": {"correct": false, "parsed": "9"}}
+{"id": "764", "category": "web_of_lies", "expected": "no", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "47", "category": "formal_fallacies", "expected": "valid", "speech": {"correct": false, "parsed": "invalid"}}
+{"id": "284", "category": "navigate", "expected": "yes", "speech": {"correct": true, "parsed": "yes"}}
+{"id": "715", "category": "object_counting", "expected": "9", "speech": {"correct": true, "parsed": "9"}}
+{"id": "866", "category": "web_of_lies", "expected": "yes", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "101", "category": "formal_fallacies", "expected": "invalid", "speech": {"correct": true, "parsed": "invalid"}}
+{"id": "359", "category": "navigate", "expected": "no", "speech": {"correct": false, "parsed": "yes"}}
+{"id": "509", "category": "object_counting", "expected": "10", "speech": {"correct": false, "parsed": "14"}}
+{"id": "821", "category": "web_of_lies", "expected": "no", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}
+{"id": "152", "category": "formal_fallacies", "expected": "valid", "speech": {"correct": false, "parsed": "invalid"}}
+{"id": "420", "category": "navigate", "expected": "yes", "speech": {"correct": true, "parsed": "yes"}}
+{"id": "514", "category": "object_counting", "expected": "11", "speech": {"correct": false, "parsed": "13"}}
+{"id": "786", "category": "web_of_lies", "expected": "yes", "speech": {"correct": false, "parsed": null, "unrecognized_response": "3"}}

@@ -1,0 +1,26 @@
+{
+  "checkpoint": "ced277dcb34f/clips-30000.safetensors",
+  "projector_sha256": "2201c3059f6c56eaf64156c6c0ae2c6f1b6c23cbf6f84c1bf71162f066bce731",
+  "dev_loss": 1.0788258249929588,
+  "decoder": "Qwen/Qwen3-4B",
+  "encoder": "nvidia/stt_en_fastconformer_hybrid_large_pc",
+  "decoder_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "batch_size": 16,
+  "speech_input": "projected_audio_embeddings",
+  "think": false,
+  "do_sample": false,
+  "system_prompts": {
+    "voicebench_ifeval": "You are a helpful assistant. Follow the user's instructions, including their formatting and length requirements.",
+    "big_bench_audio": "Answer the user's question. Return only the final answer using the options when provided."
+  },
+  "answer_max_new_tokens": {
+    "voicebench_ifeval": 1024,
+    "big_bench_audio": 768
+  },
+  "big_bench_audio_suffix": "Give only the final answer as a single choice or number.",
+  "manifest_sha256": {
+    "big_bench_audio": "d7aa977de5abc7334517a532a60db48f795b938e9aee0b96542ccc7d99accd49",
+    "voicebench_ifeval": "6ee12f2b0e1a3a5aa84797a48fbdfd36e1c331a7fdc0b5e564ee62598108b207"
+  }
+}

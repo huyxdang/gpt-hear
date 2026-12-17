@@ -141,3 +141,5 @@ Each entry counts whole replies that passed. VoiceBench categories overlap, so e
 | Big Bench Audio | Web Of Lies | 0/50 | 0/50 | 40/50 |
 
 [Open the Luna explorer](benchmark-explorer.html) locally to inspect replies and verdicts. Playback requires the recordings under `data/eval_sets_expanded/`. The local Benchmark Explorer workspace contains the grading script `judge_saved_replies.py`, per-reply judgments in `luna-verdicts.jsonl`, and `benchmark-explorer.html`.
+
+[Compare the 5K, 15K and 30K Stage 2 checkpoints](../EXPERIMENTS.md) on these same prompts.

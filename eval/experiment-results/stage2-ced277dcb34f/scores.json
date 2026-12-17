@@ -1,0 +1,43 @@
+{
+  "voicebench_ifeval": {
+    "metric": "official_strict_prompt_accuracy",
+    "scorer_revision": "b56154172f2a57a43d29005de7d0471d748d70d1",
+    "seed": 42,
+    "speech": {
+      "correct": 40,
+      "total": 100,
+      "accuracy": 0.4
+    }
+  },
+  "big_bench_audio": {
+    "metric": "normalized_final_answer_accuracy",
+    "speech": {
+      "correct": 15,
+      "total": 40,
+      "accuracy": 0.375,
+      "unrecognized": 10,
+      "by_category": {
+        "formal_fallacies": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "navigate": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "object_counting": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5
+        },
+        "web_of_lies": {
+          "correct": 0,
+          "total": 10,
+          "accuracy": 0.0
+        }
+      }
+    }
+  }
+}

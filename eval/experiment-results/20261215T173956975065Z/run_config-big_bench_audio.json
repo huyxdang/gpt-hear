@@ -1,0 +1,29 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "decoder": "Qwen/Qwen3-4B",
+  "decoder_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "encoder": "nvidia/stt_en_fastconformer_hybrid_large_pc",
+  "encoder_revision": "e60371c84e0d84d12d3ce5c94732022c8388b7ea",
+  "projector": "1125ba8ef374/epoch-1.safetensors",
+  "projector_sha256": "063c89b5a8d58265c767daf5aa14cc77fe2a0876caafbfef3e3de7f65ecbace1",
+  "batch_size": 24,
+  "seed": 42,
+  "asr_max_new_tokens": 768,
+  "answer_max_new_tokens": {
+    "big_bench_audio": 768
+  },
+  "system_prompts": {
+    "big_bench_audio": "Answer the user's question. Return only the final answer using the options when provided."
+  },
+  "benchmarks": {
+    "big_bench_audio": 40
+  },
+  "think": false,
+  "do_sample": false,
+  "big_bench_audio_suffix": "Give only the final answer as a single choice or number.",
+  "manifest_sha256": {
+    "big_bench_audio": "d7aa977de5abc7334517a532a60db48f795b938e9aee0b96542ccc7d99accd49"
+  }
+}
