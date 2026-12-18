@@ -1,22 +1,50 @@
-# Stage 2 evaluation plan
+# Phase 1 Plan: Call-Center Hearing
 
-Measure how well the Stage 2 checkpoint follows instructions and answers reasoning questions from speech. Qwen3-4B stays frozen, and typed input bypasses the audio projector.
+**North star:** A full-duplex voice model for call centers (Hear → Speak → Full-duplex).
 
-## Benchmarks
+**Phase 1 (`gpt-hear`) goal:** Teach `Qwen3-4B` to listen to a caller and understand **both**:
+1. **What they said** (accurate words, intent, names, numbers).
+2. **How they feel** (angry, frustrated, sad, happy, neutral).
+3. **How to respond** (empathy and de-escalation when upset, warm/helpful when calm or happy), including across multiple turns of a call.
 
-| Benchmark | Items per pass | What it tests | Score |
-| --- | ---: | --- | --- |
-| [VoiceBench IFEval](https://github.com/MatthewCYM/VoiceBench) | 100 of 345 | Following spoken instructions with checkable requirements | Strict prompt accuracy. A response passes when it satisfies every requirement in the prompt. |
-| [Big Bench Audio](https://huggingface.co/datasets/ArtificialAnalysis/big_bench_audio) | 40 of 1,000 | Reasoning across formal fallacies, navigation, object counting, and web of lies, with 10 questions per category | Answer accuracy overall and by category. [Scoring methodology](https://huggingface.co/blog/big-bench-audio-release) |
+---
 
-The VoiceBench sample uses seed 42 and is selected to approximate the full split’s instruction-type, instruction-count, and prompt-length distributions. Big Bench Audio uses Hugging Face’s fixed [vibe subset](https://github.com/huggingface/speech-to-speech/blob/main/docs/vibe-checks.md#question-selection), balanced across four categories and sampled by answer.
+## Architecture
 
-Run `python data/prepare_stage2_eval.py` with `numpy`, `pyarrow`, and `ffmpeg` installed to prepare the two JSONL manifests, the selection summary, and 16 kHz mono WAV files under `data/eval_sets/`.
+| Component | Previous (`train/stage1.py`) | Phase 1 Redesign | Why |
+| --- | --- | --- | --- |
+| **Audio Encoder ("Ears")** | FastConformer (pure ASR) | **Whisper-large-v3** encoder (frozen) | Trained on diverse real-world audio; preserves both words and tone/emotion. |
+| **Audio Projector ("Bridge")** | Single `nn.Linear(512, 2560)` | **4x temporal downsampling (50 Hz → 12.5 Hz) + 2-layer MLP** | Matches text token density and provides enough capacity for words + tone. |
+| **LLM ("Brain")** | `Qwen3-4B` frozen in Stage 1 & 2 | Frozen in **Stage 1**, **LoRA** in **Stage 2** | Lets Qwen adapt to tone and call-center responses without breaking the audio bridge. |
 
-## Test conditions
+---
 
-Run the Stage 2 checkpoint on the spoken prompts and generate text responses in no-thinking mode. Score the first response to each item (pass@1), for **140 responses total**. Report the results as subset scores.
+## Training Stages
 
-## Recorded baselines
+### Stage 1 — Words + Emotion Alignment (`train/stage1_whisper.py`)
+- **Trainable:** Projector only (Whisper-large-v3 encoder and Qwen3-4B frozen).
+- **Data:**
+  - **Speech-to-text:** LibriSpeech (`train-clean-100`, `dev-clean`, `test-clean`) on Modal volume `gpt-hear-librispeech`.
+  - **Speech emotion recognition:** Public speech emotion data (CREMA-D / RAVDESS) with speaker-disjoint train/dev/test splits, prompting for the caller's emotion (`angry`, `sad`, `happy`, `neutral`, etc.).
+- **Checkpoints & Metrics:** Save projector checkpoints to `gpt-hear-stage1-whisper-runs`. Track **both** LibriSpeech dev WER and held-out emotion accuracy at every evaluation step.
+- **Exit criterion:** Low WER on LibriSpeech **and** strong held-out emotion accuracy (proving both words and emotion reach Qwen cleanly before Stage 2).
 
-The [baseline report](eval/baselines.md) records the Stage 1 direct-audio, Stage 1 transcript-based, and Qwen3-4B text results on the same 140 prompts.
+### Stage 2 — Call-Center Agent & Multi-Turn Conversation
+- **Trainable:** Projector + Qwen3-4B LoRA (`r=16–32`).
+- **Data mix:**
+  1. **Emotion-aware call-center responses:** Emotional speech paired with tone-appropriate agent replies (e.g., MELD / IEMOCAP + call-center scenarios where the same complaint gets an empathetic/de-escalating reply when spoken angrily vs. a standard reply when spoken calmly).
+  2. **General spoken Q&A:** VoiceAssistant-400K subset to preserve general instruction following.
+  3. **Multi-turn calls:** 2–4 turn dialogues (`[caller audio → agent reply → caller audio → agent reply]`) so earlier spoken turns work reliably in context.
+  4. **Stage 1 replay (~15%):** Mix of LibriSpeech ASR + emotion classification to prevent catastrophic forgetting.
+
+---
+
+## How We Define "Good"
+
+1. **Word fidelity (ASR):** LibriSpeech `test-clean` WER stays low after Stage 2 (no forgetting).
+2. **Emotion recognition:** ≥70–80% accuracy on held-out emotional speech (`angry / sad / happy / neutral`).
+3. **Call-center tone test (the real bar):**
+   - **Automated:** 30–50 paired customer complaints (same words, different tone) graded on *(a)* solving the request and *(b)* matching the caller's emotion.
+   - **Live test in `demo/app.py`:** Say the same complaint calmly vs. angrily, then follow up on turn 2 — the reply should clearly adapt to how you sound.
+
+*(Earlier Stage 1/2 VoiceBench IFEval and Big Bench Audio baselines remain archived in [eval/baselines.md](eval/baselines.md) and [EXPERIMENTS.md](EXPERIMENTS.md).)*
