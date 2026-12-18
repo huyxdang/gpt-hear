@@ -75,6 +75,21 @@ python eval/score_baselines.py eval/results/<run-timestamp>
 
 The output directory contains paired responses and scoring artifacts. The historical run also contains generated transcripts.
 
+### Regrade Big Bench Audio with OpenAI
+
+Install the optional judge dependencies and copy `.env.example` to `.env` if you have yet to create it. Add your OpenAI API key to the local `.env`. [Create an API key](https://platform.openai.com/api-keys)
+
+```sh
+python -m pip install openai python-dotenv
+python -m eval.judge_big_bench eval/results/direct-audio-stage1
+```
+
+The judge sends the original question, official answer, and one saved reply per request. It uses GPT-6 Luna with reasoning effort set to `none` and applies the same rubric to both modalities. The defaults make up to 80 API calls per 40-question run. Pass more run directories to regrade additional saved runs. [Model settings](https://developers.openai.com/api/docs/models/gpt-6-luna) · [Big Bench Audio rubric](https://huggingface.co/blog/big-bench-audio-release)
+
+The script saves per-reply judgments, overall and category scores, and deterministic score counts in `big_bench_audio_openai_judgments.json`. Rerunning the same command resumes from the saved verdicts. The original outputs and scores remain in their existing files. The leaderboard uses a different judge model, so report the Luna scores with their judge name.
+
+On the saved direct-audio run, GPT-6 Luna scored **4/40 (10%)** for Stage 1 direct audio and **22/40 (55%)** for Qwen text input. Luna and the deterministic scorer agreed on all 80 individual replies. The scored replies came from the existing inference run, so the comparison isolates the change in grader.
+
 ## Results
 
 | Benchmark | Stage 1 speech → transcript → Qwen | Qwen text input | Speech minus text |

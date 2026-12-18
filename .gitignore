@@ -1,7 +1,10 @@
 /data/librispeech/
 /data/eval_sets/
+/data/eval_sets_expanded/
+/data/voiceassistant/
 /eval/results/
 /checkpoint/*.safetensors
 /misc/
 /.venv/
+/.env
 __pycache__/

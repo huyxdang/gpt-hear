@@ -105,6 +105,28 @@ Preparation reads the required columns from VoiceAssistant-400K on a Modal CPU w
 
 Training defaults to one pass on an H100 with batch size 16. FastConformer and Qwen stay frozen. Only the projector learns from cross-entropy on the answer and end-of-turn tokens. The trainer logs batch and running training loss. It saves projectors after 5,000, 15,000, and 30,000 examples in `gpt-hear-stage2-runs`, with dev loss and generated answers for a fixed sample. The dev token F1 measures word overlap with the reference. Use the lowest dev loss to select a checkpoint for the held-out [evaluation](plan.md).
 
+By default, Stage 2 reloads the checkpoint with the lowest dev loss and generates answers for both speech benchmarks on the training GPU. The Modal volume keeps the benchmark inputs' configuration and the replies under `RUN_ID/benchmarks/`. The local command scores the replies and saves the results under `eval/results/stage2-RUN_ID/`. Prepare [the benchmark clips](#benchmark-data-and-results) and install the scoring dependencies before running training with automatic evaluation.
+
+```sh
+python -m pip install absl-py immutabledict langdetect loguru nltk numpy openai python-dotenv
+python -m nltk.downloader punkt_tab
+```
+
+VoiceBench uses the official strict scorer. Big Bench Audio always reports deterministic answer matching and also runs the [OpenAI judge](eval/baselines.md#regrade-big-bench-audio-with-openai) when `OPENAI_API_KEY` is configured. Use `--no-benchmark-eval` for training-only or smoke runs, or `--no-judge-big-bench` to use answer matching alone. Keep the local command connected for scoring. If it disconnects after benchmark generation, download `RUN_ID/benchmarks` from `gpt-hear-stage2-runs` and run the scorers with `--speech-only`.
+
+### Browse VoiceAssistant-400K
+
+Create or export a small preview and open the local browser to play the spoken questions and read the reference answers. The browser can also open an exported full subset.
+
+```sh
+modal run -m train.stage2::prepare --train-examples 32 --dev-examples 8
+mkdir -p data/voiceassistant
+modal volume get gpt-hear-stage2-data voiceassistant-v1-train32-dev8-seed42 data/voiceassistant/
+python -m demo.dataset_browser --dataset data/voiceassistant/voiceassistant-v1-train32-dev8-seed42
+```
+
+Open `http://127.0.0.1:8767`. The browser reads local files and runs without a model or GPU.
+
 ## Benchmark data and results
 
 Install `ffmpeg` with your system package manager, then run these commands locally from the repo root. The script recreates the 140 benchmark clips and their manifests in `data/eval_sets/`.

@@ -64,14 +64,14 @@ def report(correct, total):
     return {"correct": correct, "total": total, "accuracy": correct / total}
 
 
-def score_voicebench(rows, scorer):
+def score_voicebench(rows, scorer, modalities=MODALITIES):
     from langdetect import DetectorFactory
 
     DetectorFactory.seed = SEED
     inputs = scorer.read_prompt_list(rows)
     outcomes = [{"id": row["id"]} for row in rows]
     summary = {}
-    for modality in MODALITIES:
+    for modality in modalities:
         random.seed(SEED)
         for row, example, outcome in zip(rows, inputs, outcomes, strict=True):
             # Apply the exact upstream response cleanup and strict checks to each pair.
@@ -151,7 +151,7 @@ def normalize_answer(answer, category, questions=()):
     return choices.pop() if len(choices) == 1 else None
 
 
-def score_big_bench(rows):
+def score_big_bench(rows, modalities=MODALITIES):
     outcomes = []
     groups = defaultdict(list)
     for row in rows:
@@ -160,7 +160,7 @@ def score_big_bench(rows):
         if expected is None:
             raise ValueError(f"Unrecognized official answer for {row['id']}.")
         outcome = {"id": row["id"], "category": category, "expected": expected}
-        for modality in MODALITIES:
+        for modality in modalities:
             response = row[f"{modality}_answer"]
             questions = [row["prompt"]]
             if modality == "speech" and "speech_transcript" in row:
@@ -173,7 +173,7 @@ def score_big_bench(rows):
         groups[category].append(outcome)
 
     summary = {}
-    for modality in MODALITIES:
+    for modality in modalities:
         correct = Counter(item["category"] for item in outcomes if item[modality]["correct"])
         summary[modality] = {
             **report(sum(correct.values()), len(outcomes)),
@@ -183,20 +183,15 @@ def score_big_bench(rows):
     return summary, outcomes
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output_dir", type=Path, help="Directory containing both paired response JSONL files")
-    parser.add_argument("--voicebench-src", type=Path, help="Use a local copy of the pinned VoiceBench evaluator directory")
-    args = parser.parse_args()
-    output = args.output_dir
-    voice_rows = read_rows(output / "voicebench_ifeval.jsonl", 100)
-    bba_rows = read_rows(output / "big_bench_audio.jsonl", 40)
+def score_run(output, voicebench_src=None, modalities=MODALITIES, *, voice_count=100, big_bench_count=40):
+    voice_rows = read_rows(output / "voicebench_ifeval.jsonl", voice_count)
+    bba_rows = read_rows(output / "big_bench_audio.jsonl", big_bench_count)
     with TemporaryDirectory() as temp:
-        scorer_dir = args.voicebench_src or Path(temp)
-        if args.voicebench_src is None:
+        scorer_dir = voicebench_src or Path(temp)
+        if voicebench_src is None:
             fetch_scorer(scorer_dir)
-        voice, voice_items = score_voicebench(voice_rows, load_scorer(scorer_dir.resolve()))
-    bba, bba_items = score_big_bench(bba_rows)
+        voice, voice_items = score_voicebench(voice_rows, load_scorer(scorer_dir.resolve()), modalities)
+    bba, bba_items = score_big_bench(bba_rows, modalities)
     summary = {
         "voicebench_ifeval": {"metric": "official_strict_prompt_accuracy", "scorer_revision": VOICEBENCH_REVISION,
                               "seed": SEED, **voice},
@@ -208,7 +203,23 @@ def main():
                 handle.write(json.dumps(item, ensure_ascii=False) + "\n")
     result = json.dumps(summary, indent=2)
     (output / "scores.json").write_text(result + "\n", encoding="utf-8")
-    print(result)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output_dir", type=Path, help="Directory containing both benchmark response files")
+    parser.add_argument("--voicebench-src", type=Path, help="Use a local copy of the pinned VoiceBench evaluator directory")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--speech-only", action="store_true")
+    modes.add_argument("--include-stage2", action="store_true")
+    parser.add_argument("--expanded", action="store_true", help="Expect 345 IFEval and 200 Big Bench Audio replies.")
+    args = parser.parse_args()
+    modalities = ("speech",) if args.speech_only else MODALITIES
+    if args.include_stage2:
+        modalities += ("stage2",)
+    counts = {"voice_count": 345, "big_bench_count": 200} if args.expanded else {}
+    print(json.dumps(score_run(args.output_dir, args.voicebench_src, modalities, **counts), indent=2))
 
 
 if __name__ == "__main__":

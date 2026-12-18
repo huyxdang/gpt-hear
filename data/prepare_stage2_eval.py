@@ -84,7 +84,7 @@ def voice_sample(rows, count=100):
     random.Random(VOICE_SEED).shuffle(order)
     chosen, remaining = order[:count], order[count:]
     counts = features[chosen].sum(axis=0)
-    while True:
+    while remaining:
         exchanged = counts - features[chosen, None, :] + features[remaining][None, :, :]
         scores = error(exchanged)
         out, incoming = np.unravel_index(scores.argmin(), scores.shape)
@@ -103,13 +103,13 @@ def voice_sample(rows, count=100):
     return sorted(chosen), profile
 
 
-def prepare_voice(cache, output):
+def prepare_voice(cache, output, count=100):
     source = fetch(hub_url(VOICE_REPO, VOICE_REVISION, "ifeval/test-00000-of-00001.parquet"), cache / "ifeval.parquet")
     parquet = pq.ParquetFile(source)
     metadata = parquet.read(columns=["key", "prompt", "instruction_id_list", "kwargs"]).to_pylist()
     if len(metadata) != 345 or len({row["key"] for row in metadata}) != 345:
         raise ValueError("Unexpected VoiceBench IFEval source size or duplicate keys.")
-    selected, profile = voice_sample(metadata)
+    selected, profile = voice_sample(metadata, count)
     selected_rows = set(selected)
     examples = []
     offset = 0
@@ -124,7 +124,29 @@ def prepare_voice(cache, output):
     return examples, profile
 
 
-def prepare_big_bench(cache, output):
+def big_bench_sample(groups, per_category):
+    rng = random.Random(0)
+    selections = []
+    for _, recordings in sorted(groups.items()):
+        if len(recordings) < per_category:
+            raise ValueError(f"Expected at least {per_category} recordings per category.")
+        by_answer = defaultdict(list)
+        for row in recordings:
+            by_answer[row["official_answer"]].append(row["id"])
+        answers = sorted(by_answer, key=lambda answer: (0, int(answer)) if answer.isdecimal() else (1, answer))
+        for answer in answers:
+            rng.shuffle(by_answer[answer])
+        picked = []
+        while len(picked) < per_category:
+            picked.extend(by_answer[answer].pop() for answer in answers if by_answer[answer])
+        selections.append(picked[:per_category])
+    ids = tuple(item for group in zip(*selections, strict=True) for item in group)
+    if ids[:len(VIBE_IDS)] != VIBE_IDS:
+        raise ValueError("The expanded sample does not match the original vibe subset prefix.")
+    return ids
+
+
+def prepare_big_bench(cache, output, per_category=10):
     metadata_path = fetch(hub_url(AUDIO_REPO, AUDIO_REVISION, "metadata.jsonl"), cache / "metadata.jsonl")
     metadata = [json.loads(line) for line in metadata_path.read_text().splitlines() if line.strip()]
     groups = defaultdict(list)
@@ -153,19 +175,22 @@ def prepare_big_bench(cache, output):
         return {"id": str(item_id), "prompt": prompt, "audio_path": audio_path,
                 "duration_seconds": duration, "category": row["category"], "official_answer": row["official_answer"]}
 
+    selected = VIBE_IDS if per_category == 10 else big_bench_sample(groups, per_category)
     with ThreadPoolExecutor(max_workers=6) as workers:
-        examples = list(workers.map(prepare_item, VIBE_IDS))
-    if Counter(item["category"] for item in examples) != dict.fromkeys(groups, 10):
-        raise ValueError("The Big Bench Audio sample must contain ten items per category.")
+        examples = list(workers.map(prepare_item, selected))
+    if Counter(item["category"] for item in examples) != dict.fromkeys(groups, per_category):
+        raise ValueError(f"The Big Bench Audio sample must contain {per_category} items per category.")
     return examples
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent / "eval_sets")
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--source-cache", type=Path, help="Reuse source downloads in this directory.")
+    parser.add_argument("--expanded", action="store_true", help="Use all 345 IFEval prompts and 200 Big Bench Audio prompts.")
     args = parser.parse_args()
-    output = args.output_dir.resolve()
+    name = "eval_sets_expanded" if args.expanded else "eval_sets"
+    output = (args.output_dir or Path(__file__).resolve().parent / name).resolve()
     if output.exists():
         parser.error(f"Output already exists: {output}. Choose a new output directory.")
     if not shutil.which("ffmpeg"):
@@ -178,8 +203,8 @@ def main():
         staging = Path(scratch) / output.name
         for name in ("voicebench_ifeval", "big_bench_audio"):
             (staging / name).mkdir(parents=True)
-        voice, profile = prepare_voice(cache, staging)
-        big_bench = prepare_big_bench(cache, staging)
+        voice, profile = prepare_voice(cache, staging, 345 if args.expanded else 100)
+        big_bench = prepare_big_bench(cache, staging, 50 if args.expanded else 10)
         for name, examples in (("voicebench_ifeval", voice), ("big_bench_audio", big_bench)):
             with (staging / f"{name}.jsonl").open("w", encoding="utf-8") as manifest:
                 for item in examples:
@@ -187,7 +212,8 @@ def main():
         summary = {
             "voicebench_ifeval": {"count": len(voice), "seed": VOICE_SEED, "revision": VOICE_REVISION,
                                  "profile": profile},
-            "big_bench_audio": {"count": len(big_bench), "selection": "Hugging Face vibe", "seed": 0,
+            "big_bench_audio": {"count": len(big_bench), "seed": 0,
+                                "selection": "Expanded Hugging Face vibe" if args.expanded else "Hugging Face vibe",
                                 "revision": AUDIO_REVISION, "text_revision": BBH_REVISION,
                                 "categories": Counter(item["category"] for item in big_bench)},
             "audio": {"sample_rate": 16000, "channels": 1, "encoding": "PCM16 WAV"},

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceAssistant dataset browser</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #101412; color: #ecf3ed; }
+  body { margin: 0; }
+  main { width: min(1100px, calc(100% - 32px)); margin: 42px auto; }
+  h1 { font-size: clamp(1.65rem, 5vw, 2.45rem); letter-spacing: -.035em; margin: 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  p { margin: 0; line-height: 1.55; }
+  #dataset, #count, .meta, .empty { color: #a9b9ae; }
+  #dataset { margin-top: 6px; overflow-wrap: anywhere; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 14px; }
+  label { display: grid; gap: 5px; font-size: .85rem; color: #b7c9bd; }
+  label.search { flex: 1 1 260px; }
+  input, select, button { font: inherit; color: inherit; background: #1a251e; border: 1px solid #3b5243; border-radius: 8px; padding: 9px 11px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .44; }
+  :focus-visible { outline: 2px solid #b8eb93; outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: minmax(240px, .83fr) minmax(300px, 1.17fr); gap: 16px; margin-top: 12px; align-items: start; }
+  .panel { min-width: 0; background: #172019; border: 1px solid #324538; border-radius: 12px; padding: 16px; }
+  #rows { display: grid; gap: 6px; }
+  #rows button { text-align: left; overflow-wrap: anywhere; }
+  #rows button[aria-pressed="true"] { border-color: #b8eb93; background: #26382a; }
+  .paging { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+  #details { position: sticky; top: 16px; }
+  audio { display: block; max-width: 100%; width: 100%; margin: 16px 0; }
+  #answer, #question { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .answer { background: #202e24; border-radius: 8px; padding: 14px; margin-top: 18px; }
+  .meta { font-size: .8rem; margin-top: 4px; }
+  @media (max-width: 680px) { main { margin-top: 22px; } .grid { grid-template-columns: minmax(0, 1fr); } #details { position: static; grid-row: 1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>VoiceAssistant-400K</h1>
+  <p id="dataset"></p>
+  <div class="filters">
+    <label>Split<select id="split"><option value="">All splits</option></select></label>
+    <label>Source<select id="source"><option value="">All sources</option></select></label>
+    <label class="search">Search<input id="search" type="search" placeholder="Question, answer, or ID"></label>
+  </div>
+  <p id="count" role="status">Loading examples…</p>
+  <div class="grid">
+    <section class="panel" aria-label="Examples">
+      <div id="rows"></div>
+      <nav class="paging" aria-label="Example pages">
+        <button id="prev" type="button">Previous</button>
+        <span id="page"></span>
+        <button id="next" type="button">Next</button>
+      </nav>
+    </section>
+    <section id="details" class="panel" aria-label="Selected example" hidden>
+      <h2>Spoken question</h2>
+      <p class="meta" id="meta"></p>
+      <audio id="audio" controls preload="metadata"></audio>
+      <p id="question"></p>
+      <div class="answer"><h2>Reference answer</h2><p id="answer"></p></div>
+    </section>
+  </div>
+</main>
+<script>
+  const get = (id) => document.getElementById(id);
+  let page = 0, latestRequest = 0, delay;
+  const filters = ['split', 'source', 'search'];
+
+  function option(list, label, value) {
+    list.append(new Option(label, value));
+  }
+
+  function select(row, button) {
+    for (const item of get('rows').children) item.setAttribute('aria-pressed', String(item === button));
+    get('details').hidden = false;
+    get('meta').textContent = [row.split, row.source_split, row.audio_seconds.toFixed(1) + ' s', row.id].join(' · ');
+    get('audio').src = '/audio/' + encodeURIComponent(row.id);
+    get('question').textContent = row.question;
+    get('answer').textContent = row.answer;
+  }
+
+  async function load() {
+    const requestId = ++latestRequest;
+    const params = new URLSearchParams({split: get('split').value, source: get('source').value, q: get('search').value, page});
+    const response = await fetch('/api/examples?' + params);
+    if (!response.ok) throw new Error('Unable to load examples.');
+    const data = await response.json();
+    if (requestId !== latestRequest) return;
+    get('count').textContent = data.total.toLocaleString() + (data.total === 1 ? ' example' : ' examples');
+    get('rows').replaceChildren();
+    get('audio').pause();
+    get('audio').removeAttribute('src');
+    get('audio').load();
+    get('details').hidden = true;
+    for (const row of data.rows) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = row.question.length > 125 ? row.question.slice(0, 122) + '…' : row.question;
+      button.addEventListener('click', () => {
+        select(row, button);
+        if (matchMedia('(max-width: 680px)').matches) get('details').scrollIntoView({block: 'nearest'});
+      });
+      get('rows').append(button);
+    }
+    if (data.rows.length) select(data.rows[0], get('rows').firstChild);
+    get('page').textContent = data.total ? (page + 1) + ' / ' + Math.ceil(data.total / data.page_size) : '';
+    get('prev').disabled = page === 0;
+    get('next').disabled = (page + 1) * data.page_size >= data.total;
+  }
+
+  function refresh() {
+    load().catch((error) => { get('count').textContent = error.message; });
+  }
+  for (const id of filters) {
+    get(id).addEventListener(id === 'search' ? 'input' : 'change', () => {
+      page = 0;
+      clearTimeout(delay);
+      delay = setTimeout(refresh, id === 'search' ? 180 : 0);
+    });
+  }
+  get('prev').onclick = () => { page--; refresh(); };
+  get('next').onclick = () => { page++; refresh(); };
+  get('prev').disabled = get('next').disabled = true;
+
+  (async () => {
+    const response = await fetch('/api/dataset');
+    if (!response.ok) throw new Error('Unable to load dataset metadata.');
+    const data = await response.json();
+    get('dataset').textContent = data.name;
+    for (const [split, count] of Object.entries(data.counts)) {
+      option(get('split'), split[0].toUpperCase() + split.slice(1) + ' (' + count.toLocaleString() + ')', split);
+    }
+    for (const source of data.sources) option(get('source'), source, source);
+    await load();
+  })().catch((error) => { get('count').textContent = error.message; });
+</script>
+</body>
+</html>

@@ -1,12 +1,14 @@
 """Train the Stage 1 audio projector to answer spoken questions on Modal."""
 
 from collections import Counter
+from hashlib import sha256
 import json
 from math import isfinite
 import os
 from pathlib import Path
 import random
 import re
+from tempfile import TemporaryDirectory
 from time import perf_counter
 import uuid
 
@@ -32,6 +34,8 @@ stage2_runs = modal.Volume.from_name("gpt-hear-stage2-runs", create_if_missing=T
 
 # Mount only source packages. The local data directory also contains ignored corpora.
 ROOT = Path(__file__).resolve().parents[1]
+LOCAL_BENCHMARKS = ROOT / "data/eval_sets"
+REMOTE_BENCHMARKS = Path("/eval_sets")
 source_files = ("prepare_stage2_train.py", "prepare_stage2_eval.py")
 preparation_image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -40,10 +44,12 @@ preparation_image = (
     .env({"HF_HUB_DOWNLOAD_TIMEOUT": "60"})
     .add_local_python_source("train")
 )
-gpu_image = training_image.add_local_python_source("train")
+gpu_image = training_image.env({"CUBLAS_WORKSPACE_CONFIG": ":4096:8"}).add_local_python_source("train", "eval")
 for filename in source_files:
     preparation_image = preparation_image.add_local_file(ROOT / "data" / filename, f"/root/data/{filename}")
     gpu_image = gpu_image.add_local_file(ROOT / "data" / filename, f"/root/data/{filename}")
+if LOCAL_BENCHMARKS.is_dir():
+    gpu_image = gpu_image.add_local_dir(LOCAL_BENCHMARKS, str(REMOTE_BENCHMARKS))
 
 
 @app.function(image=preparation_image, volumes={str(DATA): data_volume}, timeout=4 * 3600, cpu=4, memory=12288, max_containers=1)
@@ -98,11 +104,57 @@ def validate(model, dev, dev_rows, batch_size, preview_examples, path):
     }
 
 
+def evaluate_best(model, best, batch_size, output):
+    from safetensors.torch import load_file
+
+    from eval.benchmark_inference import ANSWER_LIMITS, BBA_SUFFIX, BENCHMARKS, SYSTEM_PROMPTS, evaluate_benchmark
+
+    source = RUNS / best["checkpoint"]
+    model.projector.load_state_dict(load_file(source))
+    model.projector.eval()
+    torch = model.torch
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    directory = output / "benchmarks"
+    directory.mkdir()
+    config = {
+        "checkpoint": best["checkpoint"], "projector_sha256": sha256(source.read_bytes()).hexdigest(),
+        "dev_loss": best["dev_loss"], "decoder": DECODER, "encoder": ENCODER,
+        "decoder_revision": model.decoder.config._commit_hash, "gpu": torch.cuda.get_device_name(),
+        "batch_size": batch_size, "speech_input": "projected_audio_embeddings", "think": False, "do_sample": False,
+        "system_prompts": SYSTEM_PROMPTS, "answer_max_new_tokens": ANSWER_LIMITS, "big_bench_audio_suffix": BBA_SUFFIX.strip(),
+        "manifest_sha256": {
+            name: sha256((REMOTE_BENCHMARKS / f"{name}.jsonl").read_bytes()).hexdigest() for name in BENCHMARKS
+        },
+    }
+    (directory / "run_config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    predictions = {}
+    for name in BENCHMARKS:
+        rows = evaluate_benchmark(model, name, batch_size, sets=REMOTE_BENCHMARKS, include_text=False)
+        write_predictions(directory, name, rows)
+        stage2_runs.commit()
+        predictions[name] = rows
+    return {"config": config, "predictions": predictions}
+
+
+def write_predictions(directory, name, rows):
+    with (directory / f"{name}.jsonl").open("w", encoding="utf-8") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def log_benchmark(name, scorer, score):
+    print(f"[benchmark] benchmark={name} judge={scorer} correct={score['correct']} "
+          f"total={score['total']} accuracy={score['accuracy']:.1%}", flush=True)
+
+
 @app.function(
     image=gpu_image, gpu=GPU, timeout=24 * 3600, cpu=4, memory=32768,
     volumes={str(DATA): data_volume, "/models": models, str(STAGE1): stage1_runs, str(RUNS): stage2_runs},
 )
-def run(checkpoint, train_examples, dev_examples, seed, batch_size, learning_rate, max_steps, dev_limit, preview_examples):
+def run(checkpoint, train_examples, dev_examples, seed, batch_size, learning_rate, max_steps, dev_limit, preview_examples,
+        benchmark_eval):
     import torch
     from safetensors.torch import load_file, save_file
 
@@ -168,6 +220,8 @@ def run(checkpoint, train_examples, dev_examples, seed, batch_size, learning_rat
             best = metrics
         if step == max_steps:
             break
+    if benchmark_eval:
+        best["benchmarks"] = evaluate_best(model, best, batch_size, output)
     return best
 
 
@@ -178,11 +232,70 @@ def prepare(train_examples: int = 30_000, dev_examples: int = 500, seed: int = 4
     print(prepare_data.remote(train_examples, dev_examples, seed))
 
 
+def train_and_score(train_args, benchmark_eval, judge_big_bench):
+    if not benchmark_eval:
+        print(run.remote(*train_args, False))
+        return
+
+    import nltk
+
+    from eval.benchmark_inference import BENCHMARKS, read_examples
+    from eval.score_baselines import fetch_scorer, load_scorer, score_run
+
+    for name in BENCHMARKS:
+        for item in read_examples(LOCAL_BENCHMARKS, name):
+            clip = LOCAL_BENCHMARKS / item["audio_path"]
+            if not clip.is_file():
+                raise FileNotFoundError(f"Missing benchmark clip {clip}. Run python data/prepare_stage2_eval.py first.")
+    modality = ("speech",)
+    api_key = None
+    if judge_big_bench:
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+        api_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if not api_key:
+            print("[eval] No OpenAI key configured. Big Bench Audio will use answer matching.", flush=True)
+    if api_key:
+        from openai import OpenAI, OpenAIError
+        from eval.judge_big_bench import DEFAULT_MODEL, regrade
+
+        judge_model = os.getenv("OPENAI_JUDGE_MODEL", "").strip() or DEFAULT_MODEL
+
+    with TemporaryDirectory() as temp:
+        scorer_source = Path(temp)
+        fetch_scorer(scorer_source)
+        load_scorer(scorer_source)
+        nltk.data.find("tokenizers/punkt_tab/english/")
+        best = run.remote(*train_args, True)
+        benchmarks = best.pop("benchmarks")
+        output = ROOT / "eval/results" / f"stage2-{Path(best['checkpoint']).parent.name}"
+        output.mkdir(parents=True)
+        (output / "run_config.json").write_text(json.dumps(benchmarks["config"], indent=2) + "\n", encoding="utf-8")
+        for name, rows in benchmarks["predictions"].items():
+            write_predictions(output, name, rows)
+        summary = score_run(output, scorer_source, modality)
+    print(json.dumps({"best": best, "output": str(output), "scores": summary}, indent=2), flush=True)
+    for name, score in summary.items():
+        log_benchmark(name, score["metric"], score["speech"])
+    if api_key:
+        try:
+            with OpenAI(api_key=api_key, timeout=45.0, max_retries=2) as client:
+                regrade(client, judge_model, output, modality)
+            judged = json.loads((output / "big_bench_audio_openai_judgments.json").read_text(encoding="utf-8"))
+            log_benchmark("big_bench_audio", judge_model, judged["scores"]["speech"])
+        except OpenAIError as error:
+            status = getattr(error, "status_code", type(error).__name__)
+            raise RuntimeError(f"OpenAI judging stopped ({status}). Resume with "
+                               f"python -m eval.judge_big_bench --speech-only {output}") from None
+
+
 @app.local_entrypoint()
 def train(
     checkpoint: str = STAGE1_CHECKPOINT, train_examples: int = 30_000, dev_examples: int = 500,
     seed: int = 42, batch_size: int = DEFAULT_BATCH_SIZE, learning_rate: float = 1e-4,
     max_steps: int = 0, dev_limit: int = 0, preview_examples: int = 24,
+    benchmark_eval: bool = True, judge_big_bench: bool = True,
 ):
     if not re.fullmatch(r"[0-9a-f]{12}/epoch-[1-9][0-9]*\.safetensors", checkpoint):
         raise ValueError("Pass a relative Stage 1 checkpoint path such as RUN_ID/epoch-1.safetensors.")
@@ -190,5 +303,5 @@ def train(
         raise ValueError("Use positive split sizes and batch size, and nonnegative step, dev, and preview limits.")
     if not isfinite(learning_rate) or learning_rate <= 0:
         raise ValueError("Use a finite positive learning rate.")
-    print(run.remote(checkpoint, train_examples, dev_examples, seed, batch_size, learning_rate,
-                     max_steps, dev_limit, preview_examples))
+    train_and_score((checkpoint, train_examples, dev_examples, seed, batch_size, learning_rate,
+                     max_steps, dev_limit, preview_examples), benchmark_eval, judge_big_bench)
