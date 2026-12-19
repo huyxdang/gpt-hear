@@ -2,6 +2,7 @@
 /data/eval_sets/
 /data/eval_sets_expanded/
 /data/voiceassistant/
+/data/callcenter_stage2b/
 /eval/results/
 /checkpoint/*.safetensors
 /misc/

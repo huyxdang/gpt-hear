@@ -37,6 +37,7 @@ app = modal.App("gpt-hear-eval-whisper-benchmarks")
 VOLUMES = {
     "/models": modal.Volume.from_name("gpt-hear-model-cache"),
     "/stage2": modal.Volume.from_name(RUNS_VOLUME_NAME),
+    "/stage2b": modal.Volume.from_name("gpt-hear-stage2b-whisper-runs"),
 }
 image = (
     training_image.env({
@@ -240,7 +241,12 @@ def evaluate(checkpoint: str, benchmarks: list[str], batch_size: int):
     torch.backends.cudnn.benchmark = False
     torch.backends.cuda.matmul.allow_tf32 = False
 
-    checkpoint_dir = Path("/stage2") / checkpoint
+    if checkpoint.startswith("stage2b:"):
+        checkpoint_dir = Path("/stage2b") / checkpoint[len("stage2b:"):]
+        volume_name = "gpt-hear-stage2b-whisper-runs"
+    else:
+        checkpoint_dir = Path("/stage2") / checkpoint
+        volume_name = RUNS_VOLUME_NAME
     decoder_config = Path(try_to_load_from_cache(DECODER, "config.json"))
     encoder_config = Path(try_to_load_from_cache(ENCODER, "config.json"))
 
@@ -260,7 +266,7 @@ def evaluate(checkpoint: str, benchmarks: list[str], batch_size: int):
         "encoder": ENCODER,
         "encoder_revision": encoder_config.parent.name,
         "checkpoint": checkpoint,
-        "checkpoint_volume": RUNS_VOLUME_NAME,
+        "checkpoint_volume": volume_name,
         "projector_sha256": model.projector_sha256,
         "lora_merged": model.lora_merged,
         "downsample_factor": model.downsample_factor,
@@ -319,8 +325,10 @@ def main(
     for name in benchmarks:
         read_examples(LOCAL_EXPANDED, name, EXPANDED_BENCHMARKS)
 
-    run_id = Path(checkpoint).parts[0]
-    output = Path(output_dir) if output_dir else ROOT / "eval/results" / f"stage2a-whisper-{run_id}"
+    raw_ckpt = checkpoint[len("stage2b:"):] if checkpoint.startswith("stage2b:") else checkpoint
+    stage_prefix = "stage2b-whisper" if checkpoint.startswith("stage2b:") else "stage2a-whisper"
+    run_id = Path(raw_ckpt).parts[0]
+    output = Path(output_dir) if output_dir else ROOT / "eval/results" / f"{stage_prefix}-{run_id}"
     output.mkdir(parents=True, exist_ok=True)
     print(f"Writing speech-only responses to {output.resolve()}", flush=True)
 

@@ -8,6 +8,8 @@ import os
 from pathlib import Path
 import threading
 import traceback
+import urllib.error
+import urllib.request
 
 import modal
 
@@ -17,10 +19,74 @@ from inference.whisper_engine import MAX_AUDIO_SECONDS, MAX_HISTORY_TURNS
 ROOT = Path(__file__).resolve().parents[1]
 HTML_PATH = ROOT / "demo/whisper_agent.html"
 DEFAULT_PORT = 8766
-DEFAULT_CHECKPOINT = "993f94b4d36e/best"
+DEFAULT_CHECKPOINT = "stage2b:83f009d81ad8/best"
 MAX_AUDIO_BYTES = 12 * 1024 * 1024
 MAX_REQUEST_BYTES = 4 * ((MAX_AUDIO_BYTES + 2) // 3) + 512 * 1024
 MAX_SYSTEM_PROMPT_CHARS = 4096
+DEFAULT_ELEVENLABS_VOICE_ID = "EXAVITQu4vr4xnSDxMaL"  # Sarah (warm, conversational)
+DEFAULT_ELEVENLABS_MODEL_ID = "eleven_flash_v2_5"
+DEFAULT_TTS_MODEL = "kokoro-82m"
+DEFAULT_TTS_VOICE = "af_heart"  # Kokoro Grade-A warm female voice
+EMOTION_TTS_SPEED = {
+    "angry": 0.94,
+    "sad": 0.90,
+    "fear": 0.93,
+    "disgust": 0.96,
+    "happy": 1.05,
+    "neutral": 1.00,
+}
+
+
+def get_local_env(key: str, default: str = "") -> str:
+    """Read key from environment first, falling back to repo .env so live edits take effect."""
+    val = os.environ.get(key, "").strip()
+    if val:
+        return val
+    env_path = ROOT / ".env"
+    if env_path.is_file():
+        found = None
+        for raw in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            if k.strip() == key:
+                found = v.strip().strip('"').strip("'")
+        if found:
+            return found
+    return default
+
+
+def synthesize_elevenlabs(text: str, voice_id: str = "") -> bytes:
+    api_key = get_local_env("ELEVENLABS_API_KEY")
+    if not api_key:
+        raise ValueError("ELEVENLABS_API_KEY is not configured in .env.")
+    vid = (voice_id or get_local_env("ELEVENLABS_VOICE_ID") or DEFAULT_ELEVENLABS_VOICE_ID).strip()
+    model_id = get_local_env("ELEVENLABS_MODEL_ID") or DEFAULT_ELEVENLABS_MODEL_ID
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/stream?output_format=mp3_44100_128"
+    payload = json.dumps(
+        {
+            "text": text,
+            "model_id": model_id,
+            "voice_settings": {"stability": 0.45, "similarity_boost": 0.78},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "audio/mpeg",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:240]
+        raise RuntimeError(f"ElevenLabs API error ({exc.code}): {detail}") from exc
 
 GPU = os.environ.get("GPT_HEAR_DEMO_GPU", "L40S")
 
@@ -28,7 +94,7 @@ app = modal.App("gpt-hear-whisper-agent")
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .apt_install("ffmpeg", "libsndfile1")
+    .apt_install("ffmpeg", "libsndfile1", "espeak-ng")
     .pip_install(
         "torch==2.7.1",
         "torchaudio==2.7.1",
@@ -37,6 +103,7 @@ image = (
         "safetensors",
         "soundfile",
         "numpy",
+        "kokoro>=0.9.4",
     )
     .env({"HF_HOME": "/models/huggingface"})
     .add_local_python_source("inference")
@@ -44,7 +111,7 @@ image = (
 
 
 def resolve_checkpoint_path(checkpoint: str) -> Path:
-    """Resolve stage2:<path>, stage1:<path>, or bare <path> (defaults to /stage2)."""
+    """Resolve stage2b:<path>, stage2:<path>, stage1:<path>, or bare <path> (defaults to /stage2)."""
     spec = (checkpoint or "").strip()
     if not spec:
         raise ValueError("Checkpoint path cannot be empty.")
@@ -52,6 +119,9 @@ def resolve_checkpoint_path(checkpoint: str) -> Path:
     if spec.startswith("stage1:"):
         base = Path("/stage1")
         rel = spec[len("stage1:"):].strip()
+    elif spec.startswith("stage2b:"):
+        base = Path("/stage2b")
+        rel = spec[len("stage2b:"):].strip()
     elif spec.startswith("stage2:"):
         base = Path("/stage2")
         rel = spec[len("stage2:"):].strip()
@@ -79,13 +149,16 @@ def resolve_checkpoint_path(checkpoint: str) -> Path:
         "/models": modal.Volume.from_name("gpt-hear-model-cache", create_if_missing=True),
         "/stage1": modal.Volume.from_name("gpt-hear-stage1-whisper-runs", create_if_missing=True),
         "/stage2": modal.Volume.from_name("gpt-hear-stage2-whisper-runs", create_if_missing=True),
+        "/stage2b": modal.Volume.from_name("gpt-hear-stage2b-whisper-runs", create_if_missing=True),
     },
 )
+@modal.concurrent(max_inputs=8)
 class WhisperAgentWorker:
     checkpoint: str = modal.parameter()
 
     @modal.enter()
     def load(self):
+        from kokoro import KPipeline
         from inference.whisper_engine import WhisperAgentEngine
 
         path = resolve_checkpoint_path(self.checkpoint)
@@ -94,9 +167,14 @@ class WhisperAgentWorker:
                 f"Checkpoint is missing from the Modal Volume: {self.checkpoint} (resolved: {path})"
             )
         self.engine = WhisperAgentEngine(path, max_audio_seconds=MAX_AUDIO_SECONDS)
+        self._tts_lock = threading.Lock()
+        self.tts = KPipeline(lang_code="a", device="cuda")
+        # Prime voice tensor so first live sentence is instant
+        for _, _, _ in self.tts("Hi.", voice=DEFAULT_TTS_VOICE, speed=1.0):
+            break
         print(
-            f"WhisperAgentEngine loaded: checkpoint={self.checkpoint} "
-            f"has_lora={self.engine.has_lora} gpu={GPU}",
+            f"WhisperAgentEngine + Kokoro-82M loaded: checkpoint={self.checkpoint} "
+            f"has_lora={self.engine.has_lora} voice={DEFAULT_TTS_VOICE} gpu={GPU}",
             flush=True,
         )
 
@@ -106,7 +184,35 @@ class WhisperAgentWorker:
             "status": "ready",
             "checkpoint": self.checkpoint,
             "has_lora": self.engine.has_lora,
+            "gpu": GPU,
+            "tts_model": DEFAULT_TTS_MODEL,
+            "tts_voice": DEFAULT_TTS_VOICE,
         }
+
+    @modal.method()
+    def synthesize_tts(self, text: str, emotion: str = "neutral", voice: str = "") -> bytes:
+        import io
+        import numpy as np
+        import soundfile as sf
+
+        clean = (text or "").strip()
+        if not clean:
+            raise ValueError("TTS text cannot be empty.")
+        v = (voice or DEFAULT_TTS_VOICE).strip()
+        emo = (emotion or "neutral").strip().lower()
+        speed = EMOTION_TTS_SPEED.get(emo, 1.0)
+
+        with self._tts_lock:
+            chunks = []
+            for _, _, audio in self.tts(clean, voice=v, speed=speed):
+                if audio is not None and len(audio) > 0:
+                    chunks.append(np.asarray(audio, dtype=np.float32))
+        if not chunks:
+            raise RuntimeError("Kokoro TTS produced no audio.")
+        wav = np.concatenate(chunks)
+        buf = io.BytesIO()
+        sf.write(buf, wav, 24000, format="WAV", subtype="PCM_16")
+        return buf.getvalue()
 
     @modal.method(is_generator=True)
     def stream(
@@ -184,7 +290,7 @@ def parse_chat_request(body: bytes):
     return audio, mode, history, system_prompt, detect_emotion
 
 
-def create_server(port: int, checkpoint_name: str, stream_fn, state: dict):
+def create_server(port: int, checkpoint_name: str, stream_fn, tts_fn, tts_model_name: str, state: dict):
     class Handler(BaseHTTPRequestHandler):
         def send_data(self, status: int, content_type: str, data: bytes):
             self.send_response(status)
@@ -214,6 +320,9 @@ def create_server(port: int, checkpoint_name: str, stream_fn, state: dict):
                         "max_audio_seconds": MAX_AUDIO_SECONDS,
                         "max_history_turns": MAX_HISTORY_TURNS,
                         "ready": bool(state.get("ready", False)),
+                        "tts_ready": bool(state.get("tts_ready", False)),
+                        "tts_provider": "kokoro",
+                        "tts_model": tts_model_name,
                     },
                 )
             elif path == "/favicon.ico":
@@ -223,7 +332,7 @@ def create_server(port: int, checkpoint_name: str, stream_fn, state: dict):
 
         def do_POST(self):
             path = self.path.split("?", 1)[0]
-            if path != "/api/chat":
+            if path not in ("/api/chat", "/api/tts"):
                 self.send_json(404, {"error": "Page not found."})
                 return
 
@@ -234,7 +343,32 @@ def create_server(port: int, checkpoint_name: str, stream_fn, state: dict):
                 return
 
             if self.headers.get_content_type() != "application/json":
-                self.send_json(415, {"error": "Expected a JSON audio request."})
+                self.send_json(415, {"error": "Expected a JSON request."})
+                return
+
+            if path == "/api/tts":
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= 65536:
+                        self.send_json(413, {"error": "TTS text request is too large."})
+                        return
+                    payload = json.loads(self.rfile.read(length))
+                    text = str(payload.get("text", "")).strip()
+                    emotion = str(payload.get("emotion", "neutral")).strip().lower()
+                    voice = str(payload.get("voice", "")).strip()
+                    if not text:
+                        self.send_json(400, {"error": "TTS text cannot be empty."})
+                        return
+                    audio_bytes = tts_fn(text, emotion=emotion, voice=voice)
+                    if not state.get("tts_ready"):
+                        state["tts_ready"] = True
+                except ValueError as exc:
+                    self.send_json(400, {"error": str(exc)})
+                    return
+                except Exception as exc:
+                    self.send_json(502, {"error": str(exc)})
+                    return
+                self.send_data(200, "audio/wav", audio_bytes)
                 return
 
             try:
@@ -288,27 +422,38 @@ def create_server(port: int, checkpoint_name: str, stream_fn, state: dict):
 
 
 @app.local_entrypoint()
-def main(checkpoint: str = DEFAULT_CHECKPOINT, port: int = DEFAULT_PORT):
+def main(
+    checkpoint: str = DEFAULT_CHECKPOINT,
+    port: int = DEFAULT_PORT,
+):
     resolve_checkpoint_path(checkpoint)
 
     worker = WhisperAgentWorker(checkpoint=checkpoint)
-    state = {"ready": False}
+    state = {"ready": False, "tts_ready": False}
 
-    def _warm_up():
+    def _warm_up_agent():
         try:
             info = worker.warm_up.remote()
             state["ready"] = True
+            state["tts_ready"] = True
             print(
                 f"Modal GPU worker ready (checkpoint={info.get('checkpoint')}, "
-                f"has_lora={info.get('has_lora')}, gpu={GPU}).",
+                f"has_lora={info.get('has_lora')}, tts={info.get('tts_model')}/{info.get('tts_voice')}, gpu={GPU}).",
                 flush=True,
             )
         except Exception:
             traceback.print_exc()
 
-    with create_server(port, checkpoint, worker.stream.remote_gen, state) as server:
+    with create_server(
+        port,
+        checkpoint,
+        worker.stream.remote_gen,
+        worker.synthesize_tts.remote,
+        DEFAULT_TTS_MODEL,
+        state,
+    ) as server:
         print(f"Open http://127.0.0.1:{server.server_port} to use the Whisper voice agent.", flush=True)
-        threading.Thread(target=_warm_up, daemon=True).start()
+        threading.Thread(target=_warm_up_agent, daemon=True).start()
         try:
             server.serve_forever()
         except KeyboardInterrupt:

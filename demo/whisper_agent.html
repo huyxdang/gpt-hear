@@ -139,6 +139,31 @@
       text-overflow: ellipsis;
       max-width: 165px;
     }
+    .model-select {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 560;
+      color: var(--ink);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 9px center;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3.5px 26px 3.5px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 175px;
+      text-overflow: ellipsis;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .model-select:hover:not(:disabled) {
+      border-color: rgba(0, 0, 0, 0.24);
+      background-color: var(--surface-subtle);
+    }
+    .model-select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .gpu-pill {
       display: inline-flex;
@@ -1070,9 +1095,394 @@
       .toggle-pill .toggle-text { display: none; }
       main { padding: 14px 14px 175px; }
     }
+
+    /* ── Orb Therapy View (Default) ───────────────────────────────── */
+    body.view-orb {
+      --orb-glow-rgb: 16, 163, 127;
+      --orb-shadow-rgb: 6, 95, 70;
+      --orb-mist-rgb: 94, 234, 212;
+      background:
+        radial-gradient(680px 500px at 50% 44%, rgba(var(--orb-glow-rgb), 0.065), transparent 72%),
+        #fbfbfd;
+    }
+    body.view-orb .topbar {
+      background: rgba(251, 251, 253, 0.78);
+      border-bottom-color: rgba(0, 0, 0, 0.045);
+    }
+    body.view-orb #ckpt-chip,
+    body.view-orb #tts-toggle,
+    body.view-orb #chat-main,
+    body.view-orb #dock,
+    body.view-orb #cue-pill {
+      display: none !important;
+    }
+    body.view-orb .dock-wrap {
+      background: none;
+    }
+
+    .chat-mode-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: -4px;
+    }
+
+    .orb-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 24px max(34px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: calc(100dvh - 58px);
+      position: relative;
+    }
+
+    .orb-center {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .orb-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .orb-ambient-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(var(--orb-glow-rgb), 0.24) 0%,
+        rgba(var(--orb-mist-rgb), 0.10) 44%,
+        transparent 72%
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      opacity: 0.58;
+      transform: scale(0.96);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .orb-stage[data-phase="speaking"] .orb-ambient-glow {
+      opacity: 0.94;
+      transform: scale(1.10);
+    }
+    .orb-stage[data-phase="listening"] .orb-ambient-glow {
+      opacity: 0.88;
+      transform: scale(1.06);
+    }
+    .orb-stage[data-phase="thinking"] .orb-ambient-glow {
+      opacity: 0.72;
+      transform: scale(0.92);
+    }
+
+    .orb-button {
+      position: relative;
+      width: min(260px, 68vw);
+      height: min(260px, 68vw);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #041c14;
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateY(0) scale(1);
+      box-shadow:
+        0 26px 58px -14px rgba(var(--orb-shadow-rgb), 0.36),
+        0 10px 24px -8px rgba(4, 20, 16, 0.20),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.20);
+      transition: box-shadow 0.45s ease;
+      will-change: transform;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .orb-button:hover {
+      box-shadow:
+        0 30px 66px -14px rgba(var(--orb-glow-rgb), 0.42),
+        0 12px 26px -8px rgba(4, 20, 16, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+    }
+    .orb-button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+    }
+
+    #orb-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orb-ground-shadow {
+      width: min(176px, 46vw);
+      height: 22px;
+      margin-top: 22px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(var(--orb-shadow-rgb), 0.22) 0%,
+        rgba(var(--orb-glow-rgb), 0.07) 52%,
+        transparent 76%
+      );
+      filter: blur(8px);
+      pointer-events: none;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    /* Floating Emotion Pill + Popover */
+    .orb-emotion-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 28px;
+      z-index: 15;
+    }
+    .orb-emotion-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(300px, calc(100vw - 40px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.04);
+      padding: 12px 14px 14px;
+      animation: msgIn 0.18s ease-out;
+    }
+    .orb-emotion-popover .emotion-breakdown {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* Soft Live Captions */
+    .orb-caption-wrap {
+      width: 100%;
+      max-width: 540px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .orb-caption {
+      font-size: clamp(16px, 2.35vw, 19px);
+      font-weight: 450;
+      line-height: 1.55;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+    .orb-caption.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .orb-caption.muted {
+      color: var(--ink-tertiary);
+      font-size: 14.5px;
+    }
+
+    /* Apple-style Call Controls Docked at Bottom of Call Stage */
+    .orb-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 96px;
+      justify-content: flex-end;
+      padding-top: 8px;
+    }
+
+    .orb-call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 54px;
+      padding: 0 30px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #34d058 0%, #24b44a 100%);
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(36, 180, 74, 0.30), 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: transform 0.16s ease, filter 0.18s ease, box-shadow 0.18s ease;
+    }
+    .orb-call-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(36, 180, 74, 0.36), 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+    .orb-call-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+    .orb-call-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .orb-active-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .orb-call-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .orb-circle-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: #ffffff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+    .orb-circle-btn:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.10), 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    .orb-circle-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+    .orb-circle-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .orb-space-key {
+      position: relative;
+      min-width: 196px;
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 13px;
+      border: 1px solid rgba(0, 0, 0, 0.13);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: 0 4px 0 #d4d4d8, 0 8px 20px rgba(0, 0, 0, 0.07);
+      transform: translateY(0);
+      transition: transform 80ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 80ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background 120ms ease,
+                  border-color 120ms ease,
+                  color 120ms ease;
+    }
+    .orb-space-key:hover:not(:disabled) {
+      background: linear-gradient(180deg, #ffffff 0%, #efeff2 100%);
+    }
+    .orb-space-key.pressed,
+    .orb-space-key.recording,
+    .orb-space-key:active:not(:disabled) {
+      transform: translateY(3.5px);
+      background: linear-gradient(180deg, #10a37f 0%, #0d8a6a 100%);
+      border-color: #0d8a6a;
+      color: #ffffff;
+      box-shadow: 0 0.5px 0 #0a6e54, 0 2px 8px rgba(16, 163, 127, 0.25);
+    }
+    .orb-space-key:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .orb-space-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.22);
+      transition: background 120ms ease, transform 120ms ease;
+    }
+    .orb-space-key.pressed .orb-space-dot,
+    .orb-space-key.recording .orb-space-dot,
+    .orb-space-key:active:not(:disabled) .orb-space-dot {
+      background: #ffffff;
+      transform: scale(1.15);
+    }
+
+    .orb-hangup-btn {
+      background: linear-gradient(180deg, #ff453a 0%, #e02d22 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(224, 45, 34, 0.28), 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .orb-hangup-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      box-shadow: 0 14px 30px rgba(224, 45, 34, 0.36), 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .orb-rec-timer {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .orb-hint {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+      letter-spacing: -0.005em;
+      text-align: center;
+    }
+
+    @media (max-width: 840px) {
+      body.view-orb .topbar-inner {
+        grid-template-columns: auto auto auto;
+      }
+      body.view-orb .view-toggle {
+        grid-column: auto;
+        order: 0;
+        width: auto;
+      }
+      body.view-orb .view-toggle .seg-btn {
+        flex: 0 0 auto;
+        padding: 5px 13px;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="view-orb">
 
   <!-- Frosted Sticky Top Bar -->
   <header class="topbar">
@@ -1081,16 +1491,16 @@
         <div class="brand-mark" aria-hidden="true">gh</div>
         <span class="brand-title">gpt-hear</span>
         <span id="ckpt-chip" class="ckpt-chip mono" hidden></span>
+        <select id="model-select" class="model-select" aria-label="Select audio model" hidden></select>
         <span id="gpu-pill" class="gpu-pill" role="status" aria-live="polite">
           <span class="dot"></span>
           <span id="gpu-pill-text">Warming GPU…</span>
         </span>
       </div>
 
-      <nav class="segmented" role="tablist" aria-label="Interaction mode">
-        <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-mode="conversation">Agent Call</button>
-        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="transcribe">Transcribe</button>
-        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-mode="emotion">Emotion</button>
+      <nav class="segmented view-toggle" role="tablist" aria-label="Experience view">
+        <button class="seg-btn view-btn active" type="button" role="tab" aria-selected="true" data-view="orb">Orb</button>
+        <button class="seg-btn view-btn" type="button" role="tab" aria-selected="false" data-view="chat">Chat</button>
       </nav>
 
       <div class="top-actions">
@@ -1103,25 +1513,85 @@
           <span class="toggle-text">Speak replies</span>
           <span class="toggle-switch" aria-hidden="true"></span>
         </button>
-        <button id="new-call-btn" class="btn-ghost" type="button" title="Clear conversation and start fresh">
+        <button id="new-call-btn" class="btn-ghost" type="button" title="Reset session and start fresh">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12h14"/>
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
           </svg>
-          <span>New Call</span>
+          <span id="new-call-label">Reset</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Conversation Stage -->
-  <main>
+  <!-- Full-Viewport Centered Orb Therapy Stage -->
+  <section id="orb-stage" class="orb-stage" data-phase="idle" aria-label="Voice Therapy Orb">
+    <div class="orb-center">
+      <div class="orb-visual">
+        <div class="orb-ambient-glow" aria-hidden="true"></div>
+        <button id="orb-btn" class="orb-button" type="button" aria-label="Start therapy call">
+          <canvas id="orb-canvas" aria-hidden="true"></canvas>
+        </button>
+        <div id="orb-ground-shadow" class="orb-ground-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div id="orb-emotion-wrap" class="orb-emotion-wrap">
+        <div id="orb-emotion-slot"></div>
+        <div id="orb-emotion-popover" class="orb-emotion-popover" hidden></div>
+      </div>
+
+      <div class="orb-caption-wrap" aria-live="polite">
+        <p id="orb-caption" class="orb-caption"></p>
+      </div>
+    </div>
+
+    <div class="orb-controls">
+      <div id="orb-pre-controls" class="orb-active-controls">
+        <button id="orb-call-btn" class="orb-call-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"/>
+          </svg>
+          <span>Start Call</span>
+        </button>
+        <span class="orb-hint">Press Start Call to begin</span>
+      </div>
+
+      <div id="orb-active-controls" class="orb-active-controls" hidden>
+        <span id="orb-rec-timer" class="orb-rec-timer mono" hidden>0:00</span>
+        <div class="orb-call-bar">
+          <button id="orb-mic-btn" class="orb-space-key" type="button" aria-label="Hold Space to speak" title="Hold Space to speak">
+            <span class="orb-space-dot" aria-hidden="true"></span>
+            <span id="orb-space-label">Space</span>
+          </button>
+
+          <button id="orb-hangup-btn" class="orb-circle-btn orb-hangup-btn" type="button" aria-label="Hang up call" title="End Call">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.77 7.46 7 12 7s8.66 1.77 11.71 4.67c.39.39.39 1.02 0 1.41l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9Z"/>
+            </svg>
+          </button>
+        </div>
+        <span id="orb-hint" class="orb-hint">Tap orb or press Space to speak</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Conversation Stage (Chat Workbench) -->
+  <main id="chat-main">
+    <div class="chat-mode-bar">
+      <nav class="segmented" role="tablist" aria-label="Interaction mode">
+        <button class="seg-btn mode-btn active" type="button" role="tab" aria-selected="true" data-mode="conversation">Agent Call</button>
+        <button class="seg-btn mode-btn" type="button" role="tab" aria-selected="false" data-mode="transcribe">Transcribe</button>
+        <button class="seg-btn mode-btn" type="button" role="tab" aria-selected="false" data-mode="emotion">Emotion</button>
+      </nav>
+    </div>
     <!-- Persona / System Prompt Bar (Agent Call mode only) -->
     <section id="persona-bar" class="persona-bar" aria-label="Agent persona">
       <div class="persona-row">
         <div class="persona-left">
           <span class="persona-label">Persona</span>
           <div class="preset-pills" role="group" aria-label="System prompt presets">
-            <button class="preset-pill active" type="button" data-preset="callcenter">Call-Center Rep</button>
+            <button class="preset-pill active" type="button" data-preset="therapist">Therapist</button>
+            <button class="preset-pill" type="button" data-preset="callcenter">Call-Center Rep</button>
             <button class="preset-pill" type="button" data-preset="assistant">General Assistant</button>
             <button class="preset-pill" type="button" data-preset="custom">Custom</button>
           </div>
@@ -1240,11 +1710,66 @@
 
       // ── Presets & Constants ───────────────────────────────────────
       const PRESETS = {
+        therapist: "You are a warm, perceptive therapist on a voice call. Listen closely to the speaker's vocal tone and emotion, not just their words. If you hear any negative emotion (sadness, anger, fear, disgust, or exhaustion)—even if their words sound fine—gently acknowledge how they sound and ask them what's wrong. If they sound positive or genuinely okay, stay warm and keep asking curious follow-up questions. Reply in 2 to 3 natural spoken sentences without markdown or bullet points.",
         callcenter: "You are a calm, empathetic customer support representative on a phone call. Match the caller's emotional tone—de-escalate and apologize warmly if they sound angry or upset—and answer concisely in 2 to 3 natural spoken sentences without markdown or bullet points.",
         assistant: "You are a helpful spoken assistant. Answer the user's request directly and concisely."
       };
 
       const EMOTION_ORDER = ['angry', 'disgust', 'fear', 'happy', 'neutral', 'sad'];
+
+      const ORB_GREETING = "Hey Huy, how can I help you today?";
+      const ORB_ASSISTANT_SYSTEM_PROMPT = "You are a helpful, friendly spoken assistant on a voice call with Huy. Listen closely to both his words and his vocal tone, and reply directly and naturally in 2 to 3 concise spoken sentences without markdown or bullet points.";
+
+      const ORB_PALETTES = {
+        neutral: {
+          dark:   [0x04 / 255, 0x1C / 255, 0x14 / 255],
+          mid:    [0x0D / 255, 0x8A / 255, 0x6A / 255],
+          light:  [0x5E / 255, 0xEA / 255, 0xD4 / 255],
+          mist:   [0xE6 / 255, 0xFF / 255, 0xF5 / 255],
+          glow:   [16, 163, 127],
+          shadow: [6, 95, 70]
+        },
+        happy: {
+          dark:   [0x0E / 255, 0x29 / 255, 0x18 / 255],
+          mid:    [0x10 / 255, 0xB9 / 255, 0x81 / 255],
+          light:  [0xFB / 255, 0xBF / 255, 0x24 / 255],
+          mist:   [0xFE / 255, 0xF9 / 255, 0xC3 / 255],
+          glow:   [234, 179, 8],
+          shadow: [16, 130, 88]
+        },
+        sad: {
+          dark:   [0x06 / 255, 0x13 / 255, 0x26 / 255],
+          mid:    [0x25 / 255, 0x63 / 255, 0xEB / 255],
+          light:  [0x7D / 255, 0xD3 / 255, 0xFC / 255],
+          mist:   [0xE0 / 255, 0xF2 / 255, 0xFE / 255],
+          glow:   [37, 99, 235],
+          shadow: [18, 56, 138]
+        },
+        angry: {
+          dark:   [0x28 / 255, 0x07 / 255, 0x0D / 255],
+          mid:    [0xE1 / 255, 0x1D / 255, 0x48 / 255],
+          light:  [0xFB / 255, 0x71 / 255, 0x85 / 255],
+          mist:   [0xFF / 255, 0xE4 / 255, 0xE6 / 255],
+          glow:   [225, 29, 72],
+          shadow: [136, 19, 55]
+        },
+        fear: {
+          dark:   [0x16 / 255, 0x0A / 255, 0x2B / 255],
+          mid:    [0x7C / 255, 0x3A / 255, 0xED / 255],
+          light:  [0xC4 / 255, 0xB5 / 255, 0xFD / 255],
+          mist:   [0xF3 / 255, 0xE8 / 255, 0xFF / 255],
+          glow:   [124, 58, 237],
+          shadow: [76, 29, 149]
+        },
+        disgust: {
+          dark:   [0x1D / 255, 0x1F / 255, 0x08 / 255],
+          mid:    [0xB4 / 255, 0x53 / 255, 0x09 / 255],
+          light:  [0xA3 / 255, 0xE6 / 255, 0x35 / 255],
+          mist:   [0xFE / 255, 0xF9 / 255, 0xC3 / 255],
+          glow:   [180, 83, 9],
+          shadow: [101, 108, 18]
+        }
+      };
 
       const MODE_COPY = {
         conversation: {
@@ -1271,13 +1796,24 @@
         ready: false
       };
 
+      let activeView = 'orb'; // 'orb' | 'chat'
       let mode = 'conversation';
-      let preset = 'callcenter';
+      let preset = 'therapist';
+      let selectedModel = '';
       let appState = 'idle'; // 'idle' | 'permission' | 'recording' | 'streaming'
       let speakReplies = false;
       let activeAbort = null;
       let lastFailedClip = null;
       let configPollTimer = null;
+
+      // Orb Therapy Call state
+      let orbSessionStarted = false;
+      let orbGreeted = false;
+      let orbPhase = 'idle'; // 'idle' | 'speaking' | 'listening' | 'thinking'
+      let orbTargetEmotion = 'neutral';
+      let orbLastEmotion = null;
+      let orbEmotionOpen = false;
+      let micAudioLevel = 0;
 
       // Per-mode items so switching modes feels clean while preserving call history
       const feeds = {
@@ -1299,11 +1835,31 @@
 
       // ── DOM References ────────────────────────────────────────────
       const ckptChip = $('ckpt-chip');
+      const modelSelect = $('model-select');
       const gpuPill = $('gpu-pill');
       const gpuPillText = $('gpu-pill-text');
-      const segButtons = [...document.querySelectorAll('.seg-btn')];
+      const viewButtons = [...document.querySelectorAll('.view-btn')];
+      const segButtons = [...document.querySelectorAll('.mode-btn')];
       const ttsToggle = $('tts-toggle');
       const newCallBtn = $('new-call-btn');
+      const newCallLabel = $('new-call-label');
+
+      const orbStage = $('orb-stage');
+      const orbBtn = $('orb-btn');
+      const orbCanvas = $('orb-canvas');
+      const orbGroundShadow = $('orb-ground-shadow');
+      const orbEmotionWrap = $('orb-emotion-wrap');
+      const orbEmotionSlot = $('orb-emotion-slot');
+      const orbEmotionPopover = $('orb-emotion-popover');
+      const orbCaption = $('orb-caption');
+      const orbPreControls = $('orb-pre-controls');
+      const orbCallBtn = $('orb-call-btn');
+      const orbActiveControls = $('orb-active-controls');
+      const orbMicBtn = $('orb-mic-btn');
+      const orbSpaceLabel = $('orb-space-label');
+      const orbHangupBtn = $('orb-hangup-btn');
+      const orbRecTimer = $('orb-rec-timer');
+      const orbHint = $('orb-hint');
 
       const personaBar = $('persona-bar');
       const presetButtons = [...document.querySelectorAll('.preset-pill')];
@@ -1342,7 +1898,7 @@
       const micLabel = $('mic-label');
 
       // Initialize default prompt
-      systemPromptEl.value = PRESETS.callcenter;
+      systemPromptEl.value = PRESETS.therapist;
 
       if (!('speechSynthesis' in window)) {
         ttsToggle.hidden = true;
@@ -1360,6 +1916,38 @@
             ckptChip.textContent = config.checkpoint;
             ckptChip.title = config.gpu ? `${config.checkpoint} · ${config.gpu}` : config.checkpoint;
             ckptChip.hidden = false;
+          }
+
+          if (Array.isArray(config.models) && config.models.length > 1) {
+            const currentIds = [...modelSelect.options].map((o) => o.value).join('|');
+            const nextIds = config.models.map((m) => m.id).join('|');
+            if (currentIds !== nextIds) {
+              modelSelect.replaceChildren();
+              for (const m of config.models) {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = m.label || m.id;
+                modelSelect.append(opt);
+              }
+            }
+            if (!selectedModel || !config.models.some((m) => m.id === selectedModel)) {
+              selectedModel = config.default_model || config.models[0].id;
+            }
+            modelSelect.value = selectedModel;
+            modelSelect.hidden = false;
+          } else {
+            modelSelect.hidden = true;
+            selectedModel = '';
+          }
+
+          if (config.tts_provider === 'elevenlabs') {
+            ttsToggle.hidden = false;
+            const labelNode = ttsToggle.querySelector('span');
+            if (labelNode) labelNode.textContent = 'ElevenLabs';
+            if (!ttsUserToggled) {
+              speakReplies = true;
+              ttsToggle.setAttribute('aria-pressed', 'true');
+            }
           }
 
           if (config.ready) {
@@ -1474,13 +2062,85 @@
 
         uploadInput.disabled = !isIdle;
         uploadLabel.classList.toggle('disabled', !isIdle);
+        modelSelect.disabled = !isIdle;
         for (const btn of segButtons) btn.disabled = !isIdle;
+        syncOrbUI();
       }
 
-      // ── Speech Synthesis (Optional Browser TTS) ───────────────────
+      // ── Speech Synthesis (ElevenLabs Streaming + Browser Fallback) ─
       let activeSpeakBtn = null;
+      let ttsUserToggled = false;
+      let activeAudioEl = null;
+      let activeAudioUrl = null;
+      let ttsAbortCtrl = null;
+      let ttsPlaybackQueue = [];
+      let ttsPlaying = false;
+      let speechSynthesisActive = false;
+      let ttsSessionId = 0;
+
+      // Web Audio Analyser for ElevenLabs playback (drives Orb voice pulse)
+      let ttsAudioCtx = null;
+      let ttsAnalyser = null;
+      let ttsTimeData = null;
+      let ttsSourceNode = null;
+      let ttsAnalyserLive = false;
+
+      function ensureTtsAnalyser() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        try {
+          if (!ttsAudioCtx) {
+            ttsAudioCtx = new AudioCtx();
+            ttsAnalyser = ttsAudioCtx.createAnalyser();
+            ttsAnalyser.fftSize = 256;
+            ttsAnalyser.smoothingTimeConstant = 0.78;
+            ttsAnalyser.connect(ttsAudioCtx.destination);
+            ttsTimeData = new Uint8Array(ttsAnalyser.frequencyBinCount);
+          }
+          if (ttsAudioCtx.state === 'suspended') {
+            ttsAudioCtx.resume().catch(() => {});
+          }
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      function sampleTtsAudioLevel() {
+        if (!ttsAnalyserLive || !ttsAnalyser || !ttsTimeData) return -1;
+        ttsAnalyser.getByteTimeDomainData(ttsTimeData);
+        let sumSq = 0;
+        for (let i = 0; i < ttsTimeData.length; i++) {
+          const v = (ttsTimeData[i] - 128) / 128;
+          sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / ttsTimeData.length);
+        return Math.min(1, Math.max(0, rms * 4.4));
+      }
 
       function stopSpeaking() {
+        ttsSessionId++;
+        ttsPlaybackQueue = [];
+        ttsPlaying = false;
+        speechSynthesisActive = false;
+        ttsAnalyserLive = false;
+        if (ttsAbortCtrl) {
+          ttsAbortCtrl.abort();
+          ttsAbortCtrl = null;
+        }
+        if (ttsSourceNode) {
+          try { ttsSourceNode.disconnect(); } catch {}
+          ttsSourceNode = null;
+        }
+        if (activeAudioEl) {
+          activeAudioEl.pause();
+          activeAudioEl.src = '';
+          activeAudioEl = null;
+        }
+        if (activeAudioUrl) {
+          URL.revokeObjectURL(activeAudioUrl);
+          activeAudioUrl = null;
+        }
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
         }
@@ -1489,32 +2149,184 @@
           activeSpeakBtn.dataset.speaking = 'false';
           activeSpeakBtn = null;
         }
+        syncOrbUI();
       }
 
-      function speakText(text, btnEl = null) {
-        if (!('speechSynthesis' in window) || !text?.trim()) return;
-        const wasSame = btnEl && activeSpeakBtn === btnEl;
-        stopSpeaking();
-        if (wasSame) return;
+      async function drainTTSQueue(sessionId) {
+        if (ttsPlaying || sessionId !== ttsSessionId) return;
+        ttsPlaying = true;
+        syncOrbUI();
+        try {
+          while (ttsPlaybackQueue.length && sessionId === ttsSessionId) {
+            const item = await ttsPlaybackQueue.shift();
+            if (sessionId !== ttsSessionId) break;
+            const blob = item instanceof Blob ? item : item?.blob;
+            const fallbackText = item instanceof Blob ? '' : (item?.text || '');
+            if (!blob) {
+              if (fallbackText && 'speechSynthesis' in window) {
+                await new Promise((resolve) => {
+                  const utter = new SpeechSynthesisUtterance(fallbackText);
+                  utter.lang = 'en-US';
+                  utter.rate = 1.02;
+                  speechSynthesisActive = true;
+                  syncOrbUI();
+                  const done = () => {
+                    speechSynthesisActive = false;
+                    syncOrbUI();
+                    resolve();
+                  };
+                  utter.onend = done;
+                  utter.onerror = done;
+                  window.speechSynthesis.speak(utter);
+                });
+              }
+              continue;
+            }
+            const url = URL.createObjectURL(blob);
+            activeAudioUrl = url;
+            const audio = new Audio(url);
+            audio.crossOrigin = 'anonymous';
+            activeAudioEl = audio;
 
+            let srcNode = null;
+            if (ensureTtsAnalyser()) {
+              try {
+                if (ttsAudioCtx.state === 'suspended') {
+                  await ttsAudioCtx.resume();
+                }
+                if (ttsAudioCtx.state === 'running') {
+                  srcNode = ttsAudioCtx.createMediaElementSource(audio);
+                  srcNode.connect(ttsAnalyser);
+                  ttsSourceNode = srcNode;
+                  ttsAnalyserLive = true;
+                }
+              } catch {
+                ttsAnalyserLive = false;
+              }
+            }
+
+            await new Promise((resolve) => {
+              audio.onended = resolve;
+              audio.onerror = resolve;
+              audio.play().catch(resolve);
+            });
+
+            ttsAnalyserLive = false;
+            if (srcNode) {
+              try { srcNode.disconnect(); } catch {}
+              if (ttsSourceNode === srcNode) ttsSourceNode = null;
+            }
+            URL.revokeObjectURL(url);
+            if (activeAudioUrl === url) activeAudioUrl = null;
+            if (activeAudioEl === audio) activeAudioEl = null;
+          }
+        } finally {
+          if (sessionId === ttsSessionId) {
+            ttsPlaying = false;
+            ttsAnalyserLive = false;
+            if (activeSpeakBtn) {
+              activeSpeakBtn.classList.remove('speaking');
+              activeSpeakBtn.dataset.speaking = 'false';
+              activeSpeakBtn = null;
+            }
+            syncOrbUI();
+          }
+        }
+      }
+
+      function enqueueElevenLabsChunk(text, sessionId, emotion = 'neutral') {
+        const clean = String(text || '').trim();
+        if (!clean || sessionId !== ttsSessionId) return;
+        if (!ttsAbortCtrl) ttsAbortCtrl = new AbortController();
+        const signal = ttsAbortCtrl.signal;
+        const promise = fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: clean, emotion: emotion || 'neutral' }),
+          signal
+        })
+          .then(async (res) => ({ blob: res.ok ? await res.blob() : null, text: clean }))
+          .catch(() => ({ blob: null, text: clean }));
+        ttsPlaybackQueue.push(promise);
+        drainTTSQueue(sessionId);
+      }
+
+      function speakWithBrowserFallback(text, btnEl = null) {
+        if (!('speechSynthesis' in window) || !text?.trim()) return;
         const utter = new SpeechSynthesisUtterance(text.trim());
         utter.lang = 'en-US';
         utter.rate = 1.02;
+        speechSynthesisActive = true;
+        syncOrbUI();
         if (btnEl) {
           activeSpeakBtn = btnEl;
           btnEl.classList.add('speaking');
           btnEl.dataset.speaking = 'true';
         }
         const clearBtn = () => {
+          speechSynthesisActive = false;
           if (btnEl && activeSpeakBtn === btnEl) {
             btnEl.classList.remove('speaking');
             btnEl.dataset.speaking = 'false';
             activeSpeakBtn = null;
           }
+          syncOrbUI();
         };
         utter.onend = clearBtn;
         utter.onerror = clearBtn;
         window.speechSynthesis.speak(utter);
+      }
+
+      function speakText(text, btnEl = null) {
+        if (!text?.trim()) return;
+        const wasSame = btnEl && activeSpeakBtn === btnEl;
+        stopSpeaking();
+        if (wasSame) return;
+
+        if (config.tts_provider && config.tts_provider !== 'browser') {
+          if (btnEl) {
+            activeSpeakBtn = btnEl;
+            btnEl.classList.add('speaking');
+            btnEl.dataset.speaking = 'true';
+          }
+          enqueueElevenLabsChunk(text.trim(), ttsSessionId, orbTargetEmotion || 'neutral');
+          return;
+        }
+
+        speakWithBrowserFallback(text.trim(), btnEl);
+      }
+
+      async function speakOrbGreeting(text) {
+        stopSpeaking();
+        const sid = ttsSessionId;
+        if (!ttsAbortCtrl) ttsAbortCtrl = new AbortController();
+        const signal = ttsAbortCtrl.signal;
+        ttsPlaying = true;
+        syncOrbUI();
+
+        let blob = null;
+        try {
+          const res = await fetch('/api/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, emotion: 'neutral' }),
+            signal
+          });
+          if (res.ok) blob = await res.blob();
+        } catch {
+          blob = null;
+        }
+
+        if (sid !== ttsSessionId) return;
+        if (blob && blob.size > 0) {
+          ttsPlaying = false;
+          ttsPlaybackQueue.push(Promise.resolve(blob));
+          drainTTSQueue(sid);
+        } else {
+          ttsPlaying = false;
+          syncOrbUI();
+          speakWithBrowserFallback(text);
+        }
       }
 
       // ── DOM Builders for Turns ────────────────────────────────────
@@ -1668,7 +2480,7 @@
           : turn.mode === 'emotion'
             ? 'Emotion Analysis'
             : 'Voice Agent';
-        const modeTag = turn.mode === 'transcribe' ? 'ASR' : turn.mode === 'emotion' ? 'SER' : 'gpt-hear';
+        const modeTag = turn.mode === 'transcribe' ? 'ASR' : turn.mode === 'emotion' ? 'SER' : (turn.modelLabel || 'gpt-hear');
         agentHead.innerHTML = `
           <span class="agent-avatar" aria-hidden="true">gh</span>
           <span class="agent-name">${roleName}</span>
@@ -1806,9 +2618,13 @@
           }
         }
 
+        const activeModelObj = Array.isArray(config.models)
+          ? config.models.find((m) => m.id === selectedModel)
+          : null;
         const turn = {
           id: `t-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           mode: selectedMode,
+          modelLabel: activeModelObj?.label || '',
           audioB64,
           audioSize: blob.size,
           audioUrl,
@@ -1830,13 +2646,23 @@
         activeAbort = controller;
 
         try {
+          const effectivePrompt = selectedMode === 'conversation'
+            ? (orbGreeted ? ORB_ASSISTANT_SYSTEM_PROMPT : systemPromptEl.value.trim())
+            : '';
           const payload = {
             audio: audioB64,
             mode: selectedMode,
-            system_prompt: selectedMode === 'conversation' ? systemPromptEl.value.trim() : '',
+            system_prompt: effectivePrompt,
             detect_emotion: selectedMode !== 'transcribe',
             history
           };
+          if (selectedModel) {
+            payload.model = selectedModel;
+          }
+
+          if (orbSessionStarted && selectedMode === 'conversation') {
+            setOrbCaption('Listening closely…', true);
+          }
 
           const response = await fetch('/api/chat', {
             method: 'POST',
@@ -1869,6 +2695,26 @@
           let lineBuffer = '';
           let streamError = null;
           let gotDone = false;
+          let ttsBuf = '';
+          const useStreamingElevenLabs = speakReplies && selectedMode === 'conversation' && config.tts_provider && config.tts_provider !== 'browser';
+          const myTtsSession = useStreamingElevenLabs ? (stopSpeaking(), ttsSessionId) : -1;
+
+          const flushSentencesToTTS = (final = false) => {
+            if (!useStreamingElevenLabs) return;
+            const emo = (turn.emotion && turn.emotion.label) || orbTargetEmotion || 'neutral';
+            if (final) {
+              if (ttsBuf.trim()) {
+                enqueueElevenLabsChunk(ttsBuf.trim(), myTtsSession, emo);
+                ttsBuf = '';
+              }
+              return;
+            }
+            const match = ttsBuf.match(/^([\s\S]*?[.!?]+)(?:\s+|$)([\s\S]*)$/);
+            if (match && match[1].trim().length >= 12) {
+              enqueueElevenLabsChunk(match[1].trim(), myTtsSession, emo);
+              ttsBuf = match[2] || '';
+            }
+          };
 
           const handleEventLine = (rawLine) => {
             const line = rawLine.trim();
@@ -1894,11 +2740,20 @@
               turn._updateEmotion?.();
               if (selectedMode === 'conversation') {
                 dockStatusText.textContent = 'Agent is replying…';
+                orbLastEmotion = turn.emotion;
+                orbEmotionOpen = false;
+                orbTargetEmotion = normalizeEmotion(turn.emotion.label);
+                renderOrbEmotion();
               }
             } else if (evt.type === 'token') {
               if (typeof evt.text === 'string') {
                 turn.text += evt.text;
+                ttsBuf += evt.text;
+                flushSentencesToTTS(false);
                 turn._updateAgent?.();
+                if (selectedMode === 'conversation') {
+                  setOrbCaption(turn.text, false);
+                }
                 scrollToBottom(false);
               }
             } else if (evt.type === 'done') {
@@ -1906,6 +2761,7 @@
               if (typeof evt.text === 'string' && evt.text.length >= turn.text.length) {
                 turn.text = evt.text;
               }
+              flushSentencesToTTS(true);
               turn.meta = {
                 ttft_ms: evt.ttft_ms,
                 total_ms: evt.total_ms,
@@ -1915,6 +2771,9 @@
               turn.streaming = false;
               turn._updateEmotion?.();
               turn._updateAgent?.();
+              if (selectedMode === 'conversation' && turn.text?.trim()) {
+                setOrbCaption(turn.text, false);
+              }
               scrollToBottom(false);
             } else if (evt.type === 'error') {
               streamError = evt.message || 'The model encountered an error.';
@@ -1965,8 +2824,8 @@
 
           lastFailedClip = null;
 
-          // Auto-speak reply if Speak replies toggle is on
-          if (speakReplies && selectedMode === 'conversation' && turn.text?.trim()) {
+          // Auto-speak reply if Speak replies toggle is on (browser fallback; ElevenLabs already streamed sentence-by-sentence)
+          if (speakReplies && selectedMode === 'conversation' && !useStreamingElevenLabs && turn.text?.trim()) {
             speakText(turn.text);
           }
         } catch (err) {
@@ -2010,6 +2869,19 @@
           rafId = requestAnimationFrame(draw);
           if (!analyser) return;
 
+          analyser.getByteTimeDomainData(dataArray);
+          let sumSq = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            const v = (dataArray[i] - 128) / 128;
+            sumSq += v * v;
+          }
+          const rms = Math.sqrt(sumSq / dataArray.length);
+          micAudioLevel = Math.min(1, Math.max(0, rms * 4.4));
+          const level = Math.min(1, Math.max(0.08, rms * 3.8));
+
+          waveBars.push(level);
+          if (waveBars.length > 48) waveBars.shift();
+
           const dpr = window.devicePixelRatio || 1;
           const rect = waveCanvas.getBoundingClientRect();
           if (!rect.width || !rect.height) return;
@@ -2020,18 +2892,6 @@
             waveCanvas.width = w;
             waveCanvas.height = h;
           }
-
-          analyser.getByteTimeDomainData(dataArray);
-          let sumSq = 0;
-          for (let i = 0; i < dataArray.length; i++) {
-            const v = (dataArray[i] - 128) / 128;
-            sumSq += v * v;
-          }
-          const rms = Math.sqrt(sumSq / dataArray.length);
-          const level = Math.min(1, Math.max(0.08, rms * 3.8));
-
-          waveBars.push(level);
-          if (waveBars.length > 48) waveBars.shift();
 
           const ctx = waveCanvas.getContext('2d');
           ctx.clearRect(0, 0, w, h);
@@ -2056,6 +2916,7 @@
       }
 
       function stopWaveform() {
+        micAudioLevel = 0;
         if (rafId) {
           cancelAnimationFrame(rafId);
           rafId = null;
@@ -2093,9 +2954,13 @@
         }
       }
 
-      async function startRecording() {
+      let spacePttHeld = false;
+      let spacePttReleasedEarly = false;
+
+      async function startRecording(fromSpacePtt = false) {
         clearError();
         stopSpeaking();
+        spacePttReleasedEarly = false;
 
         if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
           showError('Microphone recording is unavailable in this browser. You can upload an audio file instead.');
@@ -2112,6 +2977,12 @@
               autoGainControl: true
             }
           });
+
+          if (fromSpacePtt && (!spacePttHeld || spacePttReleasedEarly)) {
+            cleanupRecordingResources();
+            setAppState('idle');
+            return;
+          }
 
           const chosenMime = pickSupportedMimeType();
           mediaRecorder = new MediaRecorder(mediaStream, chosenMime ? { mimeType: chosenMime } : undefined);
@@ -2145,12 +3016,14 @@
           mediaRecorder.start();
           recStartTs = performance.now();
           recTimer.textContent = `0:00 / ${formatSeconds(config.max_audio_seconds)}`;
+          orbRecTimer.textContent = '0:00';
           setAppState('recording');
           startWaveform(mediaStream);
 
           recTimerId = setInterval(() => {
             const elapsed = (performance.now() - recStartTs) / 1000;
             recTimer.textContent = `${formatSeconds(elapsed)} / ${formatSeconds(config.max_audio_seconds)}`;
+            orbRecTimer.textContent = formatSeconds(elapsed);
             if (elapsed >= config.max_audio_seconds - 0.2 && mediaRecorder?.state === 'recording') {
               stopRecording();
             }
@@ -2217,6 +3090,10 @@
         btn.addEventListener('click', () => switchMode(btn.dataset.mode));
       }
 
+      modelSelect.addEventListener('change', () => {
+        selectedModel = modelSelect.value;
+      });
+
       // Persona presets
       for (const btn of presetButtons) {
         btn.addEventListener('click', () => {
@@ -2249,13 +3126,137 @@
 
       // Speak replies toggle
       ttsToggle.addEventListener('click', () => {
+        ttsUserToggled = true;
         speakReplies = !speakReplies;
         ttsToggle.setAttribute('aria-pressed', String(speakReplies));
         if (!speakReplies) stopSpeaking();
       });
 
-      // New Call button
-      newCallBtn.addEventListener('click', () => {
+      // ── Orb Therapy Call UI & Emotion-Reactive Smoke Shader ───────
+      function setOrbCaption(text, muted = false) {
+        const clean = String(text || '').trim();
+        orbCaption.textContent = clean;
+        orbCaption.classList.toggle('muted', !!muted);
+        orbCaption.classList.toggle('visible', clean.length > 0);
+      }
+
+      function renderOrbEmotion() {
+        orbEmotionSlot.replaceChildren();
+        orbEmotionPopover.replaceChildren();
+
+        if (!orbLastEmotion) {
+          orbEmotionPopover.hidden = true;
+          return;
+        }
+
+        const emoKey = normalizeEmotion(orbLastEmotion.label);
+        const topScore = orbLastEmotion.scores?.[emoKey];
+        const pctStr = Number.isFinite(topScore) ? ` · ${Math.round(topScore * 100)}%` : '';
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `emotion-pill emo-${emoKey}`;
+        pill.setAttribute('aria-expanded', String(orbEmotionOpen));
+        pill.title = 'Click to inspect all 6 emotion scores';
+        pill.innerHTML = `
+          <span class="edot"></span>
+          <span>${capitalize(emoKey)}${pctStr}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        `;
+
+        const breakdown = buildEmotionBreakdown(orbLastEmotion);
+        orbEmotionPopover.append(breakdown);
+        orbEmotionPopover.hidden = !orbEmotionOpen;
+
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          orbEmotionOpen = !orbEmotionOpen;
+          pill.setAttribute('aria-expanded', String(orbEmotionOpen));
+          orbEmotionPopover.hidden = !orbEmotionOpen;
+        });
+
+        orbEmotionSlot.append(pill);
+      }
+
+      function syncOrbUI() {
+        const isSpeaking = ttsPlaying || speechSynthesisActive;
+        if (appState === 'recording') {
+          orbPhase = 'listening';
+        } else if (isSpeaking) {
+          orbPhase = 'speaking';
+        } else if (appState === 'streaming' || appState === 'permission') {
+          orbPhase = 'thinking';
+        } else {
+          orbPhase = 'idle';
+        }
+
+        orbStage.dataset.phase = orbPhase;
+        orbPreControls.hidden = orbSessionStarted;
+        orbActiveControls.hidden = !orbSessionStarted;
+
+        const isRec = appState === 'recording';
+        const isBusy = appState === 'streaming' || appState === 'permission';
+
+        orbMicBtn.disabled = isBusy;
+        orbMicBtn.classList.toggle('recording', isRec);
+        orbMicBtn.setAttribute('aria-label', isRec ? 'Release Space to send' : 'Hold Space to speak');
+        if (orbSpaceLabel) orbSpaceLabel.textContent = isRec ? 'Listening…' : 'Space';
+        orbRecTimer.hidden = !isRec;
+
+        if (!orbSessionStarted) {
+          orbBtn.setAttribute('aria-label', 'Start voice call');
+        } else if (isRec) {
+          orbBtn.setAttribute('aria-label', 'Stop speaking and send');
+          orbHint.textContent = 'Listening… release Space to send';
+        } else if (isSpeaking) {
+          orbBtn.setAttribute('aria-label', 'Interrupt and speak');
+          orbHint.textContent = 'Speaking · hold Space to interrupt';
+        } else if (isBusy) {
+          orbBtn.setAttribute('aria-label', 'Thinking');
+          orbHint.textContent = 'Thinking…';
+        } else {
+          orbBtn.setAttribute('aria-label', 'Hold Space to speak');
+          orbHint.textContent = 'Hold Space to speak';
+        }
+      }
+
+      function startOrbCall() {
+        ensureTtsAnalyser();
+        if (orbSessionStarted) return;
+        clearError();
+        clearCue();
+
+        // Ensure Therapist persona + Conversation mode + TTS enabled
+        mode = 'conversation';
+        for (const btn of segButtons) {
+          const active = btn.dataset.mode === 'conversation';
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        }
+        preset = 'therapist';
+        systemPromptEl.value = PRESETS.therapist;
+        for (const b of presetButtons) {
+          b.classList.toggle('active', b.dataset.preset === 'therapist');
+        }
+        speakReplies = true;
+        ttsToggle.setAttribute('aria-pressed', 'true');
+
+        orbSessionStarted = true;
+        orbGreeted = true;
+        orbLastEmotion = null;
+        orbEmotionOpen = false;
+        orbTargetEmotion = 'neutral';
+        renderOrbEmotion();
+        setOrbCaption(ORB_GREETING, false);
+        syncOrbUI();
+
+        // Sarah speaks first immediately via ElevenLabs (with browser fallback)
+        speakOrbGreeting(ORB_GREETING);
+      }
+
+      function resetAllSessions() {
         if (activeAbort) {
           activeAbort.abort();
           activeAbort = null;
@@ -2270,14 +3271,438 @@
         clearError();
         clearCue();
 
-        for (const item of feeds[mode]) {
+        const targetMode = activeView === 'orb' ? 'conversation' : mode;
+        for (const item of feeds[targetMode]) {
           if (item.audioUrl) URL.revokeObjectURL(item.audioUrl);
         }
-        feeds[mode].length = 0;
+        feeds[targetMode].length = 0;
         lastFailedClip = null;
+
+        // Smoothly glide Orb back to emerald green & Start Call state
+        orbSessionStarted = false;
+        orbGreeted = false;
+        orbLastEmotion = null;
+        orbEmotionOpen = false;
+        orbTargetEmotion = 'neutral';
+        renderOrbEmotion();
+        setOrbCaption('', false);
+
         setAppState('idle');
         renderFeed();
+      }
+
+      function switchView(nextView) {
+        if (activeView === nextView) return;
+        activeView = nextView;
+        const isOrb = nextView === 'orb';
+        document.body.classList.toggle('view-orb', isOrb);
+        orbStage.hidden = !isOrb;
+        newCallLabel.textContent = isOrb ? 'Reset' : 'New Call';
+        newCallBtn.title = isOrb ? 'Reset therapy session' : 'Clear conversation and start fresh';
+
+        for (const btn of viewButtons) {
+          const active = btn.dataset.view === nextView;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        }
+
+        if (isOrb) {
+          orbEmotionOpen = false;
+          orbEmotionPopover.hidden = true;
+          startOrbRenderer();
+        } else {
+          stopOrbRenderer();
+          renderFeed();
+        }
+      }
+
+      function handleOrbPrimaryAction() {
+        if (!orbSessionStarted) {
+          startOrbCall();
+          return;
+        }
+        if (appState === 'recording') {
+          stopRecording();
+        } else if (appState === 'idle') {
+          startRecording();
+        }
+      }
+
+      // ── WebGL1/WebGL2 Liquid Cloudy Smoke Orb Renderer (+ Canvas2D Fallback) ─
+      const ORB_VERT_SRC = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = a_pos;
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const ORB_FRAG_SRC = `
+        precision highp float;
+        varying vec2 v_uv;
+
+        uniform float u_time;
+        uniform float u_energy;
+        uniform float u_state_speak;
+        uniform float u_state_listen;
+        uniform float u_state_think;
+        uniform vec3 u_color_dark;
+        uniform vec3 u_color_mid;
+        uniform vec3 u_color_light;
+        uniform vec3 u_color_mist;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+        }
+
+        // Ultra-smooth 2-octave silk drift (no noisy smoke or sharp ridges)
+        float softWave(vec2 p) {
+          float n1 = vnoise(p);
+          float n2 = vnoise(p * 1.85 + vec2(3.1, 7.4));
+          return n1 * 0.68 + n2 * 0.32;
+        }
+
+        void main() {
+          vec2 p = v_uv;
+          float r = length(p);
+          float alpha = 1.0 - smoothstep(0.982, 1.0, r);
+          if (alpha <= 0.001) discard;
+
+          float z = sqrt(max(0.0, 1.0 - r * r));
+          float t = u_time * (0.22 + u_state_think * 0.14 + u_energy * 0.12);
+
+          // Two slow, wide, calm drifting clouds (ChatGPT Voice / Siri style)
+          vec2 driftA = vec2(sin(t * 0.7) * 0.35, -t * 0.45);
+          vec2 driftB = vec2(cos(t * 0.55) * 0.30, t * 0.30);
+          float w1 = softWave(p * 1.15 + driftA);
+          float w2 = softWave(p * 1.35 + driftB + vec2(w1 * 0.45, -w1 * 0.35));
+
+          // Clean, serene vertical + radial gradient
+          float grad = clamp(0.52 - p.y * 0.46 + (w2 - 0.5) * 0.34, 0.0, 1.0);
+          vec3 col = mix(u_color_dark, u_color_mid, smoothstep(0.0, 0.65, grad));
+          col = mix(col, u_color_light, smoothstep(0.38, 1.0, grad * (0.82 + 0.36 * w1)));
+
+          // Gentle pearlescent highlight drift
+          float mistSpot = smoothstep(0.45, 0.92, w2) * smoothstep(0.65, -0.55, p.y);
+          col = mix(col, u_color_mist, mistSpot * (0.34 + 0.22 * u_energy + 0.08 * u_state_speak));
+
+          // Soft center breath when speaking or listening
+          float breath = (u_energy * 0.24 + u_state_listen * 0.08) * exp(-r * r * 2.4);
+          col += u_color_mist * breath * 0.35;
+
+          // Subtle glass inner rim + soft top-left sheen
+          float fresnel = pow(1.0 - z, 3.2);
+          col += mix(u_color_light, u_color_mist, 0.5) * fresnel * 0.26;
+          float sheen = pow(max(0.0, 1.0 - length((p - vec2(-0.30, 0.38)) * vec2(1.1, 1.35))), 3.5);
+          col += u_color_mist * sheen * 0.14;
+
+          gl_FragColor = vec4(col, alpha);
+        }
+      `;
+
+      let orbRafId = null;
+      let orbGl = null;
+      let orbProgram = null;
+      let orbUniforms = null;
+      let orbUse2D = false;
+      let orbLastTs = 0;
+      let orbSimTime = 0;
+      let orbSmoothedEnergy = 0;
+      let orbSpeakBlend = 0;
+      let orbListenBlend = 0;
+      let orbThinkBlend = 0;
+
+      // Current interpolated palette (starts in lush emerald green)
+      const curPalette = {
+        dark:   [...ORB_PALETTES.neutral.dark],
+        mid:    [...ORB_PALETTES.neutral.mid],
+        light:  [...ORB_PALETTES.neutral.light],
+        mist:   [...ORB_PALETTES.neutral.mist],
+        glow:   [...ORB_PALETTES.neutral.glow],
+        shadow: [...ORB_PALETTES.neutral.shadow]
+      };
+      let lastCssColorStr = '';
+
+      function lerpVec3(cur, target, t) {
+        cur[0] += (target[0] - cur[0]) * t;
+        cur[1] += (target[1] - cur[1]) * t;
+        cur[2] += (target[2] - cur[2]) * t;
+      }
+
+      function initOrbWebGL() {
+        const gl = orbCanvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: false })
+          || orbCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+        if (!gl) {
+          orbUse2D = true;
+          return;
+        }
+
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        };
+
+        const vs = compile(gl.VERTEX_SHADER, ORB_VERT_SRC);
+        const fs = compile(gl.FRAGMENT_SHADER, ORB_FRAG_SRC);
+        if (!vs || !fs) {
+          orbUse2D = true;
+          return;
+        }
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          orbUse2D = true;
+          return;
+        }
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -1, -1,  1, -1, -1,  1,
+          -1,  1,  1, -1,  1,  1
+        ]), gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(posLoc);
+        gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+        orbGl = gl;
+        orbProgram = prog;
+        orbUniforms = {
+          time:   gl.getUniformLocation(prog, 'u_time'),
+          energy: gl.getUniformLocation(prog, 'u_energy'),
+          speak:  gl.getUniformLocation(prog, 'u_state_speak'),
+          listen: gl.getUniformLocation(prog, 'u_state_listen'),
+          think:  gl.getUniformLocation(prog, 'u_state_think'),
+          dark:   gl.getUniformLocation(prog, 'u_color_dark'),
+          mid:    gl.getUniformLocation(prog, 'u_color_mid'),
+          light:  gl.getUniformLocation(prog, 'u_color_light'),
+          mist:   gl.getUniformLocation(prog, 'u_color_mist')
+        };
+      }
+
+      function renderOrb2DFallback(w, h) {
+        const ctx = orbCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w / 2;
+        const cy = h / 2;
+        const r = Math.min(w, h) / 2;
+        const rgb = (v, a = 1) => `rgba(${Math.round(v[0] * 255)}, ${Math.round(v[1] * 255)}, ${Math.round(v[2] * 255)}, ${a})`;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Dark upper dome base
+        const base = ctx.createLinearGradient(0, 0, 0, h);
+        base.addColorStop(0, rgb(curPalette.dark, 1));
+        base.addColorStop(0.55, rgb(curPalette.mid, 0.85));
+        base.addColorStop(1, rgb(curPalette.light, 0.95));
+        ctx.fillStyle = base;
+        ctx.fillRect(0, 0, w, h);
+
+        // Drifting mist clouds
+        for (let i = 0; i < 4; i++) {
+          const ang = orbSimTime * (0.45 + i * 0.14) + i * 1.7;
+          const bx = cx + Math.cos(ang) * r * 0.34;
+          const by = cy + r * (0.28 - orbSmoothedEnergy * 0.22) + Math.sin(ang * 1.2) * r * 0.18;
+          const br = r * (0.62 + orbSmoothedEnergy * 0.16);
+          const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+          g.addColorStop(0, rgb(i % 2 === 0 ? curPalette.mist : curPalette.light, 0.52));
+          g.addColorStop(1, rgb(curPalette.mid, 0));
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.restore();
+      }
+
+      function tickOrb(ts) {
+        if (activeView !== 'orb') {
+          orbRafId = null;
+          return;
+        }
+        orbRafId = requestAnimationFrame(tickOrb);
+
+        const dt = orbLastTs ? Math.min(0.05, (ts - orbLastTs) / 1000) : 0.016;
+        orbLastTs = ts;
+
+        // Smoothly interpolate state weights
+        const stateK = 1 - Math.exp(-dt * 4.5);
+        orbSpeakBlend  += ((orbPhase === 'speaking'  ? 1 : 0) - orbSpeakBlend)  * stateK;
+        orbListenBlend += ((orbPhase === 'listening' ? 1 : 0) - orbListenBlend) * stateK;
+        orbThinkBlend  += ((orbPhase === 'thinking'  ? 1 : 0) - orbThinkBlend)  * stateK;
+
+        // Compute target audio energy
+        let targetEnergy = 0;
+        if (orbPhase === 'speaking') {
+          const sampled = sampleTtsAudioLevel();
+          if (sampled >= 0) {
+            targetEnergy = sampled;
+          } else {
+            // Smooth synthetic speech envelope fallback
+            const tSec = ts * 0.001;
+            targetEnergy = 0.22 + 0.44 * (0.5 + 0.5 * Math.sin(tSec * 6.8)) * (0.5 + 0.5 * Math.sin(tSec * 12.4 + 1.3));
+          }
+        } else if (orbPhase === 'listening') {
+          targetEnergy = micAudioLevel;
+        } else if (orbPhase === 'thinking') {
+          targetEnergy = 0.22 + 0.08 * Math.sin(ts * 0.0036);
+        }
+
+        const energyK = 1 - Math.exp(-dt * (targetEnergy > orbSmoothedEnergy ? 14 : 7));
+        orbSmoothedEnergy += (targetEnergy - orbSmoothedEnergy) * energyK;
+
+        // Advance simulation time continuously (no jumps between states)
+        const speed = 0.55 + orbSpeakBlend * 0.65 + orbListenBlend * 0.55 + orbThinkBlend * 0.85 + orbSmoothedEnergy * 0.95;
+        orbSimTime += dt * speed;
+
+        // Silky ~2s exponential color morph toward target emotion palette
+        const targetPal = ORB_PALETTES[orbTargetEmotion] || ORB_PALETTES.neutral;
+        const colorK = 1 - Math.exp(-dt * 1.45);
+        lerpVec3(curPalette.dark,   targetPal.dark,   colorK);
+        lerpVec3(curPalette.mid,    targetPal.mid,    colorK);
+        lerpVec3(curPalette.light,  targetPal.light,  colorK);
+        lerpVec3(curPalette.mist,   targetPal.mist,   colorK);
+        lerpVec3(curPalette.glow,   targetPal.glow,   colorK);
+        lerpVec3(curPalette.shadow, targetPal.shadow, colorK);
+
+        // Update CSS ambient glow/shadow colors cleanly
+        const gStr = `${Math.round(curPalette.glow[0])}, ${Math.round(curPalette.glow[1])}, ${Math.round(curPalette.glow[2])}`;
+        const sStr = `${Math.round(curPalette.shadow[0])}, ${Math.round(curPalette.shadow[1])}, ${Math.round(curPalette.shadow[2])}`;
+        const mStr = `${Math.round(curPalette.light[0] * 255)}, ${Math.round(curPalette.light[1] * 255)}, ${Math.round(curPalette.light[2] * 255)}`;
+        const keyStr = gStr + '|' + sStr;
+        if (keyStr !== lastCssColorStr) {
+          lastCssColorStr = keyStr;
+          document.body.style.setProperty('--orb-glow-rgb', gStr);
+          document.body.style.setProperty('--orb-shadow-rgb', sStr);
+          document.body.style.setProperty('--orb-mist-rgb', mStr);
+        }
+
+        // Organic floating breath & audio scale on the orb button + ground shadow
+        const breath = Math.sin(ts * 0.0017);
+        const floatY = breath * 4.5 - orbSmoothedEnergy * 3.0;
+        const scale = 1.0 + breath * 0.012 + orbSmoothedEnergy * 0.065 + orbListenBlend * 0.025 - orbThinkBlend * 0.018;
+        orbBtn.style.transform = `translate3d(0, ${floatY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        const shadowScale = 1.0 - breath * 0.04 + orbSmoothedEnergy * 0.08;
+        orbGroundShadow.style.transform = `scale(${shadowScale.toFixed(3)})`;
+
+        // Resize canvas for crisp Retina rendering
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = orbCanvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const w = Math.round(rect.width * dpr);
+        const h = Math.round(rect.height * dpr);
+        if (orbCanvas.width !== w || orbCanvas.height !== h) {
+          orbCanvas.width = w;
+          orbCanvas.height = h;
+        }
+
+        if (orbUse2D || !orbGl) {
+          renderOrb2DFallback(w, h);
+          return;
+        }
+
+        orbGl.viewport(0, 0, w, h);
+        orbGl.useProgram(orbProgram);
+        orbGl.uniform1f(orbUniforms.time, orbSimTime);
+        orbGl.uniform1f(orbUniforms.energy, orbSmoothedEnergy);
+        orbGl.uniform1f(orbUniforms.speak, orbSpeakBlend);
+        orbGl.uniform1f(orbUniforms.listen, orbListenBlend);
+        orbGl.uniform1f(orbUniforms.think, orbThinkBlend);
+        orbGl.uniform3fv(orbUniforms.dark, curPalette.dark);
+        orbGl.uniform3fv(orbUniforms.mid, curPalette.mid);
+        orbGl.uniform3fv(orbUniforms.light, curPalette.light);
+        orbGl.uniform3fv(orbUniforms.mist, curPalette.mist);
+        orbGl.drawArrays(orbGl.TRIANGLES, 0, 6);
+      }
+
+      function startOrbRenderer() {
+        if (!orbGl && !orbUse2D) initOrbWebGL();
+        if (!orbRafId) {
+          orbLastTs = 0;
+          orbRafId = requestAnimationFrame(tickOrb);
+        }
+      }
+
+      function stopOrbRenderer() {
+        if (orbRafId) {
+          cancelAnimationFrame(orbRafId);
+          orbRafId = null;
+        }
+      }
+
+      // View switcher (Orb | Chat)
+      for (const btn of viewButtons) {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      }
+
+      // Orb Call controls
+      orbCallBtn.addEventListener('click', startOrbCall);
+      orbBtn.addEventListener('click', handleOrbPrimaryAction);
+      // Pointer hold on Space keycap mirrors physical Spacebar push-to-talk
+      let pointerPttHeld = false;
+      orbMicBtn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || orbMicBtn.disabled) return;
+        e.preventDefault();
+        if (!orbSessionStarted) {
+          startOrbCall();
+          return;
+        }
+        if (appState === 'idle') {
+          ensureTtsAnalyser();
+          pointerPttHeld = true;
+          spacePttHeld = true;
+          orbMicBtn.classList.add('pressed');
+          startRecording(true);
+        }
       });
+      const releasePointerPtt = () => {
+        if (!pointerPttHeld) return;
+        pointerPttHeld = false;
+        orbMicBtn.classList.remove('pressed');
+        releaseSpacePtt();
+      };
+      orbMicBtn.addEventListener('pointerup', releasePointerPtt);
+      orbMicBtn.addEventListener('pointercancel', releasePointerPtt);
+      orbMicBtn.addEventListener('pointerleave', releasePointerPtt);
+      orbHangupBtn.addEventListener('click', resetAllSessions);
+
+      // Dismiss Orb emotion popover on outside click
+      document.addEventListener('click', (e) => {
+        if (orbEmotionOpen && !orbEmotionWrap.contains(e.target)) {
+          orbEmotionOpen = false;
+          renderOrbEmotion();
+        }
+      });
+
+      // New Call / Reset button
+      newCallBtn.addEventListener('click', resetAllSessions);
 
       // Clickable empty-state test ideas
       for (const card of ideaCards) {
@@ -2302,26 +3727,63 @@
         });
       }
 
-      // Spacebar shortcut (when not typing in inputs/textareas)
+      // Push-to-talk Spacebar: hold Space to speak, release Space to stop & send
+      function isTypingTarget() {
+        const el = document.activeElement;
+        const tag = el?.tagName;
+        return tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT' || Boolean(el?.isContentEditable);
+      }
+
+      function releaseSpacePtt() {
+        orbMicBtn.classList.remove('pressed');
+        if (!spacePttHeld) return;
+        spacePttHeld = false;
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          stopRecording();
+        } else if (appState === 'permission') {
+          spacePttReleasedEarly = true;
+        }
+      }
+
       document.addEventListener('keydown', (e) => {
-        if (e.code !== 'Space' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-        const tag = document.activeElement?.tagName;
-        if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT' || document.activeElement?.isContentEditable) {
+        if (e.code !== 'Space' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (isTypingTarget()) return;
+
+        // Always prevent page scroll / focused-button click while holding Space
+        e.preventDefault();
+        if (e.repeat || spacePttHeld) return;
+
+        if (document.activeElement?.tagName === 'BUTTON') {
+          document.activeElement.blur();
+        }
+
+        if (activeView === 'orb' && !orbSessionStarted) {
+          startOrbCall();
           return;
         }
-        // Don't hijack Space when a button other than micBtn is explicitly focused
-        if (tag === 'BUTTON' && document.activeElement !== micBtn) return;
 
-        e.preventDefault();
         if (appState === 'idle') {
-          startRecording();
-        } else if (appState === 'recording') {
-          stopRecording();
+          ensureTtsAnalyser();
+          spacePttHeld = true;
+          orbMicBtn.classList.add('pressed');
+          startRecording(true);
         }
       });
 
-      // Initial render
+      document.addEventListener('keyup', (e) => {
+        if (e.code !== 'Space') return;
+        if (spacePttHeld) {
+          e.preventDefault();
+          releaseSpacePtt();
+        }
+      });
+
+      window.addEventListener('blur', releaseSpacePtt);
+
+      // Initial render (Orb view active by default)
       renderFeed();
+      syncOrbUI();
+      startOrbRenderer();
     })();
   </script>
 </body>
