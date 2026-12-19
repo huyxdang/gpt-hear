@@ -117,3 +117,50 @@ A3 reduced typed accuracy by 24 percentage points and increased direct audio acc
 **Reproduction** — [Runner](eval/web_of_lies_bc.py) via `modal run -m eval.web_of_lies_bc::run_bc` with a fresh output directory. Repo base `f5fb61b` with local evaluation changes. Stage 1 `1125ba8ef374/epoch-1.safetensors` and Stage 2 `ced277dcb34f/clips-30000.safetensors`. Same frozen FastConformer and Qwen3-4B, seed 42, H100, original audio batches of up to 24, greedy decoding with thinking disabled, 192 transcription tokens and 768 answer tokens. Hashes and exact instructions are in local `eval/results/web-of-lies-BC-ced277dcb34f/config.json`. See also `answers.jsonl`, `graded.json` and `summary.json` there.
 
 Reused A1 typed and A1/A3 direct answers. Generated 100 transcription outputs and 250 new answers. Scored all 400 answer conditions against the original question and official answer with the same GPT-6 Luna rubric, using 84 new judgments and 316 exact cache hits. No retraining or Experiment D. Modal reported the A and B/C apps stopped with zero tasks and zero active containers at verification.
+
+## Stage 1 Whisper + Emotion alignment (`4929f70165eb`) · 2026-12-19
+
+Completed (with one earlier stopped H100 run and one smoke test) · [Plan](plan.md) · [Trainer](train/stage1_whisper.py) · [Training run](https://modal.com/apps/dxuanhuy2003/main/ap-CVw5tq7r7OHy5E94f0qDpl) · [Test eval run](https://modal.com/apps/dxuanhuy2003/main/ap-7NBT6UZoYbgtbz2GqGA6Bu)
+
+**Question:** Can a frozen `openai/whisper-large-v3` encoder paired with a 4x frame-stacking 2-layer MLP projector (`50 Hz → 12.5 Hz`, `19,676,160` trainable FP32 params) pass **both** accurate speech transcription (`≤ 8%` WER on LibriSpeech) and vocal emotion (`≥ 70%` 6-class accuracy on unseen CREMA-D speakers; random = `16.7%`) into frozen `Qwen/Qwen3-4B`?
+
+**Baseline & what changed:** Replaced the previous Stage 1 FastConformer + single `nn.Linear(512, 2560)` projector (`train/stage1.py`, ASR-only) with frozen `Whisper-large-v3` + `LayerNorm(5120) → Linear(5120, 2560) → GELU → Linear(2560, 2560)`. Added joint ASR + speech emotion training with **per-example loss averaging** (so 2-token emotion targets receive equal weight to ~35-token transcripts). Fixed: `Qwen/Qwen3-4B` (`bfloat16`, SDPA, thinking disabled), LibriSpeech (`train-clean-100` 28,539 / `dev-clean` 128-clip fixed sample / `test-clean` 2,620), seed `42`.
+
+### Run log (including smoke & stopped runs)
+
+| Run ID | Status | Hardware | Setup / Changes | Outcome | Modal App |
+| --- | --- | --- | --- | --- | --- |
+| `prepare_emotion` | Completed | CPU (4c, 16 GB) | `cfahlgren1/crema-d` Parquet → 16 kHz mono FLAC, speaker-disjoint 80/10/10 (`73 / 9 / 9` actors) | `5,967` train / `737` dev / `738` test (`0` skipped) in `gpt-hear-emotion-data` | [ap-OP2eIYGd2CQTHMZbAcPJ40](https://modal.com/apps/dxuanhuy2003/main/ap-OP2eIYGd2CQTHMZbAcPJ40) |
+| `17663fb3d475` | Completed (smoke) | H100 80GB | 1-step pipeline verification (`--max-steps 1 --batch-size 2 --dev-examples 2`) | Passed (`batch_loss=7.7607`, `11.45 GiB` VRAM, checkpoint saved) | [ap-YYwxobjZWfxX2GUNsJRxuf](https://modal.com/apps/dxuanhuy2003/main/ap-YYwxobjZWfxX2GUNsJRxuf) |
+| `faced9aeb3d6` | **Stopped at step 600** | H100 80GB | 3 epochs, batch 16, no feature cache, epoch-end checkpoints only | Aborted at 37m38s by Modal (`GRPCError: workspace ac-egB288Nuk1ikJShn8FeWsy is disabled`). Step 500 dev: WER `127.83%`, CREMA-D `48.03%` (`354/737`, `49.24%` macro). No checkpoint saved. | [ap-jpF8C58ZRVwql2gGWPtjvM](https://modal.com/apps/dxuanhuy2003/main/ap-jpF8C58ZRVwql2gGWPtjvM) |
+| `4929f70165eb` | **Completed** | A100-80GB PCIe | Added `/tmp` Whisper feature cache, mid-epoch checkpointing every 250 steps, `--resume-checkpoint`; 3 epochs, batch 16, `lr=3e-4`, `emotion-oversample=2` (`29.5%` emotion / `70.5%` ASR) | Finished in 2h31m (`141,404` cache hits / `35,375` misses). Best dev at step 7,560 (`4.43%` WER, `81.95%` emotion). | [ap-CVw5tq7r7OHy5E94f0qDpl](https://modal.com/apps/dxuanhuy2003/main/ap-CVw5tq7r7OHy5E94f0qDpl) |
+| `4929f70165eb` (test) | **Completed** | A100-80GB PCIe | `--test-checkpoint 4929f70165eb/best.safetensors` on full `test-clean` + `crema_d/test` | Finished in 17m43s: **`4.09%` WER** (`2,620` clips) and **`69.78%` emotion** (`515/738`, `69.99%` macro). | [ap-7NBT6UZoYbgtbz2GqGA6Bu](https://modal.com/apps/dxuanhuy2003/main/ap-7NBT6UZoYbgtbz2GqGA6Bu) |
+
+### Epoch progression (`4929f70165eb` on A100-80GB)
+
+| Checkpoint / Step | Train Loss (avg) | LibriSpeech `dev-clean` (128) | CREMA-D `dev` (737, 9 actors) | Dev Emotion Macro | Combined (`emo − wer`) | Speed (`clips/s`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Step 500 (Epoch 1) | 2.6529 | 106.62% (`loss 2.9855`) | 60.24% (`444/737`, `loss 0.3686`) | 60.94% | −0.4637 | 14.66 |
+| Step 1,000 (Epoch 1) | 2.0783 | 9.85% (`loss 0.2313`) | 71.23% (`525/737`, `loss 0.2979`) | 71.96% | 0.6139 | 11.56 |
+| Epoch 1 (Step 2,530) | 0.9308 | 6.18% (`loss 0.1384`) | 79.92% (`589/737`, `loss 0.2321`) | 80.33% | 0.7374 | 10.72 |
+| Epoch 2 (Step 5,060) | 0.1004 | 4.86% (`loss 0.1182`) | 80.46% (`593/737`, `loss 0.2651`) | 80.86% | 0.7639 | 22.80 |
+| **Best (Epoch 3, Step 7,560)** | 0.0339 | **4.43%** (`loss 0.1228`) | **81.95%** (`604/737`, `loss 0.3545`) | **82.34%** | **0.7753** | 22.96 |
+| Epoch 3 (Step 7,590) | 0.0339 | 4.74% (`loss 0.1242`) | 81.82% (`603/737`, `loss 0.3468`) | 82.14% | 0.7708 | 22.96 |
+
+### Held-out test evaluation (`4929f70165eb/best.safetensors`)
+
+| Split | Metric | Score | Breakdown |
+| --- | --- | ---: | --- |
+| LibriSpeech `test-clean` (`2,620` clips / `52,576` words) | WER | **4.09%** | `loss 0.1206` · S `1,817` / D `154` / I `178` |
+| CREMA-D `test` (`738` clips / `9` unseen actors) | Accuracy / Macro | **69.78%** / **69.99%** | `515/738` · `0` unknown · `loss 0.6132` |
+
+Per-class CREMA-D `test` accuracy: `neutral` **78.7%** (`108` clips), `angry` **78.6%** (`126`), `happy` **76.2%** (`126`), `disgust` **68.3%** (`126`), `fear` **63.5%** (`126`), `sad` **54.8%** (`126`).
+
+### Observations vs. interpretations & limitations
+
+- **Observations:** Alignment underwent a sharp phase transition between steps 750 and 1,000 (dev WER fell `114.87% → 9.85%`; emotion rose `60.52% → 71.23%`). Local `/tmp` Whisper feature caching doubled Epoch 2–3 throughput (`10.72 → 22.96 clips/s`) and cut full 737-clip dev-emotion eval to `~14s`. Dev emotion accuracy peaked at `81.95%` while dev emotion cross-entropy rose from `0.2321` (Epoch 1) to `0.3545` (Epoch 3). On the 9 unseen test actors, accuracy landed at `69.78%` (`69.99%` macro), with `sad` lowest (`54.8%`).
+- **Interpretations & limitations:** Both Stage 1 exit criteria passed (`4.09%` WER vs. `≤ 8%` target; `~70%` unseen-actor emotion vs. `16.7%` random). Rising dev emotion NLL after Epoch 1 alongside the `81.95% → 69.78%` dev-to-test gap indicates mild overfitting to the 73 CREMA-D training actors by Epoch 3 (and 9-actor split variance); 2 epochs or light MLP dropout is preferable for future Stage 1 reruns. Both datasets are scripted studio recordings, so spontaneous/noisy call-center speech remains untested until Stage 2.
+- **Decision / next step:** Promote `4929f70165eb/best.safetensors` as the Stage 1 base checkpoint for Phase 1 Stage 2 (Qwen3-4B LoRA + emotion-aware call-center responses + multi-turn + Stage 1 replay).
+
+**Reproduction & artifacts:** Base commit `d6409d4` plus local caching/checkpointing/A100 edits in [train/stage1_whisper.py](train/stage1_whisper.py). Checkpoints (`epoch-1..3.safetensors`, `latest.safetensors`, `best.safetensors`) and `config.json` are stored on Modal volume `gpt-hear-stage1-whisper-runs` under `4929f70165eb/`. Command: `modal run train/stage1_whisper.py::train --epochs 3 --emotion-oversample 2 --dev-examples 128 --emotion-dev-examples -1 --eval-every 250`, followed by `modal run train/stage1_whisper.py::train --test-checkpoint 4929f70165eb/best.safetensors`.
+

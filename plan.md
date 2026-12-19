@@ -58,6 +58,11 @@ Qwen processes **4x fewer tokens** (less context used, faster attention, better 
   - **Speech-to-text:** LibriSpeech (`train-clean-100`, `dev-clean`, `test-clean`) on Modal volume `gpt-hear-librispeech`.
   - **Speech emotion recognition:** Public speech emotion data (CREMA-D / RAVDESS) with speaker-disjoint train/dev/test splits, prompting for the caller's emotion (`angry`, `sad`, `happy`, `neutral`, etc.).
 - **Checkpoints & Metrics:** Save projector checkpoints to `gpt-hear-stage1-whisper-runs`. Track **both** LibriSpeech dev WER and held-out emotion accuracy at every evaluation step.
+- **Training Infrastructure & Efficiency:**
+  - **Default GPU (`A100-80GB`):** ~37% cheaper per hour than H100 (`~$2.50/hr` vs `~$3.95/hr`) with 80 GB VRAM for `batch_size=16`, reducing cost during volume I/O stalls (override anytime via `GPT_HEAR_GPU=H100!`).
+  - **Local `/tmp` Whisper feature caching:** Caches each clip's trimmed `bfloat16` Whisper output to container NVMe on first pass (with an 8 GiB free-space guard), so oversampled clips, Epochs 2–3, and repeated dev evals skip frozen Whisper encoding completely.
+  - **Mid-epoch checkpointing & resume:** Saves `latest.safetensors` and updates `best.safetensors` every `eval_every` (250 steps) with immediate Modal volume commits, plus `--resume-checkpoint` support so interruptions never lose progress.
+  - **Per-example loss averaging:** Averages cross-entropy per clip during training so 2-token emotion labels get equal gradient weight alongside ~35-token ASR transcripts.
 - **Exit criterion:** Low WER on LibriSpeech **and** strong held-out emotion accuracy (proving both words and emotion reach Qwen cleanly before Stage 2).
 
 ### Stage 2 — Call-Center Agent & Multi-Turn Conversation

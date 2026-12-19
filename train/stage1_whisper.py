@@ -7,6 +7,7 @@ jointly on LibriSpeech ASR and speaker-disjoint CREMA-D speech emotion recogniti
 
 from collections import Counter
 from dataclasses import dataclass
+import hashlib
 import io
 import json
 from math import ceil, cos, pi
@@ -14,6 +15,7 @@ import os
 from pathlib import Path
 import random
 import re
+import shutil
 from time import perf_counter
 import uuid
 
@@ -50,8 +52,8 @@ CREMA_EMOTION_MAP = {
 }
 EMOTION_LABELS = tuple(sorted(CREMA_EMOTION_MAP.values()))
 
-GPU = os.environ.get("GPT_HEAR_GPU", "H100!")
-DEFAULT_BATCH_SIZE = 16 if GPU in ("H100", "H100!") else 4
+GPU = os.environ.get("GPT_HEAR_GPU", "A100-80GB")
+DEFAULT_BATCH_SIZE = 16 if GPU in ("H100", "H100!", "A100-80GB") else 4
 LIBRISPEECH_VOLUME_NAME = os.environ.get("GPT_HEAR_DATA_VOLUME", "gpt-hear-librispeech")
 EMOTION_VOLUME_NAME = os.environ.get("GPT_HEAR_EMOTION_VOLUME", "gpt-hear-emotion-data")
 RUNS_VOLUME_NAME = os.environ.get("GPT_HEAR_STAGE1_WHISPER_VOLUME", "gpt-hear-stage1-whisper-runs")
@@ -332,12 +334,19 @@ def build_projector(encoder_dim: int, decoder_dim: int, downsample_factor: int =
 class WhisperHearingModel:
     """Frozen Whisper-large-v3 encoder + trainable 4x MLP projector + frozen Qwen3-4B."""
 
-    def __init__(self, downsample_factor: int = DOWNSAMPLE_FACTOR):
+    def __init__(self, downsample_factor: int = DOWNSAMPLE_FACTOR, cache_dir: Path | None = Path("/tmp/whisper_feature_cache")):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, WhisperFeatureExtractor, WhisperModel
 
         self.torch = torch
         self.downsample_factor = downsample_factor
+        self.cache_dir = cache_dir
+        self.cache_hits = 0
+        self.cache_misses = 0
+        self._cache_writes = 0
+        self._cache_disk_full = False
+        if self.cache_dir is not None:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         whisper = WhisperModel.from_pretrained(ENCODER, torch_dtype=torch.bfloat16)
         self.encoder = whisper.encoder.cuda().eval().requires_grad_(False)
@@ -384,40 +393,79 @@ class WhisperHearingModel:
     def embed(self, ids):
         return self.decoder.get_input_embeddings()(ids)
 
+    def _cache_path(self, audio_path: Path) -> Path | None:
+        if self.cache_dir is None:
+            return None
+        key = hashlib.sha1(str(audio_path).encode("utf-8")).hexdigest()[:20]
+        return self.cache_dir / f"{key}.pt"
+
     def audio_frames(self, examples: list[Example]):
         import soundfile
 
         torch = self.torch
-        waveforms = []
-        true_frame_counts = []
-        max_samples = self.feature_extractor.n_samples
-        max_encoder_frames = self.encoder.config.max_source_positions
+        device = self.decoder.device
+        trimmed: list[torch.Tensor | None] = [None] * len(examples)
+        misses: list[tuple[int, Example, Path | None]] = []
 
-        for example in examples:
-            waveform, rate = soundfile.read(example.path, dtype="float32")
-            if rate != SAMPLE_RATE or waveform.ndim != 1:
-                raise ValueError(f"Expected mono {SAMPLE_RATE} Hz audio: {example.path} (got rate={rate}, ndim={waveform.ndim})")
-            effective_samples = min(len(waveform), max_samples)
-            enc_frames = max(1, min(ceil(effective_samples / self.samples_per_encoder_frame), max_encoder_frames))
-            waveforms.append(waveform)
-            true_frame_counts.append(enc_frames)
+        for idx, example in enumerate(examples):
+            cpath = self._cache_path(example.path)
+            if cpath is not None and cpath.is_file():
+                try:
+                    cached = torch.load(cpath, map_location=device, weights_only=True)
+                    trimmed[idx] = cached.float()
+                    self.cache_hits += 1
+                    continue
+                except Exception:
+                    pass
+            misses.append((idx, example, cpath))
 
-        features = self.feature_extractor(
-            waveforms,
-            sampling_rate=SAMPLE_RATE,
-            return_tensors="pt",
-            padding="max_length",
-            truncation=True,
-        ).input_features.to(device=self.decoder.device, dtype=self.encoder.dtype)
+        if misses:
+            waveforms = []
+            true_frame_counts = []
+            max_samples = self.feature_extractor.n_samples
+            max_encoder_frames = self.encoder.config.max_source_positions
 
-        with torch.no_grad():
-            encoded = self.encoder(input_features=features).last_hidden_state
+            for _, example, _ in misses:
+                waveform, rate = soundfile.read(example.path, dtype="float32")
+                if rate != SAMPLE_RATE or waveform.ndim != 1:
+                    raise ValueError(f"Expected mono {SAMPLE_RATE} Hz audio: {example.path} (got rate={rate}, ndim={waveform.ndim})")
+                effective_samples = min(len(waveform), max_samples)
+                enc_frames = max(1, min(ceil(effective_samples / self.samples_per_encoder_frame), max_encoder_frames))
+                waveforms.append(waveform)
+                true_frame_counts.append(enc_frames)
 
-        # Slice each example to its true 50 Hz frame count so Qwen never receives 30s silence padding.
-        trimmed = [
-            encoded[i, :frame_count].float()
-            for i, frame_count in enumerate(true_frame_counts)
-        ]
+            features = self.feature_extractor(
+                waveforms,
+                sampling_rate=SAMPLE_RATE,
+                return_tensors="pt",
+                padding="max_length",
+                truncation=True,
+            ).input_features.to(device=device, dtype=self.encoder.dtype)
+
+            with torch.no_grad():
+                encoded = self.encoder(input_features=features).last_hidden_state
+
+            # Slice each example to its true 50 Hz frame count so Qwen never receives 30s silence padding.
+            for miss_i, ((orig_idx, _, cpath), frame_count) in enumerate(zip(misses, true_frame_counts, strict=True)):
+                frames_bf16 = encoded[miss_i, :frame_count]
+                trimmed[orig_idx] = frames_bf16.float()
+                self.cache_misses += 1
+                if cpath is not None and not self._cache_disk_full and not cpath.is_file():
+                    if self._cache_writes % 64 == 0:
+                        free_gib = shutil.disk_usage(self.cache_dir).free / (1024**3)
+                        if free_gib < 8.0:
+                            self._cache_disk_full = True
+                            print(f"[cache] pausing /tmp feature cache writes (free_gib={free_gib:.1f})", flush=True)
+                    if not self._cache_disk_full:
+                        tmp_path = cpath.with_suffix(".pt.tmp")
+                        try:
+                            torch.save(frames_bf16.detach().cpu(), tmp_path)
+                            tmp_path.replace(cpath)
+                            self._cache_writes += 1
+                        except OSError:
+                            self._cache_disk_full = True
+                            tmp_path.unlink(missing_ok=True)
+
         projected = self.projector.downsample_and_project(trimmed)
         target_dtype = self.decoder.dtype
         return [frames.to(target_dtype) for frames in projected]
@@ -657,6 +705,7 @@ def run(
     test_checkpoint: str,
     test_examples: int,
     eval_every: int,
+    resume_checkpoint: str = "",
 ):
     import torch
     from safetensors.torch import load_file, save_file
@@ -701,6 +750,12 @@ def run(
 
     model = WhisperHearingModel()
     model_volume.commit()
+    if resume_checkpoint:
+        resume_path = RUNS_DIR / resume_checkpoint
+        if not resume_path.is_file():
+            raise ValueError(f"Resume checkpoint does not exist: {resume_checkpoint}")
+        model.projector.load_state_dict(load_file(resume_path))
+        print(f"[resume] loaded projector weights from {resume_checkpoint}", flush=True)
 
     trainable_params = sum(p.numel() for p in model.projector.parameters() if p.requires_grad)
     train_pool = list(asr_train) + list(emo_train) * emotion_oversample
@@ -824,8 +879,47 @@ def run(
             if eval_every and epoch_step % eval_every == 0:
                 torch.cuda.synchronize()
                 dev_start = perf_counter()
-                score_asr(model, asr_dev, batch_size, f"[dev-asr] split=dev-clean epoch={epoch} step={step}")
-                score_emotion(model, emo_dev, batch_size, f"[dev-emotion] split=crema_d/dev epoch={epoch} step={step}")
+                asr_metrics = score_asr(model, asr_dev, batch_size, f"[dev-asr] split=dev-clean epoch={epoch} step={step}")
+                emo_metrics = score_emotion(model, emo_dev, batch_size, f"[dev-emotion] split=crema_d/dev epoch={epoch} step={step}")
+                # Save mid-epoch latest checkpoint and update best if improved so progress is never lost.
+                state = {key: value.detach().cpu() for key, value in model.projector.state_dict().items()}
+                meta = checkpoint_metadata(model)
+                latest_path = output / "latest.safetensors"
+                save_file(state, latest_path, metadata={**meta, "epoch": str(epoch), "step": str(step)})
+                rel_latest = latest_path.relative_to(RUNS_DIR).as_posix()
+                combined_score = emo_metrics["accuracy"] - asr_metrics["wer"]
+                if combined_score > best_score:
+                    best_score = combined_score
+                    best_checkpoint = rel_latest
+                    best_summary = {
+                        "epoch": epoch,
+                        "step": step,
+                        "checkpoint": rel_latest,
+                        "train_loss_avg": round(loss_sum.item() / max(clips_seen, 1), 4),
+                        "asr_dev": asr_metrics,
+                        "emotion_dev": emo_metrics,
+                        "combined_score": round(combined_score, 4),
+                    }
+                    best_path = output / "best.safetensors"
+                    save_file(state, best_path, metadata={**meta, "source_checkpoint": rel_latest, "step": str(step)})
+                    run_config["best"] = {
+                        "checkpoint": rel_latest,
+                        "best_alias": best_path.relative_to(RUNS_DIR).as_posix(),
+                        "epoch": epoch,
+                        "step": step,
+                        "combined_score": round(combined_score, 4),
+                        "dev_wer": asr_metrics["wer"],
+                        "dev_emotion_acc": emo_metrics["accuracy"],
+                        "dev_emotion_macro_acc": emo_metrics["macro_accuracy"],
+                    }
+                    print(
+                        f"[best] epoch={epoch} step={step} checkpoint={rel_latest} "
+                        f"dev_wer={asr_metrics['wer']:.2%} dev_emotion_acc={emo_metrics['accuracy']:.2%} "
+                        f"combined_score={combined_score:.4f}",
+                        flush=True,
+                    )
+                config_path.write_text(json.dumps(run_config, indent=2) + "\n", encoding="utf-8")
+                run_volume.commit()
                 validation_seconds += perf_counter() - dev_start
 
         torch.cuda.synchronize()
@@ -835,7 +929,7 @@ def run(
         print(
             f"[train] epoch={epoch} status=done train_loss_avg={train_loss_avg:.4f} "
             f"train_seconds={train_seconds:.2f} clips_per_second={clips_seen / train_seconds:.2f} "
-            f"peak_reserved_gib={peak_gib:.2f}",
+            f"peak_reserved_gib={peak_gib:.2f} cache_hits={model.cache_hits} cache_misses={model.cache_misses}",
             flush=True,
         )
 
@@ -920,6 +1014,7 @@ def train(
     test_checkpoint: str = "",
     test_examples: int = 0,
     eval_every: int = 250,
+    resume_checkpoint: str = "",
 ):
     if min(epochs, batch_size, dev_examples) < 1 or not learning_rate > 0:
         raise ValueError("Use positive epochs, batch_size, dev_examples, and learning_rate.")
@@ -927,10 +1022,11 @@ def train(
         raise ValueError("Use nonnegative max_steps, eval_every, emotion_oversample, and test_examples.")
     if not (0.0 <= warmup_ratio < 1.0):
         raise ValueError("warmup_ratio must be in [0.0, 1.0).")
-    if test_checkpoint and not re.fullmatch(
-        r"[0-9a-f]{12}/(epoch-[1-9][0-9]*|best)\.safetensors", test_checkpoint
-    ):
+    ckpt_pattern = r"[0-9a-f]{12}/(epoch-[1-9][0-9]*|best|latest)\.safetensors"
+    if test_checkpoint and not re.fullmatch(ckpt_pattern, test_checkpoint):
         raise ValueError("Pass the relative checkpoint path printed by the training run (e.g. <run_id>/best.safetensors).")
+    if resume_checkpoint and not re.fullmatch(ckpt_pattern, resume_checkpoint):
+        raise ValueError("Pass a valid relative checkpoint path for --resume-checkpoint.")
     print(
         run.remote(
             epochs=epochs,
@@ -945,5 +1041,6 @@ def train(
             test_checkpoint=test_checkpoint,
             test_examples=test_examples,
             eval_every=eval_every,
+            resume_checkpoint=resume_checkpoint,
         )
     )
