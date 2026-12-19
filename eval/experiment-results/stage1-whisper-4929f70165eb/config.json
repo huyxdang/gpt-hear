@@ -1,0 +1,174 @@
+{
+  "run_id": "4929f70165eb",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "encoder": "openai/whisper-large-v3",
+  "decoder": "Qwen/Qwen3-4B",
+  "downsample_factor": 4,
+  "encoder_dim": 1280,
+  "decoder_dim": 2560,
+  "trainable_params": 19676160,
+  "asr_prompt": "Transcribe this audio. Output only the transcript.",
+  "emotion_prompt": "What emotion is the speaker expressing? Answer with one word.",
+  "emotion_labels": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad"
+  ],
+  "hyperparameters": {
+    "epochs": 3,
+    "batch_size": 16,
+    "learning_rate": 0.0003,
+    "max_steps": 0,
+    "dev_examples": 128,
+    "emotion_dev_examples": 737,
+    "emotion_oversample": 2,
+    "warmup_ratio": 0.05,
+    "warmup_steps": 379,
+    "total_steps": 7590,
+    "seed": 42,
+    "eval_every": 250
+  },
+  "data": {
+    "asr_train": 28539,
+    "asr_dev": 128,
+    "emotion_train_unique": 5967,
+    "emotion_train_effective": 11934,
+    "emotion_share": 0.2949,
+    "emotion_dev": 737
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "step": 2530,
+      "checkpoint": "4929f70165eb/epoch-1.safetensors",
+      "train_loss_avg": 0.9308,
+      "asr_dev": {
+        "loss": 0.13836406242159918,
+        "wer": 0.061802232854864435,
+        "clips": 128,
+        "reference_words": 2508,
+        "substitutions": 132,
+        "deletions": 17,
+        "insertions": 6
+      },
+      "emotion_dev": {
+        "loss": 0.23209313251439734,
+        "accuracy": 0.7991858887381276,
+        "macro_accuracy": 0.8033,
+        "correct": 589,
+        "clips": 737,
+        "unknown": 0,
+        "per_class": {
+          "angry": 0.881,
+          "disgust": 0.7778,
+          "fear": 0.746,
+          "happy": 0.8095,
+          "neutral": 0.9626,
+          "sad": 0.6429
+        },
+        "class_total": {
+          "angry": 126,
+          "disgust": 126,
+          "fear": 126,
+          "happy": 126,
+          "neutral": 107,
+          "sad": 126
+        }
+      },
+      "combined_score": 0.7374
+    },
+    {
+      "epoch": 2,
+      "step": 5060,
+      "checkpoint": "4929f70165eb/epoch-2.safetensors",
+      "train_loss_avg": 0.1004,
+      "asr_dev": {
+        "loss": 0.11817302523382209,
+        "wer": 0.04864433811802233,
+        "clips": 128,
+        "reference_words": 2508,
+        "substitutions": 105,
+        "deletions": 10,
+        "insertions": 7
+      },
+      "emotion_dev": {
+        "loss": 0.2650815815023543,
+        "accuracy": 0.8046132971506106,
+        "macro_accuracy": 0.8086000000000001,
+        "correct": 593,
+        "clips": 737,
+        "unknown": 0,
+        "per_class": {
+          "angry": 0.9286,
+          "disgust": 0.6984,
+          "fear": 0.6905,
+          "happy": 0.881,
+          "neutral": 0.9626,
+          "sad": 0.6905
+        },
+        "class_total": {
+          "angry": 126,
+          "disgust": 126,
+          "fear": 126,
+          "happy": 126,
+          "neutral": 107,
+          "sad": 126
+        }
+      },
+      "combined_score": 0.756
+    },
+    {
+      "epoch": 3,
+      "step": 7590,
+      "checkpoint": "4929f70165eb/epoch-3.safetensors",
+      "train_loss_avg": 0.0339,
+      "asr_dev": {
+        "loss": 0.12424095253852056,
+        "wer": 0.0474481658692185,
+        "clips": 128,
+        "reference_words": 2508,
+        "substitutions": 101,
+        "deletions": 12,
+        "insertions": 6
+      },
+      "emotion_dev": {
+        "loss": 0.34681808517597706,
+        "accuracy": 0.8181818181818182,
+        "macro_accuracy": 0.8213500000000001,
+        "correct": 603,
+        "clips": 737,
+        "unknown": 0,
+        "per_class": {
+          "angry": 0.9683,
+          "disgust": 0.7302,
+          "fear": 0.7857,
+          "happy": 0.8492,
+          "neutral": 0.9439,
+          "sad": 0.6508
+        },
+        "class_total": {
+          "angry": 126,
+          "disgust": 126,
+          "fear": 126,
+          "happy": 126,
+          "neutral": 107,
+          "sad": 126
+        }
+      },
+      "combined_score": 0.7707
+    }
+  ],
+  "best": {
+    "checkpoint": "4929f70165eb/latest.safetensors",
+    "best_alias": "4929f70165eb/best.safetensors",
+    "epoch": 3,
+    "step": 7560,
+    "combined_score": 0.7753,
+    "dev_wer": 0.04425837320574163,
+    "dev_emotion_acc": 0.819538670284939,
+    "dev_emotion_macro_acc": 0.8233666666666667
+  }
+}

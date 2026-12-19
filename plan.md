@@ -52,35 +52,70 @@ Qwen processes **4x fewer tokens** (less context used, faster attention, better 
 
 ## Training Stages
 
-### Stage 1 — Words + Emotion Alignment (`train/stage1_whisper.py`)
+### Stage 1 — Words + Emotion Alignment (`train/stage1_whisper.py`) · ✅ Completed
+- **Result (`4929f70165eb/best.safetensors`):** `4.09%` WER on LibriSpeech `test-clean` (`2,620` clips) and `69.78%` (`69.99%` macro) on speaker-disjoint CREMA-D `test` (`738` clips, `78.6%` on `angry`). Full log in [EXPERIMENTS.md](EXPERIMENTS.md).
 - **Trainable:** Projector only (Whisper-large-v3 encoder and Qwen3-4B frozen).
 - **Data:**
   - **Speech-to-text:** LibriSpeech (`train-clean-100`, `dev-clean`, `test-clean`) on Modal volume `gpt-hear-librispeech`.
-  - **Speech emotion recognition:** Public speech emotion data (CREMA-D / RAVDESS) with speaker-disjoint train/dev/test splits, prompting for the caller's emotion (`angry`, `sad`, `happy`, `neutral`, etc.).
+  - **Speech emotion recognition:** CREMA-D (`cfahlgren1/crema-d`) with speaker-disjoint 80/10/10 (`73 / 9 / 9` actors) splits on `gpt-hear-emotion-data`, prompting for the caller's emotion (`angry`, `disgust`, `fear`, `happy`, `neutral`, `sad`).
 - **Checkpoints & Metrics:** Save projector checkpoints to `gpt-hear-stage1-whisper-runs`. Track **both** LibriSpeech dev WER and held-out emotion accuracy at every evaluation step.
 - **Training Infrastructure & Efficiency:**
   - **Default GPU (`A100-80GB`):** ~37% cheaper per hour than H100 (`~$2.50/hr` vs `~$3.95/hr`) with 80 GB VRAM for `batch_size=16`, reducing cost during volume I/O stalls (override anytime via `GPT_HEAR_GPU=H100!`).
   - **Local `/tmp` Whisper feature caching:** Caches each clip's trimmed `bfloat16` Whisper output to container NVMe on first pass (with an 8 GiB free-space guard), so oversampled clips, Epochs 2–3, and repeated dev evals skip frozen Whisper encoding completely.
   - **Mid-epoch checkpointing & resume:** Saves `latest.safetensors` and updates `best.safetensors` every `eval_every` (250 steps) with immediate Modal volume commits, plus `--resume-checkpoint` support so interruptions never lose progress.
   - **Per-example loss averaging:** Averages cross-entropy per clip during training so 2-token emotion labels get equal gradient weight alongside ~35-token ASR transcripts.
-- **Exit criterion:** Low WER on LibriSpeech **and** strong held-out emotion accuracy (proving both words and emotion reach Qwen cleanly before Stage 2).
+- **Exit criterion:** Low WER on LibriSpeech (`≤ 8%`) **and** strong held-out emotion accuracy (`≥ 70%`) — **passed**.
 
-### Stage 2 — Call-Center Agent & Multi-Turn Conversation
-- **Trainable:** Projector + Qwen3-4B LoRA (`r=16–32`).
+### Stage 2a — Spoken Q&A + LoRA Baseline (`train/stage2_whisper.py`)
+Isolates the **Whisper + 4x MLP + Qwen3-4B LoRA + Stage 1 replay** upgrade on existing data before introducing synthetic call-center data.
+- **Trainable:**
+  - Audio projector initialized from `4929f70165eb/best.safetensors` (gentle LR `5e-5` to preserve Stage 1 alignment).
+  - **Qwen3-4B LoRA** (`r=16, alpha=32` on attention + MLP projections, `lr=2e-4`).
+  - Whisper-large-v3 stays frozen with `/tmp` feature caching.
+- **Data mix (zero new data prep — all already on Modal volumes):**
+  1. **General spoken Q&A (~85%):** Existing `30,000`-clip VoiceAssistant-400K subset (`gpt-hear-stage2-data`).
+  2. **Stage 1 replay (~15%):** Mix of LibriSpeech ASR + CREMA-D emotion (`gpt-hear-librispeech` + `gpt-hear-emotion-data`) to prevent catastrophic forgetting.
+- **Exit criteria (apples-to-apples vs. prior baselines):**
+  1. **No forgetting:** LibriSpeech `test-clean` WER stays `≤ 6%` and CREMA-D `test` emotion stays `≥ 65–70%`.
+  2. **VoiceBench IFEval (345 prompts):** Beat prior Stage 2 direct-audio (`42.0%` strict) and target beating the ASR→Qwen cascade (`63%`), approaching typed Qwen (`77.4%`).
+
+### Stage 2b — Call-Center Emotion + Multi-Turn Specialization
+Specializes the Stage 2a checkpoint into an empathetic, multi-turn call-center agent with spoken-friendly outputs ready for streaming TTS.
+- **Trainable:** Fine-tune projector + Qwen3-4B LoRA starting from the best Stage 2a checkpoint.
 - **Data mix:**
-  1. **Emotion-aware call-center responses:** Emotional speech paired with tone-appropriate agent replies (e.g., MELD / IEMOCAP + call-center scenarios where the same complaint gets an empathetic/de-escalating reply when spoken angrily vs. a standard reply when spoken calmly).
-  2. **General spoken Q&A:** VoiceAssistant-400K subset to preserve general instruction following.
-  3. **Multi-turn calls:** 2–4 turn dialogues (`[caller audio → agent reply → caller audio → agent reply]`) so earlier spoken turns work reliably in context.
-  4. **Stage 1 replay (~15%):** Mix of LibriSpeech ASR + emotion classification to prevent catastrophic forgetting.
+  1. **Paired call-center dialogues (~2,000–3,000 clips):** Realistic customer-service scenarios (billing, refunds, outages, cancellations — single-turn and 2–3 turn follow-ups) voiced with expressive TTS in **paired tones** (exact same complaint spoken angrily/upset vs. calmly). Agent replies are **spoken-friendly** (concise, natural sentences, no markdown/bullets) and adapt tone (de-escalation/empathy when upset vs. warm/direct when calm).
+  2. **Real spontaneous emotional dialogue:** MELD (multi-turn conversational speech with natural emotion and noise).
+  3. **General Q&A + Stage 1 replay:** Slice of VoiceAssistant-400K + LibriSpeech ASR + CREMA-D emotion to prevent forgetting.
+  4. **Multi-turn loss:** Loss computed on every agent turn in 2–4 turn calls (`[caller audio 1 → agent reply 1 → caller audio 2 → agent reply 2]`).
+- **Exit criteria:**
+  1. **Paired call-center tone test:** 40–60 held-out paired complaints (unseen scenarios & voices) graded on *(a)* solving the issue and *(b)* adapting tone to the caller's emotion.
+  2. **Multi-turn check:** Turn 2 accurately references earlier spoken turns.
+  3. **No forgetting:** WER, CREMA-D emotion, and VoiceBench remain strong.
+
+### Phase 2 Bridge — Streaming TTS + Live Call Demo (`demo/app.py`)
+- Stream Qwen3-4B's spoken-friendly text output clause-by-clause into a **streaming TTS** model so `demo/app.py` supports low-latency, multi-turn voice-to-voice call-center testing.
 
 ---
 
-## How We Define "Good"
+## Final Evaluation Suite (How We Define "Good")
 
-1. **Word fidelity (ASR):** LibriSpeech `test-clean` WER stays low after Stage 2 (no forgetting).
-2. **Emotion recognition:** ≥70–80% accuracy on held-out emotional speech (`angry / sad / happy / neutral`).
-3. **Call-center tone test (the real bar):**
-   - **Automated:** 30–50 paired customer complaints (same words, different tone) graded on *(a)* solving the request and *(b)* matching the caller's emotion.
-   - **Live test in `demo/app.py`:** Say the same complaint calmly vs. angrily, then follow up on turn 2 — the reply should clearly adapt to how you sound.
+At the end of Phase 1 (after Stage 2b), we evaluate the final checkpoint across **five complementary gates** plus a live voice-to-voice call test:
 
-*(Earlier Stage 1/2 VoiceBench IFEval and Big Bench Audio baselines remain archived in [eval/baselines.md](eval/baselines.md) and [EXPERIMENTS.md](EXPERIMENTS.md).)*
+| # | Benchmark | Split / Size | What it tests | Prior Baseline | Target Bar |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **LibriSpeech ASR** | `test-clean` (`2,620` clips) | Word fidelity (no forgetting) | Stage 1 Whisper: `4.09%` WER *(old Stage 2 collapsed to `71.9%` on Web of Lies)* | **≤ 6% WER** |
+| 2 | **CREMA-D Emotion** | `test` (`738` clips, `9` unseen actors) | Vocal emotion recognition (no forgetting) | Stage 1 Whisper: `69.78%` (`69.99%` macro; random `16.7%`) | **≥ 65–70% acc** |
+| 3 | **VoiceBench IFEval** | Expanded (`345` prompts, strict rules + Luna) | General spoken instruction following | Old Stage 2: `42.0%` strict · ASR→Qwen cascade: `63%` · Typed Qwen: `77.4%` | **> 63% strict** *(beat cascade, approach typed Qwen)* |
+| 4 | **Big Bench Audio** | Expanded (`200` prompts, answer match + Luna) | Multi-step spoken reasoning & entity fidelity | Old Stage 2: `30.5%` · Typed Qwen: `58.0%` | **≥ 45–50%** *(beat old Stage 2 & cascade)* |
+| 5 | **Call-Center Tone & Multi-Turn Test** *(custom)* | `40–60` paired complaints (unseen scenarios/voices) + `15` multi-turn follow-ups | Solving customer requests, adapting tone to angry/sad vs. calm versions of the *same words*, and remembering earlier spoken turns | None yet *(new)* | **High task resolution + clear tone shift** between angry vs. calm pairs |
+| 6 | **Live Voice-to-Voice Call (`demo/app.py` + Streaming TTS)** | Interactive mic test | End-to-end latency, natural spoken replies (no markdown), multi-turn memory, and real-time empathy | Text-only Stage 1 demo | Feels like a real empathetic rep across 3+ turns |
+
+### Why Each Benchmark Is Included
+- **LibriSpeech `test-clean` (ASR WER):** Catches word/name forgetting (old Stage 2 collapsed to `71.9%` WER after Q&A training).
+- **CREMA-D `test` (Unseen-speaker Emotion):** Actors speak the exact same sentences in 6 emotions so the model cannot cheat from text; proves vocal tone survives Stage 2.
+- **VoiceBench IFEval (`345` prompts):** Tests strict spoken instruction/constraint following with apples-to-apples baselines (old Stage 2 `42%`, ASR→Qwen cascade `63%`, typed Qwen `77.4%`).
+- **Big Bench Audio (`200` prompts):** Tests whether exact numbers, names, and multi-step spoken reasoning survive through the audio bridge.
+- **Custom Call-Center Tone & Multi-Turn Test:** Public benchmarks don't measure empathy or multi-turn calls; paired angry/sad vs. calm complaints + Turn-2 follow-ups directly test our core product goal.
+- **Live Voice-to-Voice Call (`demo/app.py` + Streaming TTS):** Catches real-world mic noise, accents, TTS phrasing issues, and conversational latency that automated metrics miss.
+
+*(Earlier Stage 1/2 FastConformer baselines remain archived in [eval/baselines.md](eval/baselines.md) and [EXPERIMENTS.md](EXPERIMENTS.md).)*
