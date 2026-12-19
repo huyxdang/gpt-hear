@@ -1,6 +1,11 @@
 # Phase 1 Plan: Call-Center Hearing
 
-**North star:** A full-duplex voice model for call centers (Hear → Speak → Full-duplex).
+**North star:** A full-duplex voice model for call centers (Hear → Speak → Full-duplex). See [AGENTS.md](AGENTS.md) for the full project criteria:
+- **Emotion & tone awareness** (angry, sad, fearful, happy, neutral) across multi-turn calls
+- **Instruction-following** (obeying policies & constraints without LoRA regression)
+- **Tool-calling** (basic support APIs from spoken requests)
+- **Very low latency** (12.5 Hz audio, streaming tokens, streaming TTS)
+- **Multilingual** — **English, Chinese, and Vietnamese** (natively supported by both `Whisper-large-v3` and `Qwen3-4B`)
 
 **Phase 1 (`gpt-hear`) goal:** Teach `Qwen3-4B` to listen to a caller and understand **both**:
 1. **What they said** (accurate words, intent, names, numbers).

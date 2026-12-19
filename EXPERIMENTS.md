@@ -164,3 +164,64 @@ Per-class CREMA-D `test` accuracy: `neutral` **78.7%** (`108` clips), `angry` **
 
 **Reproduction & artifacts:** Base commit `d6409d4` plus local caching/checkpointing/A100 edits in [train/stage1_whisper.py](train/stage1_whisper.py) (committed at `303059f`). Saved local snapshots: [config.json](eval/experiment-results/stage1-whisper-4929f70165eb/config.json) and [crema_d_meta.json](eval/experiment-results/stage1-whisper-4929f70165eb/crema_d_meta.json). Checkpoints (`epoch-1..3.safetensors`, `latest.safetensors`, `best.safetensors`) are stored on Modal volume `gpt-hear-stage1-whisper-runs` under `4929f70165eb/`. Command: `modal run train/stage1_whisper.py::train --epochs 3 --emotion-oversample 2 --dev-examples 128 --emotion-dev-examples -1 --eval-every 250`, followed by `modal run train/stage1_whisper.py::train --test-checkpoint 4929f70165eb/best.safetensors`.
 
+## Stage 2a Whisper + LoRA spoken Q&A baseline (`993f94b4d36e`) · 2026-12-19
+
+Completed · [Plan](plan.md#stage-2a--spoken-qa--lora-baseline-trainstage2_whisperpy) · [Trainer](train/stage2_whisper.py) · [Config](eval/experiment-results/stage2a-whisper-993f94b4d36e/config.json) · [Training run](https://modal.com/apps/dxuanhuy2003/main/ap-1i7T5IWahNzD3hrucZKlZo) · [Test eval run](https://modal.com/apps/dxuanhuy2003/main/ap-LXhgPxEg9qLZtPoIT5AlFu)
+
+**Question:** Does upgrading Stage 2 from FastConformer + frozen Qwen (`ced277dcb34f`, `1.0788` VoiceAssistant dev loss, `42.0%` VoiceBench IFEval strict, `71.9%` Web of Lies WER collapse) to frozen `Whisper-large-v3` + Stage 1 4x MLP (`4929f70165eb/best.safetensors`) + `Qwen3-4B` LoRA (`r=16, alpha=32`) + 15% Stage 1 replay improve spoken Q&A while preserving word fidelity (`≤ 6%` WER) and vocal emotion (`≥ 65–70%` CREMA-D)?
+
+**Setup:** Base commit `25f9c55` with new [train/stage2_whisper.py](train/stage2_whisper.py). Trainable params: `52,706,304` (`33,030,144` LoRA at `lr=2e-4` + `19,676,160` projector at `lr=5e-5`), AdamW (`wd=0.01`), 5% warmup + cosine decay to 10%, per-example training loss, `batch_size=8` × `grad_accum=2` (effective `16`), gradient checkpointing, `/tmp` Whisper feature cache, `A100-80GB`, seed `42`. Data per epoch (`35,300` clips): `30,000` VoiceAssistant-400K (`gpt-hear-stage2-data`) + `2,650` LibriSpeech `train-clean-100` replay + `2,650` CREMA-D `train` replay (`15%` replay). Dev eval every `250` optimizer steps on `500` VoiceAssistant dev (`24` preview F1) + `128` LibriSpeech `dev-clean` + `737` CREMA-D `dev`.
+
+### Run log
+
+| Run | Status | Hardware | Setup | Outcome | Modal App |
+| --- | --- | --- | --- | --- | --- |
+| `705e06a2fea0` | Completed (smoke) | A100-SXM4-80GB | 1-step verification (`--max-steps 1 --batch-size 2 --grad-accum 1`, 2 dev clips each) | Passed in 2m43s (`10.06 GiB` VRAM, `batch_loss=2.7959`, `qa_loss=2.2390`, `dev_wer=6.82%`, `dev_emotion=100%` [2/2]) | [ap-8zXEwjaGxbn8Dii5QZCjVr](https://modal.com/apps/dxuanhuy2003/main/ap-8zXEwjaGxbn8Dii5QZCjVr) |
+| `993f94b4d36e` | **Completed** | A100-80GB PCIe | 1 epoch (`2,207` steps), `--stage1-checkpoint 4929f70165eb/best.safetensors --batch-size 8 --grad-accum 2 --lora-lr 2e-4 --projector-lr 5e-5 --eval-every 250` | Finished in 3h0m16s (`27.34 GiB` peak VRAM, `16,667` cache hits / `36,665` misses). Every eval set a new best; final `epoch-1` / `best`: `qa_loss=1.0261`, `dev_wer=4.51%`, `dev_emotion=81.14%`. | [ap-1i7T5IWahNzD3hrucZKlZo](https://modal.com/apps/dxuanhuy2003/main/ap-1i7T5IWahNzD3hrucZKlZo) |
+| `993f94b4d36e` (test) | **Completed** | A100-80GB PCIe | `--test-checkpoint 993f94b4d36e/best` on full `test-clean` + `crema_d/test` + `voiceassistant/dev` | Finished in 29m26s: **`4.41%` WER** (`2,620` clips), **`70.05%` emotion** (`517/738`, `70.35%` macro), **`1.0261` QA dev loss** (`36.02%` F1 on 32 previews). | [ap-LXhgPxEg9qLZtPoIT5AlFu](https://modal.com/apps/dxuanhuy2003/main/ap-LXhgPxEg9qLZtPoIT5AlFu) |
+
+### Dev progression (`993f94b4d36e`, Epoch 1)
+
+| Step | Q&A Dev Loss (`500`) | Q&A F1 (`24`) | LibriSpeech `dev-clean` WER (`128`) | CREMA-D `dev` Acc (`737`) | CREMA-D Macro | Gate (`WER ≤ 8%`, `Emo ≥ 65%`) |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 250 | 1.1193 | 24.31% | 5.62% | 73.00% (`538/737`) | 73.58% | Pass |
+| 500 | 1.0930 | 26.31% | 5.54% | 78.70% (`580/737`) | 79.09% | Pass |
+| 750 | 1.0738 | 31.24% | 5.22% | 78.43% (`578/737`) | 78.90% | Pass |
+| 1,000 | 1.0590 | 31.92% | 4.90% | 79.38% (`585/737`) | 79.62% | Pass |
+| 1,250 | 1.0472 | 33.09% | 4.86% | 78.97% (`582/737`) | 79.40% | Pass |
+| 1,500 | 1.0370 | 36.65% | 4.82% | 80.19% (`591/737`) | 80.59% | Pass |
+| 1,750 | 1.0314 | 34.97% | 4.70% | 80.73% (`595/737`) | 80.94% | Pass |
+| 2,000 | 1.0281 | 35.47% | 4.51% | 80.73% (`595/737`) | 81.12% | Pass |
+| **2,207 (best)** | **1.0261** | **35.28%** | **4.51%** | **81.14%** (`598/737`) | **81.54%** | **Pass** |
+
+### Held-out test evaluation vs. baselines (`993f94b4d36e/best`)
+
+| Benchmark (Split) | Stage 1 Whisper (`4929f70165eb`) | Old Stage 2 FastConformer (`ced277dcb34f`) | **Stage 2a Whisper + LoRA (`993f94b4d36e`)** | Delta vs. baseline |
+| --- | ---: | ---: | ---: | ---: |
+| LibriSpeech `test-clean` (`2,620` clips / `52,576` words) | 4.09% WER | — *(71.9% WER on Web of Lies)* | **4.41% WER** (`loss 0.1282`, S `1,963`/D `162`/I `194`) | +0.32 pp vs. Stage 1 *(target ≤ 6%)* |
+| CREMA-D `test` (`738` clips / `9` unseen actors) | 69.78% (`69.99%` macro) | — | **70.05%** (`70.35%` macro, `517/738`, `0` unknown) | **+0.27 pp** vs. Stage 1 *(target ≥ 65–70%)* |
+| VoiceAssistant-400K `dev` (`500` clips) | — | 1.0788 loss (`40.31%` F1 on `24`) | **1.0261 loss** (`36.02%` F1 on `32`) | **−0.0527 loss** vs. old Stage 2 |
+| VoiceBench IFEval (`345` prompts, strict rules) | — | 145/345 (42.0%) | **38/345 (11.01%)** | **−31.0 pp** vs. old Stage 2 *(regression)* |
+| Big Bench Audio (`200` prompts, answer match) | — | 60/200 (30.0%) | **68/200 (34.00%)** (`31` unrecognized) | **+4.0 pp** vs. old Stage 2 |
+
+Per-class CREMA-D `test` accuracy (`993f94b4d36e/best`): `neutral` **82.4%** (`108` clips), `angry` **79.4%** (`126`), `happy` **75.4%** (`126`), `disgust` **68.3%** (`126`), `fear` **61.1%** (`126`), `sad` **55.6%** (`126`).
+
+Big Bench Audio per-category deterministic accuracy (`993f94b4d36e/best`, [Modal run](https://modal.com/apps/dxuanhuy2003/main/ap-sLpmdnobP0prTOLjMjJl82), [eval/run_whisper_benchmarks.py](eval/run_whisper_benchmarks.py), `A100-80GB`, `batch_size=16`, 30s window chunking for clips >30s):
+- Formal Fallacies: **21/50 (42.0%)** · Navigate: **22/50 (44.0%)** · Object Counting: **9/50 (18.0%)** · Web of Lies: **16/50 (32.0%)** *(vs. `0/50` on old Stage 2 `ced277dcb34f`)*.
+- *(Note: `eval/judge_big_bench.py` hardcodes 40 rows, so GPT-6 Luna grading was not run on the 200-prompt expanded set.)*
+
+### Observations vs. interpretations & limitations
+
+- **Observations:**
+  - Q&A dev loss decreased monotonically (`1.1193 → 1.0261`), LibriSpeech `test-clean` WER held at `4.41%`, and CREMA-D `test` emotion rose to `70.05%` (`70.35%` macro, `0` unknown).
+  - On Big Bench Audio (`200`), Stage 2a improved over old Stage 2 (`30.0% → 34.0%`), with Web of Lies jumping `0/50 → 16/50`.
+  - On VoiceBench IFEval (`345`, strict rules), Stage 2a **regressed sharply** (`42.0% → 11.01%`). Inspecting sample replies (`#1001`, `#1005`, `#1019`, `#1040`, `#1051`, `#1069`, `#1072`, `#1075`) showed the model **heard the spoken prompts accurately**, but consistently generated short 2–4 sentence spoken-style replies, ignored strict formatting/length constraints (e.g., all-lowercase on `#1051`, 400–500 word minimums on `#1069`/`#1072`), and even emitted `"I am a voice assistant and cannot write a resume."` (`#1040`).
+- **Interpretations & limitations:**
+  - Adding LoRA + 15% Stage 1 replay completely solved acoustic/word/emotion forgetting (`4.41%` WER, `70.05%` CREMA-D, `+4 pp` Big Bench Audio).
+  - However, training `Qwen3-4B` LoRA (`r=16, lr=2e-4`) exclusively on short VoiceAssistant-400K replies (max 192 tokens, stripped of formatting, containing voice-assistant refusals) with **zero text instruction-following replay** caused LoRA to overwrite Qwen's native formatting/constraint-following behavior (whereas old Stage 2 kept Qwen frozen).
+- **Decision / next step:** Test `993f94b4d36e/best` live in `demo/whisper_agent.py` to judge real conversational quality; for **Stage 2b**, use gentler LoRA (`r=8`, lower LR) and include **text instruction-following replay** (plus filter `"voice assistant"` refusals) alongside paired call-center emotion + multi-turn data so Qwen keeps strict instruction-following while gaining call-center empathy.
+
+**Artifacts:** Checkpoints (`latest/`, `epoch-1/`, `best/`, each with `projector.safetensors`, `lora/`, and `meta.json`), `dev_previews/step-*.jsonl`, and `config.json` are on Modal volume `gpt-hear-stage2-whisper-runs` under `993f94b4d36e/`. Local config & benchmark outputs: [config.json](eval/experiment-results/stage2a-whisper-993f94b4d36e/config.json) and `eval/results/stage2a-whisper-993f94b4d36e/`.
+
+
+
